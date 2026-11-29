@@ -1,0 +1,62 @@
+[gd_scene load_steps=5 format=3 uid="uid://bquadrohist01"]
+
+[ext_resource type="Script" path="res://scripts/QuadroHistorico.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://dhvxkpkoqfkpx" path="res://assets/fonts/RevMiniPixel.ttf" id="2_font"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(220, 260)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tag"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12, 0.08, 0.05, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9, 0.75, 0.45, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="QuadroHistorico" type="Area2D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_area")
+
+[node name="SpriteQuadro" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -70)
+scale = Vector2(0.45, 0.45)
+
+[node name="LuzSpot" type="PointLight2D" parent="."]
+position = Vector2(0, -70)
+color = Color(1, 0.92, 0.7, 1)
+energy = 0.8
+texture_scale = 1.2
+
+[node name="IndicadorInteracao" type="Label" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -70.0
+offset_top = 15.0
+offset_right = 70.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("StyleBoxFlat_tag")
+text = "[ Espaço ] Examinar"
+horizontal_alignment = 1
+vertical_alignment = 1
