@@ -1,10 +1,12 @@
 extends Node2D
 ## Controlador da ambientação do Museu (Museu da UNIFOR - Hub da História)
-## Gerencia a atmosfera solene do museu, interação com quadros-portais e HUD/Opções.
+## Gerencia a atmosfera solene do museu, expansão com quadros históricos,
+## figurantes estudantes, interação com quadros-portais e HUD/Opções.
 
 const CENA_PUZZLE_UM: String = "res://cenas/puzzle_um.tscn"
 
 var _em_transicao: bool = false
+var _modal_aberto: bool = false
 
 @onready var options_menu: Control = find_child("options_menu", true, false) as Control
 @onready var btn_config: Button = find_child("BotaoConfiguracoesHUD", true, false) as Button
@@ -12,6 +14,14 @@ var _em_transicao: bool = false
 @onready var label_dica_interacao: Label = find_child("LabelDicaInteracao", true, false) as Label
 @onready var player: CharacterBody2D = find_child("PlayerMuseu", true, false) as CharacterBody2D
 @onready var area_portal_quadro: Area2D = find_child("AreaPortalQuadro", true, false) as Area2D
+
+# Componentes do Modal de Obras Históricas
+@onready var modal_quadro: Control = find_child("ModalQuadroHistorico", true, false) as Control
+@onready var modal_textura: TextureRect = find_child("ModalTexturaObra", true, false) as TextureRect
+@onready var modal_titulo: Label = find_child("ModalTituloObra", true, false) as Label
+@onready var modal_autor: Label = find_child("ModalAutorObra", true, false) as Label
+@onready var modal_descricao: RichTextLabel = find_child("ModalDescricaoObra", true, false) as RichTextLabel
+@onready var modal_btn_fechar: Button = find_child("ModalBotaoFechar", true, false) as Button
 
 var _jogador_proximo_quadro: bool = false
 
@@ -24,6 +34,12 @@ func _ready() -> void:
 		options_menu.visible = false
 		if not options_menu.exit_options_menu.is_connected(_fechar_configuracoes):
 			options_menu.exit_options_menu.connect(_fechar_configuracoes)
+
+	if is_instance_valid(modal_btn_fechar):
+		modal_btn_fechar.pressed.connect(fechar_modal_quadro)
+
+	if is_instance_valid(modal_quadro):
+		modal_quadro.visible = false
 
 	# Instancia o personagem escolhido (Menino ou Menina)
 	var sexo_escolhido: String = "masculino"
@@ -72,6 +88,12 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _modal_aberto:
+		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept"):
+			fechar_modal_quadro()
+			get_viewport().set_input_as_handled()
+			return
+
 	if event.is_action_pressed("ui_cancel"):
 		if is_instance_valid(options_menu):
 			if options_menu.visible:
@@ -81,7 +103,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 
-	if _jogador_proximo_quadro and not _em_transicao:
+	if _jogador_proximo_quadro and not _em_transicao and not _modal_aberto:
 		if event.is_action_pressed("jump") or event.is_action_pressed("ui_accept"):
 			_entrar_no_quadro_portal()
 			get_viewport().set_input_as_handled()
@@ -111,6 +133,56 @@ func _entrar_no_quadro_portal() -> void:
 	tween.chain().tween_callback(func() -> void:
 		get_tree().change_scene_to_file(CENA_PUZZLE_UM)
 	)
+
+
+func exibir_modal_quadro(dados: Dictionary) -> void:
+	if not is_instance_valid(modal_quadro):
+		return
+		
+	_modal_aberto = true
+	_bloquear_player(true)
+	
+	if is_instance_valid(modal_titulo):
+		modal_titulo.text = dados.get("titulo", "Obra Histórica")
+	if is_instance_valid(modal_autor):
+		modal_autor.text = "%s • %s" % [dados.get("autor", ""), dados.get("ano", "")]
+	if is_instance_valid(modal_descricao):
+		modal_descricao.text = dados.get("descricao", "")
+	if is_instance_valid(modal_textura):
+		modal_textura.texture = dados.get("textura", null)
+		
+	modal_quadro.visible = true
+	modal_quadro.modulate.a = 0.0
+	modal_quadro.scale = Vector2(0.92, 0.92)
+	modal_quadro.pivot_offset = modal_quadro.size * 0.5
+	
+	var tween: Tween = create_tween().set_parallel(true)
+	tween.tween_property(modal_quadro, "modulate:a", 1.0, 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(modal_quadro, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	
+	if is_instance_valid(modal_btn_fechar):
+		modal_btn_fechar.grab_focus()
+
+
+func fechar_modal_quadro() -> void:
+	if not is_instance_valid(modal_quadro) or not _modal_aberto:
+		return
+		
+	var tween: Tween = create_tween().set_parallel(true)
+	tween.tween_property(modal_quadro, "modulate:a", 0.0, 0.2)
+	tween.tween_property(modal_quadro, "scale", Vector2(0.94, 0.94), 0.2)
+	tween.chain().tween_callback(func() -> void:
+		modal_quadro.visible = false
+		_modal_aberto = false
+		_bloquear_player(false)
+	)
+
+
+func _bloquear_player(bloquear: bool) -> void:
+	if not is_instance_valid(player):
+		player = find_child("CharacterBody2D", true, false) as CharacterBody2D
+	if is_instance_valid(player):
+		player.set("bloqueado", bloquear)
 
 
 func _abrir_configuracoes() -> void:
