@@ -45,12 +45,38 @@
 
 ---
 
-## 3. 🎯 Próximos Passos (Divisão de Tarefas Sugerida)
+## 3. 🚨 Problemas Críticos & Bugs Identificados (Atenção Imediata da Equipe!)
+
+A equipe deve priorizar a resolução dos seguintes pontos observados em jogo:
+
+1. **Bug de Colisão dos NPCs Figurantes no Museu (Empurrão Contínuo):**
+   - **Problema:** Quando o jogador colide ou esbarra em outro personagem (estudante figurante), o jogador vai empurrando o NPC continuamente pelo cenário enquanto anda.
+   - **Solução recomendada:**
+     - Revisar o `collision_layer` e `collision_mask` em [`cenas/EstudanteFigurante.tscn`](file:///home/antigravity/LaraSLGomes/viagemATerraDaLuz-Game/cenas/EstudanteFigurante.tscn).
+     - No script [`scripts/EstudanteFigurante.gd`](file:///home/antigravity/LaraSLGomes/viagemATerraDaLuz-Game/scripts/EstudanteFigurante.gd), configurar para que o NPC não receba impulso do jogador, ou adicionar comportamento de desvio/parada para não ser deslocado passivamente.
+
+2. **Elementos Fora de Enquadro e Sem Sentido Composicional (Museu e Fase 1):**
+   - **Problema:** Proporções, alinhamentos, alturas e disposição dos elementos estão desregulados em ambas as fases.
+   - **Causa Raiz nos Assets:** As imagens fornecidas contêm uma coleção inteira de objetos agrupados em um único arquivo grande.
+   - **Instrução mandatória:**
+     - **Não aplicar imagens compostas diretamente como fundo/textura de nós grandes.**
+     - Devem fatiar/recortar individualmente cada componente visual (cada banco, coluna, parte de praia, jangada, onda, placa) em arquivos PNG individuais com canal alfa (fundo transparente).
+     - Montar as cenas no editor 2D do Godot como elementos modulares independentes (`Sprite2D` com escalas, posições e `z_index` ordenados coerentemente).
+
+3. **Revisão Conceitual da Fase 1 ("Jangadas e Liberdade"):**
+   - **Problema:** A disposição atual da praia/mar não faz sentido com a narrativa histórica de 1884.
+   - **Solução recomendada:** Reestruturar as camadas de fundo (Parallax com céu e mar ao longe), plano médio (faixa de areia e ancoradouro das jangadas) e primeiro plano (personagens e itens) com recortes modulares adequados.
+
+---
+
+## 4. 🎯 Próximos Passos (Divisão de Tarefas Sugerida)
 
 | Área | Tarefa | Arquivos de Foco |
 |---|---|---|
-| **Fase 1 (Gameplay)** | Minigame da travessia de jangada ou entrega de manifesto | `cenas/fase_1.tscn`, `scripts/fase_1.gd` |
-| **Fase 1 (Conclusão)** | Cutscene/diálogo final com Dragão do Mar e portal de retorno | `cenas/fase_1.tscn`, `cenas/DragaoDoMarNPC.tscn` |
-| **Museu (Interface)** | Livro de Visitas / Álbum de Conquistas das Fases | `assets/Museu Sprites/5. ...`, `cenas/museu_fase.tscn` |
+| **Física & Colisão (Museu)** | Corrigir colisão dos figurantes para evitar empurrão infinito | `cenas/EstudanteFigurante.tscn`, `scripts/EstudanteFigurante.gd` |
+| **Recorte & Fatiamento de Assets** | Fatiar imagens multi-elementos em PNGs individuais transparentes | `assets/Museu Sprites/` e assets da Fase 1 |
+| **Cenografia & Enquadro (Fase 1)** | Reestruturar a praia/porto histórico com camadas modulares e coerentes | `cenas/fase_1.tscn`, `scripts/fase_1.gd` |
+| **Cenografia & Enquadro (Museu)** | Ajustar alturas, proporções e alinhamento dos quadros e mobílias | `cenas/museu_fase.tscn` |
+| **Fase 1 (Gameplay)** | Minigame da travessia de jangada ou entrega de manifesto | `cenas/fase_1.tscn` |
+| **Museu (Interface)** | Livro de Visitas / Álbum de Conquistas das Fases | `cenas/museu_fase.tscn` |
 | **Sonoplastia & UI** | Sons de passos, clique de botões e trilha regional da praia | `audios/`, `cenas/options_menu.tscn` |
-| **NPCs & Roteiro** | Variações de diálogo da Professora Sofia ao voltar da fase | `scripts/DialogoProfessora.gd` |
