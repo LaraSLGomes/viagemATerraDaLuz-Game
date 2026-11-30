@@ -9,118 +9,147 @@
 - **Spritesheets 4x3:** Substituição dos moldes legados e matrizes 6x6 por matrizes padronizadas 4 colunas × 3 linhas (Baixo, Cima, Direita), com `flip_h` no script para esquerda.
 - **Palette Swap Shaders:** Customização de tons de pele (Clara, Média, Escura/Negra) e camisa (Vermelha, Azul, Verde, Amarela).
 - **5 Cortes de Cabelo por Gênero:** Cabelos estilizados em spritesheets próprios acompanhando a matriz 4x3.
-- **Persistência Global:** [`Global.gd`](scripts/Global.gd) preservando todas as escolhas entre cenas.
+- **Persistência Global:** [`scripts/global.gd`](file:///home/antigravity/LaraSLGomes/viagemATerraDaLuz-Game/scripts/global.gd) preservando todas as escolhas, dados de avatar e estado de retorno entre cenas.
 
 ### 🏛️ Museu da UNIFOR (Área Hub)
 - **Cenário Amplo (~5500px):** Galeria ampla com iluminação de spots, CanvasModulate e poeira suspensa.
-- **Quadros Históricos Interativos:** Componente modular [`QuadroHistorico.tscn`](cenas/QuadroHistorico.tscn) com balão de interação e modal em tela cheia com arte em Alta Definição (HD) e ficha técnica de 4 obras cearenses.
+- **Quadros Históricos Interativos:** Componente modular [`cenas/QuadroHistorico.tscn`](file:///home/antigravity/LaraSLGomes/viagemATerraDaLuz-Game/cenas/QuadroHistorico.tscn) com balão de interação e modal em tela cheia com arte em Alta Definição (HD) e ficha técnica de 4 obras cearenses.
 - **Mobiliário Modular Integrado:** Bancos, vitrines históricas, pedestais com estátuas e placas de ala recortados de `assets/Museu Sprites/`.
 - **NPCs Visitantes (Estudantes):** Figurantes andando de forma autônoma pelo salão com variações de cabelo, pele e gênero.
-- **Portal Histórico:** Efeito luminoso e portal no quadro dos jangadeiros que leva à Fase 1.
+- **Portal Histórico dos Jangadeiros:** Efeito luminoso e portal no quadro "Arrasto das Jangadas" que transporta o jogador para a Fase 1.
+- **Emergência Triunfal do Quadro:** Lógica integrada em [`scripts/museu_fase.gd`](file:///home/antigravity/LaraSLGomes/viagemATerraDaLuz-Game/scripts/museu_fase.gd) que detecta quando o jogador conclui uma fase histórica e o faz descer suavemente da moldura com fade e partículas douradas.
 
-### 🌊 Fase 1: "Jangadas e Liberdade • 1884 - Dragão do Mar"
-- **Cenário Histórico da Praia do Peixe:** Areia, estrada de terra, ondas do mar animadas e atmosfera litorânea.
-- **NPC Histórico:** Dragão do Mar com diálogo explicativo sobre a recusa em transportar escravizados no Ceará.
-- **Mecânica de Coleta:** Colecionáveis de documentos históricos com interface de contagem.
+### 🌊 Fase 1: "Jangadas e Liberdade • 1884 - Dragão do Mar" [REESTRUTURADA]
+- **Arquitetura em Parallax Multi-Camadas:**
+  - **Camada 0 (Fundo Distante):** Céu ensolarado e luminoso da "Terra da Luz", nuvens costeiras, sol quente de Fortaleza e horizonte do Oceano Atlântico com jangadas ao longe em rolagem lenta (`motion_scale = (0.08, 0)`).
+  - **Camada 1 (Mar Médio):** Ondas do mar animadas recortadas sem barras pretas (`mar_ondas_parallax.png`), com rolagem suave contínua (`motion_scale = (0.35, 0)`).
+  - **Camada 2 (Jangadas no Horizonte):** Silhuetas de jangadas cearenses navegando ao largo da costa (`motion_scale = (0.55, 0)`).
+- **Plano Médio Cenográfico (Praia do Peixe & Cais de Embarque):**
+  - **Faixa de Areia Costeira:** Extensão contínua com textura orgânica de areia litorânea, espuma de ondas e pequenas conchas.
+  - **Cais de Embarque Modular:** Plataformas com tábuas de madeira autênticas (`cais_plataforma_deck.png`, `cais_deck_longo.png`), suportadas por estacas fincadas na areia/água (`cais_estacas_suporte.png`) e postes com amarras (`cais_poste_amarras.png`), eliminando blocos opacos `ColorRect`.
+  - **Jangadas Tradicionais Aportadas:** Jangadas artesanais na areia e ancoradas junto ao cais com vela triangular de algodão.
+  - **Barricadas Portuárias Históricas:** Fardos de sacas de café empilhadas e barris de mercadorias paralisados no porto pela greve dos jangadeiros liderada por Chico da Matilde.
+- **Primeiro Plano & Interatividade:**
+  - **Dragão do Mar NPC (Chico da Matilde):** Posicionado em sua jangada com animação procedural de flutuação nas ondas, diálogo reflexivo e sonoplastia original.
+  - **3 Artefatos Colecionáveis:** Chave do Trapiche Alfandegário, Lupa do Historiador e Manifesto Abolicionista de 1884 com flutuação senoidal e iluminação local.
+  - **Portal Temporal Dourado:** Vórtice luminoso de saída com partículas ascendentes que salva a conclusão da fase em `Global.fases_concluidas` e direciona o retorno ao Museu da UNIFOR.
 
 ---
 
 ## 2. 👥 Como Trabalhar em Equipe Sem Conflito no Git (Godot 4)
 
-> ⚠️ **Atenção:** No Godot, os arquivos `.tscn` (cenas) são arquivos de texto estruturados. Se duas pessoas editarem a mesma cena ao mesmo tempo na mesma branch, haverá conflito de merge de IDs que pode corromper a cena.
+> ⚠️ **Atenção Máxima:** No Godot, os arquivos `.tscn` (cenas) e `.godot` são arquivos de texto estruturados com IDs internos gerados pelo editor. Se dois desenvolvedores alterarem o mesmo arquivo `.tscn` ou `.gd` simultaneamente na mesma branch, haverá conflito de merge complexo que pode corromper a hierarquia da cena.
 
-### As 3 Regras de Ouro:
-1. **Nunca commitar direto na `main`:**
-   Toda nova tarefa deve ser feita em uma branch própria:
+### As 4 Regras de Ouro do Repositório:
+1. **Nunca commitar direto na branch `main`:**
+   Toda nova tarefa deve ser desenvolvida em uma branch própria, nomeada com clareza:
    ```bash
-   git checkout -b feature/nome-da-tarefa
+   git checkout main
+   git pull origin main
+   git checkout -b feature/nome-da-sua-tarefa
    ```
-2. **Divisão Modular por Arquivo:**
-   - Quem mexe em **Lógica/Fase 1** mexe em `cenas/fase_1.tscn` e `scripts/fase_1.gd`.
-   - Quem mexe em **Arte/Museu** mexe em sub-cenas dedicadas.
-   - Sempre que possível, converta elementos em **sub-cenas instanciadas** (ex: criar uma cena para cada minigame ou NPC), para que ninguém edite a mesma cena raiz ao mesmo tempo.
-3. **Rotina de Sincronização:**
-   - **Antes de começar:** `git checkout main` -> `git pull origin main` -> `git checkout sua-branch` -> `git merge main`.
-   - **Ao terminar:** `git push origin sua-branch` e abra um Pull Request (PR) para revisão e merge no GitHub.
+2. **Divisão Estrita por Arquivo (Arquitetura de Sub-cenas):**
+   - **Nunca edite a cena raiz de outro colega.** Se você precisa criar uma mecânica nova (ex: minigame, livro de visitas, novo NPC, novo quebra-cabeça), crie uma **cena isolada** dentro de `cenas/` (ex: `cenas/MinigameJangada.tscn`) e seu script correspondente em `scripts/` (ex: `scripts/MinigameJangada.gd`).
+   - Apenas o responsável pela cena integradora instanciará a sub-cena final na fase correspondente.
+3. **Rotina Obrigatória de Sincronização Diária:**
+   - **Antes de começar o dia de trabalho:**
+     ```bash
+     git checkout main
+     git pull origin main
+     git checkout feature/nome-da-sua-tarefa
+     git merge main
+     ```
+   - **Ao concluir e testar sua tarefa:**
+     ```bash
+     git status
+     git add .
+     git commit -m "feat: implementa sua tarefa detalhada"
+     git push origin feature/nome-da-sua-tarefa
+     ```
+   - Abra um **Pull Request (PR)** no GitHub e solicite a revisão de outro membro da equipe antes do merge na `main`.
+4. **Padronização de Assets:**
+   - Ao importar novas imagens, recorte-as previamente com fundo transparente (PNG) e salve em subpastas organizadas dentro de `assets/`.
+   - Nunca importe folhas compostas sem fatiar para usar como fundo de cenas.
 
 ---
 
-## 3. 🚨 Problemas Críticos & Bugs Identificados (Atenção Imediata da Equipe!)
+## 3. 🚨 Revisão de Problemas Críticos & Diagnósticos
 
-A equipe deve priorizar a resolução dos seguintes pontos observados em jogo:
+A equipe identificou e mapeou três áreas que exigiam correção estrutural:
 
-1. **Bug de Colisão dos NPCs Figurantes no Museu (Empurrão Contínuo):**
-   - **Problema:** Quando o jogador colide ou esbarra em outro personagem (estudante figurante), o jogador vai empurrando o NPC continuamente pelo cenário enquanto anda.
-   - **Solução recomendada:**
-     - Revisar o `collision_layer` e `collision_mask` em [`cenas/EstudanteFigurante.tscn`](file:///home/antigravity/LaraSLGomes/viagemATerraDaLuz-Game/cenas/EstudanteFigurante.tscn).
-     - No script [`scripts/EstudanteFigurante.gd`](file:///home/antigravity/LaraSLGomes/viagemATerraDaLuz-Game/scripts/EstudanteFigurante.gd), configurar para que o NPC não receba impulso do jogador, ou adicionar comportamento de desvio/parada para não ser deslocado passivamente.
+### 1. Colisão dos NPCs Figurantes no Museu (Empurrão Contínuo) — [EM ANDAMENTO]
+- **Diagnóstico:** Quando o jogador colide com os estudantes figurantes que caminham pelo salão do Museu, o jogador empurra os NPCs continuamente pelo chão sem resistência física.
+- **Causa:** Camadas de física (`collision_layer` e `collision_mask`) e tratamento no `move_and_slide()` de [`scripts/EstudanteFigurante.gd`](file:///home/antigravity/LaraSLGomes/viagemATerraDaLuz-Game/scripts/EstudanteFigurante.gd).
+- **Ação:** Configurar o NPC como corpo cinemático com detecção de desvio/parada para que ele pare e cumprimente o jogador ou desvie suavemente em vez de ser arrastado.
 
-2. **Elementos Fora de Enquadro e Sem Sentido Composicional (Museu e Fase 1):**
-   - **Problema:** Proporções, alinhamentos, alturas e disposição dos elementos estão desregulados em ambas as fases.
-   - **Causa Raiz nos Assets:** As imagens fornecidas contêm uma coleção inteira de objetos agrupados em um único arquivo grande.
-   - **Instrução mandatória:**
-     - **Não aplicar imagens compostas diretamente como fundo/textura de nós grandes.**
-     - Devem fatiar/recortar individualmente cada componente visual (cada banco, coluna, parte de praia, jangada, onda, placa) em arquivos PNG individuais com canal alfa (fundo transparente).
-     - Montar as cenas no editor 2D do Godot como elementos modulares independentes (`Sprite2D` com escalas, posições e `z_index` ordenados coerentemente).
+### 2. Elementos Fora de Enquadro e Sem Sentido Composicional — [RESOLVIDO NA FASE 1 / EM ANDAMENTO NO MUSEU]
+- **Diagnóstico:** Sprites multi-elementos não recortados estavam gerando distorções de escala, repetições desalinhadas e caixas pretas na visualização das fases.
+- **Solução Padronizada:** Todos os elementos visuais devem ser fatiados em PNGs modulares transparentes e alinhados individualmente no Godot com posições (`position`), escalas (`scale`) e ordens de renderização (`z_index`) coerentes.
 
-3. **Revisão Conceitual da Fase 1 ("Jangadas e Liberdade"):**
-   - **Problema:** A disposição atual da praia/mar não faz sentido com a narrativa histórica de 1884.
-   - **Solução recomendada:** Reestruturar as camadas de fundo (Parallax com céu e mar ao longe), plano médio (faixa de areia e ancoradouro das jangadas) e primeiro plano (personagens e itens) com recortes modulares adequados.
+### 3. Revisão Conceitual e Visual da Fase 1 ("Jangadas e Liberdade") — [✅ CONCLUÍDO]
+- **Diagnóstico:** A disposição original da praia e do mar na Fase 1 utilizava uma imagem composta com barras pretas esticada de maneira plana, com plataformas de `ColorRect` marrom genéricas e sem sensação de profundidade de um porto histórico de 1884.
+- **Implementação Realizada:**
+  1. Criação do nó `ParallaxBackground` com camadas de Céu/Sol de Fortaleza, Horizonte Oceânico e Ondas Animadas contínuas.
+  2. Implementação do Plano Médio com a Faixa de Areia da Praia do Peixe e Cais de Embarque (trapiche) montado inteiramente com módulos recortados de madeira e estacas.
+  3. Adição de jangadas costeiras aportadas, barricadas de café e barris alfandegários contextualizados com a abolição cearense.
+  4. Articulação com o singleton [`scripts/global.gd`](file:///home/antigravity/LaraSLGomes/viagemATerraDaLuz-Game/scripts/global.gd) para salvar o retorno triunfal no quadro do Museu da UNIFOR.
 
 ---
 
 ## 4. 🗺️ Desenvolvimento das Outras Fases Históricas (Fases 2, 3 e 4)
 
-O jogo **não se resume à Fase 1**. Existem outros 3 quadros históricos no Museu que devem possuir seus próprios portais e fases jogáveis completas:
+O jogo abrange a jornada completa da identidade histórica do Ceará através dos 4 quadros do Museu. Cada fase deve ser criada como uma cena própria em sua branch correspondente:
 
-| Fase | Tema Histórico | Quadro Conector no Museu | Ideia de Gameplay / Cenário |
+| Fase | Tema Histórico | Quadro Conector no Museu | Ideia de Cenário & Mecânica |
 |---|---|---|---|
-| **Fase 1** | **Jangadas e Liberdade (1884)** • Abolição e Dragão do Mar | *Arrasto das Jangadas* | Praia do Peixe, entrega do manifesto abolicionista e minigame com a jangada no mar. |
-| **Fase 2** | **A Grande Seca & Resistência (1877)** • Memória Sertaneja | *Vozes da Caatinga* | Sertão cearense com mandacarus, busca por água, solidariedade entre retirantes e resgate cultural de cordéis. |
-| **Fase 3** | **Lendas do Alencar • Iracema** • Mito Fundador | *Lendas do Alencar* | Litoral com lagoas e dunas, interação com o universo indígena Tabajara/Pitiguara e literatura romântica. |
-| **Fase 4** | **Romeiros da Fé • Padre Cícero** • Cariri Místico | *Romeiros de Juazeiro* | Ruas de Juazeiro do Norte do início do séc. XX, artesanato popular, colina do Horto e cortejo dos romeiros. |
-
-> **Orientação para a equipe:**  
-> Como as outras fases ainda precisam ser criadas do zero (`fase_2.tscn`, `fase_3.tscn`, `fase_4.tscn`), **essa é a melhor oportunidade para trabalhar em paralelo sem risco de conflito de Git**:
-> - Cada integrante ou dupla pode assumir **uma fase inteira diferente** em sua própria branch (`feature/fase-2-seca`, `feature/fase-3-iracema`, etc.).
-> - Criem a cena da fase dentro de `cenas/` com seu script em `scripts/` e conectem o portal correspondente no quadro do Museu.
+| **Fase 1** | **Jangadas e Liberdade (1884)** • Abolição e Dragão do Mar | *Arrasto das Jangadas* | Praia do Peixe, cais de madeira, entrega do manifesto abolicionista e minigame com jangadas. |
+| **Fase 2** | **A Grande Seca & Resistência (1877)** • Memória Sertaneja | *Vozes da Caatinga* | Sertão com mandacarus e juazeiros, busca por poços d'água, solidariedade entre retirantes e resgate cultural de cordéis. |
+| **Fase 3** | **Lendas do Alencar • Iracema** • Mito Fundador | *Lendas do Alencar* | Litoral com lagoas, dunas e carnaúbas, narrativa com os povos indígenas Tabajara/Pitiguara e elementos da obra de José de Alencar. |
+| **Fase 4** | **Romeiros da Fé • Padre Cícero** • Cariri Místico | *Romeiros de Juazeiro* | Ruas históricas de Juazeiro do Norte do início do séc. XX, artesanato popular de palha e madeira, colina do Horto e cortejo dos fiéis. |
 
 ---
 
 ## 5. 🎬 Desfecho Final do Jogo: O Retorno e Saída dos Quadros
 
-Uma mecânica e momento narrativo crucial para a conclusão da experiência do jogador:
-
-### O Fluxo de Saída / Conclusão:
-1. **Conclusão de Cada Fase (Retorno ao Museu):**
-   - Ao cumprir o objetivo histórico da fase (ex: entregar os manifestos ao Dragão do Mar na Fase 1, encontrar água/resistência na Fase 2, etc.), surge um feixe de luz ou vórtice temporal comemorativo.
-   - O jogador interage com o vórtice e uma transição suave de fade-to-white o transporta de volta para o salão do Museu.
-   - **Animação de Saída do Quadro:** No Museu, o personagem "cai" ou "sai caminhando" de dentro da moldura do quadro correspondente, aterrissando no chão do museu enquanto partículas douradas se dissipam.
-   - Um som de vitória toca e um **Selo Histórico / Registro** é carimbado no Livro de Visitas do aluno.
-
-2. **Cena Final do Jogo (Grand Finale):**
-   - Após visitar todos os quadros (ou concluir a jornada completa), o personagem emerge do último quadro diretamente na frente da **Professora Sofia** e de todos os estudantes da turma reunidos em semicírculo.
-   - **Diálogo de Encerramento:** A professora elogia a compreensão do aluno sobre a verdadeira riqueza da história cearense ("A Terra da Luz").
-   - **Créditos e Livro Completo:** Exibição do Livro de Visitas aberto com todas as ilustrações e fotos históricas desbloqueadas, seguido pelos créditos da equipe e botão para retornar ao Menu Inicial.
-
-> **Instrução técnica para implementação da saída do quadro:**
-> - Criar uma flag no singleton [`Global.gd`](file:///home/antigravity/LaraSLGomes/viagemATerraDaLuz-Game/scripts/Global.gd), ex: `Global.quadro_retorno_id = "jangadeiros"`.
-> - Quando o Museu carregar (`_ready`), se houver um `quadro_retorno_id`, posicionar o jogador na coordenada exata daquele quadro (`position = quadro.position`), tocando uma animação via `Tween` dele descendo suavemente da moldura com `modulate.a` de 0.0 para 1.0 e emitindo partículas de teletransporte.
+1. **Conclusão de Cada Fase e Retorno ao Museu:**
+   - Ao ativar o portal no final de qualquer fase, a variável `Global.quadro_retorno_id` recebe o identificador do quadro correspondente (ex: `"jangadeiros"`).
+   - Ao carregar o Museu (`scripts/museu_fase.gd`), o jogador é posicionado diante da moldura do quadro e desce suavemente com partículas e som temático de vitória.
+2. **Grand Finale (Após Concluir os 4 Quadros):**
+   - Ao retornar do quarto quadro concluído, ativa-se uma reunião geral com a Professora Sofia e todos os estudantes no salão central do museu.
+   - Abertura automática do Álbum/Livro de Visitas com todos os registros e fotos históricas desbloqueadas, seguido pelos créditos da equipe.
 
 ---
 
-## 6. 🎯 Próximos Passos (Divisão de Tarefas Sugerida)
+## 6. 🎯 Tabela de Tarefas e Próximos Passos Atualizada
 
-| Área | Tarefa | Arquivos de Foco |
-|---|---|---|
-| **Física & Colisão (Museu)** | Corrigir colisão dos figurantes para evitar empurrão infinito | `cenas/EstudanteFigurante.tscn`, `scripts/EstudanteFigurante.gd` |
-| **Recorte & Fatiamento de Assets** | Fatiar imagens multi-elementos em PNGs individuais transparentes | `assets/Museu Sprites/` e assets das Fases |
-| **Cenografia & Enquadro (Fase 1)** | Reestruturar a praia/porto histórico com camadas modulares e coerentes | `cenas/fase_1.tscn`, `scripts/fase_1.gd` |
-| **Cenografia & Enquadro (Museu)** | Ajustar alturas, proporções e alinhamento dos quadros e mobílias | `cenas/museu_fase.tscn` |
-| **Nova Fase 2 (Sertão 1877)** | Criar cenário da caatinga, NPC sertanejo e desafio da seca | `cenas/fase_2.tscn`, `scripts/fase_2.gd` |
-| **Nova Fase 3 (Iracema)** | Criar cenário das dunas/lagoas e narrativa de Alencar | `cenas/fase_3.tscn`, `scripts/fase_3.gd` |
-| **Nova Fase 4 (Padre Cícero)** | Criar cenário do Cariri/Juazeiro e cortejo dos romeiros | `cenas/fase_4.tscn`, `scripts/fase_4.gd` |
-| **Desfecho & Saída dos Quadros** | Implementar animação/lógica do retorno saindo da moldura e cutscene final | `scripts/museu_fase.gd`, `scripts/Global.gd` |
-| **Fase 1 (Gameplay)** | Minigame da travessia de jangada ou entrega de manifesto | `cenas/fase_1.tscn` |
-| **Museu (Interface)** | Livro de Visitas / Álbum de Conquistas das Fases | `cenas/museu_fase.tscn` |
-| **Sonoplastia & UI** | Sons de passos, clique de botões e trilhas regionais | `audios/`, `cenas/options_menu.tscn` |
+> 💡 **Para trabalhar em paralelo sem risco de conflito:** Cada integrante ou dupla deve escolher uma linha da tabela abaixo, criar a branch indicada e atuar **exclusivamente** nos arquivos listados na coluna de foco.
+
+| # | Área / Módulo | Tarefa Específica | Responsável Sugerido | Branch Git Dedicada | Arquivo(s) Exclusivo(s) de Foco | Critérios de Aceite |
+|---|---|---|---|---|---|---|
+| **T01** | **Física & NPCs** | Corrigir colisão dos figurantes para evitar empurrão passivo contínuo | Dev Física / Gameplay | `feature/colisao-figurantes-museu` | `cenas/EstudanteFigurante.tscn`<br>`scripts/EstudanteFigurante.gd` | Jogador não desloca o NPC ao andar contra ele; NPC para ou desvia educadamente. |
+| **T02** | **Cenografia Museu** | Refinar proporções e alinhamento do salão e mobílias | Dev Cenografia / Arte | `feature/cenografia-alinhamento-museu` | `cenas/museu_fase.tscn` | Quadros e mobílias com alturas coerentes com a linha de visão do jogador. |
+| **T03** | **Nova Fase 2** | Criar cenário e mecânica da Caatinga (A Grande Seca de 1877) | Dupla Dev 1 | `feature/fase-2-sertao-1877` | `cenas/fase_2.tscn`<br>`scripts/fase_2.gd`<br>`cenas/RetiranteNPC.tscn` | Cena jogável da Fase 2 com mandacarus, busca por água, diálogo com retirantes e portal de retorno. |
+| **T04** | **Nova Fase 3** | Criar cenário e narrativa de Iracema (Litoral & Alencar) | Dupla Dev 2 | `feature/fase-3-lendas-alencar` | `cenas/fase_3.tscn`<br>`scripts/fase_3.gd`<br>`cenas/IracemaNPC.tscn` | Dunas, lagoas, elementos da literatura alencarina e artefato de cordel histórico. |
+| **T05** | **Nova Fase 4** | Criar cenário e cortejo de Juazeiro do Norte (Padre Cícero) | Dupla Dev 3 | `feature/fase-4-romeiros-juazeiro` | `cenas/fase_4.tscn`<br>`scripts/fase_4.gd`<br>`cenas/RomeiroNPC.tscn` | Ruas de Juazeiro do Norte, cortejo dos romeiros, artesanato de palha e estátua do Horto. |
+| **T06** | **Minigame Fase 1** | Criar minigame modular da travessia de jangada no mar | Dev Gameplay | `feature/minigame-jangada-fase1` | `cenas/MinigameJangada.tscn`<br>`scripts/MinigameJangada.gd` | Sub-cena isolada em que o jogador navega a jangada desviando de recifes e navios negreiros. |
+| **T07** | **Interface & Progresso** | Desenvolver Livro de Visitas / Álbum de Conquistas Históricas | Dev UI / Front | `feature/album-livro-visitas` | `cenas/LivroVisitas.tscn`<br>`scripts/LivroVisitas.gd` | Janela modal estilo álbum com carimbos dos 4 quadros e fichas históricas desbloqueadas. |
+| **T08** | **Áudio & Sonoplastia** | Integrar efeitos sonoros de passos, água, praia e cliques | Dev Áudio / Som | `feature/sonoplastia-geral` | `audios/sfx/`<br>`cenas/options_menu.tscn` | Trilha sonora balanceada, sons de passos na areia/madeira e feedback de cliques limpos. |
+| **T09** | **Grand Finale** | Implementar cutscene final com a Professora Sofia e turma | Dev Narrativa / Lógica | `feature/desfecho-final-jogo` | `cenas/CutsceneFinal.tscn`<br>`scripts/CutsceneFinal.gd` | Disparada após completar os 4 quadros, reunindo a turma com mensagem pedagógica e créditos. |
+
+---
+
+## 7. 🛠️ Como Iniciar Uma Tarefa Agora (Passo a Passo)
+
+1. Faça o pull da versão atualizada da `main`:
+   ```bash
+   git checkout main
+   git pull origin main
+   ```
+2. Crie sua branch a partir da tabela acima:
+   ```bash
+   git checkout -b feature/sua-tarefa
+   ```
+3. Abra o projeto no Godot 4.
+4. Desenvolva sua sub-cena ou edite **apenas** os arquivos atribuídos à sua tarefa.
+5. Teste a funcionalidade rodando a cena isolada (`F6` no Godot) antes de rodar o jogo completo (`F5`).
+6. Suba suas alterações para o repositório e abra um Pull Request para revisão da equipe!

@@ -36,6 +36,8 @@ var textura_mochila: String = ""
 var fase_atual: String = "museu_introducao"
 var slot_ativo: int = 1
 var tempo_jogo_segundos: float = 0.0
+var quadro_retorno_id: String = ""
+var fases_concluidas: Array[String] = []
 
 
 func _process(delta: float) -> void:
