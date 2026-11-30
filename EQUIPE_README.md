@@ -69,14 +69,35 @@ A equipe deve priorizar a resolução dos seguintes pontos observados em jogo:
 
 ---
 
-## 4. 🎯 Próximos Passos (Divisão de Tarefas Sugerida)
+## 4. 🗺️ Desenvolvimento das Outras Fases Históricas (Fases 2, 3 e 4)
+
+O jogo **não se resume à Fase 1**. Existem outros 3 quadros históricos no Museu que devem possuir seus próprios portais e fases jogáveis completas:
+
+| Fase | Tema Histórico | Quadro Conector no Museu | Ideia de Gameplay / Cenário |
+|---|---|---|---|
+| **Fase 1** | **Jangadas e Liberdade (1884)** • Abolição e Dragão do Mar | *Arrasto das Jangadas* | Praia do Peixe, entrega do manifesto abolicionista e minigame com a jangada no mar. |
+| **Fase 2** | **A Grande Seca & Resistência (1877)** • Memória Sertaneja | *Vozes da Caatinga* | Sertão cearense com mandacarus, busca por água, solidariedade entre retirantes e resgate cultural de cordéis. |
+| **Fase 3** | **Lendas do Alencar • Iracema** • Mito Fundador | *Lendas do Alencar* | Litoral com lagoas e dunas, interação com o universo indígena Tabajara/Pitiguara e literatura romântica. |
+| **Fase 4** | **Romeiros da Fé • Padre Cícero** • Cariri Místico | *Romeiros de Juazeiro* | Ruas de Juazeiro do Norte do início do séc. XX, artesanato popular, colina do Horto e cortejo dos romeiros. |
+
+> **Orientação para a equipe:**  
+> Como as outras fases ainda precisam ser criadas do zero (`fase_2.tscn`, `fase_3.tscn`, `fase_4.tscn`), **essa é a melhor oportunidade para trabalhar em paralelo sem risco de conflito de Git**:
+> - Cada integrante ou dupla pode assumir **uma fase inteira diferente** em sua própria branch (`feature/fase-2-seca`, `feature/fase-3-iracema`, etc.).
+> - Criem a cena da fase dentro de `cenas/` com seu script em `scripts/` e conectem o portal correspondente no quadro do Museu.
+
+---
+
+## 5. 🎯 Próximos Passos (Divisão de Tarefas Sugerida)
 
 | Área | Tarefa | Arquivos de Foco |
 |---|---|---|
 | **Física & Colisão (Museu)** | Corrigir colisão dos figurantes para evitar empurrão infinito | `cenas/EstudanteFigurante.tscn`, `scripts/EstudanteFigurante.gd` |
-| **Recorte & Fatiamento de Assets** | Fatiar imagens multi-elementos em PNGs individuais transparentes | `assets/Museu Sprites/` e assets da Fase 1 |
+| **Recorte & Fatiamento de Assets** | Fatiar imagens multi-elementos em PNGs individuais transparentes | `assets/Museu Sprites/` e assets das Fases |
 | **Cenografia & Enquadro (Fase 1)** | Reestruturar a praia/porto histórico com camadas modulares e coerentes | `cenas/fase_1.tscn`, `scripts/fase_1.gd` |
 | **Cenografia & Enquadro (Museu)** | Ajustar alturas, proporções e alinhamento dos quadros e mobílias | `cenas/museu_fase.tscn` |
+| **Nova Fase 2 (Sertão 1877)** | Criar cenário da caatinga, NPC sertanejo e desafio da seca | `cenas/fase_2.tscn`, `scripts/fase_2.gd` |
+| **Nova Fase 3 (Iracema)** | Criar cenário das dunas/lagoas e narrativa de Alencar | `cenas/fase_3.tscn`, `scripts/fase_3.gd` |
+| **Nova Fase 4 (Padre Cícero)** | Criar cenário do Cariri/Juazeiro e cortejo dos romeiros | `cenas/fase_4.tscn`, `scripts/fase_4.gd` |
 | **Fase 1 (Gameplay)** | Minigame da travessia de jangada ou entrega de manifesto | `cenas/fase_1.tscn` |
 | **Museu (Interface)** | Livro de Visitas / Álbum de Conquistas das Fases | `cenas/museu_fase.tscn` |
-| **Sonoplastia & UI** | Sons de passos, clique de botões e trilha regional da praia | `audios/`, `cenas/options_menu.tscn` |
+| **Sonoplastia & UI** | Sons de passos, clique de botões e trilhas regionais | `audios/`, `cenas/options_menu.tscn` |
