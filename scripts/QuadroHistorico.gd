@@ -12,6 +12,7 @@ signal jogador_afastou
 @export var ano_obra: String = "Acervo Fundação Edson Queiroz"
 @export_multiline var descricao_obra: String = "Uma representação expressiva da bravura dos jangadeiros cearenses na costa de Fortaleza, ecoando a resistência histórica liderada por Francisco José do Nascimento, o Dragão do Mar."
 @export var textura_quadro: Texture2D
+@export var textura_hd: Texture2D
 
 @onready var sprite_quadro: Sprite2D = get_node_or_null("SpriteQuadro") as Sprite2D
 @onready var luz_spot: PointLight2D = get_node_or_null("LuzSpot") as PointLight2D
@@ -76,7 +77,8 @@ func obter_dados() -> Dictionary:
 		"autor": autor_obra,
 		"ano": ano_obra,
 		"descricao": descricao_obra,
-		"textura": textura_quadro
+		"textura": textura_quadro,
+		"textura_hd": textura_hd if textura_hd != null else textura_quadro
 	}
 
 
