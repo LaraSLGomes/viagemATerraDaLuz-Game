@@ -87,7 +87,29 @@ O jogo **não se resume à Fase 1**. Existem outros 3 quadros históricos no Mus
 
 ---
 
-## 5. 🎯 Próximos Passos (Divisão de Tarefas Sugerida)
+## 5. 🎬 Desfecho Final do Jogo: O Retorno e Saída dos Quadros
+
+Uma mecânica e momento narrativo crucial para a conclusão da experiência do jogador:
+
+### O Fluxo de Saída / Conclusão:
+1. **Conclusão de Cada Fase (Retorno ao Museu):**
+   - Ao cumprir o objetivo histórico da fase (ex: entregar os manifestos ao Dragão do Mar na Fase 1, encontrar água/resistência na Fase 2, etc.), surge um feixe de luz ou vórtice temporal comemorativo.
+   - O jogador interage com o vórtice e uma transição suave de fade-to-white o transporta de volta para o salão do Museu.
+   - **Animação de Saída do Quadro:** No Museu, o personagem "cai" ou "sai caminhando" de dentro da moldura do quadro correspondente, aterrissando no chão do museu enquanto partículas douradas se dissipam.
+   - Um som de vitória toca e um **Selo Histórico / Registro** é carimbado no Livro de Visitas do aluno.
+
+2. **Cena Final do Jogo (Grand Finale):**
+   - Após visitar todos os quadros (ou concluir a jornada completa), o personagem emerge do último quadro diretamente na frente da **Professora Sofia** e de todos os estudantes da turma reunidos em semicírculo.
+   - **Diálogo de Encerramento:** A professora elogia a compreensão do aluno sobre a verdadeira riqueza da história cearense ("A Terra da Luz").
+   - **Créditos e Livro Completo:** Exibição do Livro de Visitas aberto com todas as ilustrações e fotos históricas desbloqueadas, seguido pelos créditos da equipe e botão para retornar ao Menu Inicial.
+
+> **Instrução técnica para implementação da saída do quadro:**
+> - Criar uma flag no singleton [`Global.gd`](file:///home/antigravity/LaraSLGomes/viagemATerraDaLuz-Game/scripts/Global.gd), ex: `Global.quadro_retorno_id = "jangadeiros"`.
+> - Quando o Museu carregar (`_ready`), se houver um `quadro_retorno_id`, posicionar o jogador na coordenada exata daquele quadro (`position = quadro.position`), tocando uma animação via `Tween` dele descendo suavemente da moldura com `modulate.a` de 0.0 para 1.0 e emitindo partículas de teletransporte.
+
+---
+
+## 6. 🎯 Próximos Passos (Divisão de Tarefas Sugerida)
 
 | Área | Tarefa | Arquivos de Foco |
 |---|---|---|
@@ -98,6 +120,7 @@ O jogo **não se resume à Fase 1**. Existem outros 3 quadros históricos no Mus
 | **Nova Fase 2 (Sertão 1877)** | Criar cenário da caatinga, NPC sertanejo e desafio da seca | `cenas/fase_2.tscn`, `scripts/fase_2.gd` |
 | **Nova Fase 3 (Iracema)** | Criar cenário das dunas/lagoas e narrativa de Alencar | `cenas/fase_3.tscn`, `scripts/fase_3.gd` |
 | **Nova Fase 4 (Padre Cícero)** | Criar cenário do Cariri/Juazeiro e cortejo dos romeiros | `cenas/fase_4.tscn`, `scripts/fase_4.gd` |
+| **Desfecho & Saída dos Quadros** | Implementar animação/lógica do retorno saindo da moldura e cutscene final | `scripts/museu_fase.gd`, `scripts/Global.gd` |
 | **Fase 1 (Gameplay)** | Minigame da travessia de jangada ou entrega de manifesto | `cenas/fase_1.tscn` |
 | **Museu (Interface)** | Livro de Visitas / Álbum de Conquistas das Fases | `cenas/museu_fase.tscn` |
 | **Sonoplastia & UI** | Sons de passos, clique de botões e trilhas regionais | `audios/`, `cenas/options_menu.tscn` |
