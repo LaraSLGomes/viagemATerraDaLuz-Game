@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" path="res://assets/quadros/seca_1877_memoria.png" id="13_tex_seca"]
 [ext_resource type="Texture2D" path="res://assets/quadros/iracema_virgem_labios_mel.png" id="14_tex_iracema"]
 [ext_resource type="Texture2D" path="res://assets/quadros/padre_cicero_juazeiro.png" id="15_tex_padrecicero"]
+[ext_resource type="AudioStream" path="res://audios/sounds/ambiente_pessoas.mp3" id="16_amb_pessoas"]
 
 [sub_resource type="Environment" id="Environment_museu_real"]
 background_mode = 3
@@ -298,6 +299,13 @@ position = Vector2(2750, 384)
 stream = ExtResource("3_music")
 autoplay = true
 bus = &"musica"
+
+[node name="AmbientePessoasMuseu" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(2750, 384)
+stream = ExtResource("16_amb_pessoas")
+volume_db = -6.0
+autoplay = true
+bus = &"efeitos"
 
 [node name="ProfessoraNPC" parent="." unique_id=1285533386 instance=ExtResource("8_professora")]
 position = Vector2(880, 520)

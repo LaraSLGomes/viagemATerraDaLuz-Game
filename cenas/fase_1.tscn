@@ -1,0 +1,459 @@
+[gd_scene format=3 uid="uid://cfase1dragao01"]
+
+[ext_resource type="Script" path="res://scripts/fase_1.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/Sprites (Dragão do Mar)/Água do mar com ondas animadas.png" id="2_bg_mar"]
+[ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="3_musica"]
+[ext_resource type="PackedScene" uid="uid://digetqgrny5b8" path="res://cenas/Personagem_menino.tscn" id="4_player_menino"]
+[ext_resource type="PackedScene" uid="uid://bdragaodomar01" path="res://cenas/DragaoDoMarNPC.tscn" id="5_dragao"]
+[ext_resource type="PackedScene" uid="uid://ccolecionavelf1" path="res://cenas/ColecionavelFase1.tscn" id="6_colecionavel"]
+[ext_resource type="Texture2D" path="res://assets/fase1_processed/item_chave_antiga_icon.png" id="7_tex_chave"]
+[ext_resource type="Texture2D" path="res://assets/fase1_processed/item_lupa_investigacao_icon.png" id="8_tex_lupa"]
+[ext_resource type="Texture2D" path="res://assets/fase1_processed/item_carta_abolicionista_icon.png" id="9_tex_carta"]
+[ext_resource type="Texture2D" path="res://assets/fase1_processed/obstaculo_sacos_cafe.png" id="10_tex_sacos"]
+[ext_resource type="PackedScene" uid="uid://cgdmk0mjnhy40" path="res://cenas/options_menu.tscn" id="11_options"]
+[ext_resource type="FontFile" uid="uid://dhvxkpkoqfkpx" path="res://assets/fonts/RevMiniPixel.ttf" id="12_font"]
+
+[sub_resource type="Environment" id="Environment_fase1"]
+background_mode = 3
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.9
+glow_strength = 1.0
+glow_bloom = 0.2
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 1.12
+
+[sub_resource type="Gradient" id="Gradient_maresia"]
+offsets = PackedFloat32Array(0, 0.4, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 0.8, 0.95, 1, 0.5, 0.6, 0.85, 1, 0.3, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_portal_ouro"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1.5, 1.2, 0.5, 0, 1.8, 1.4, 0.6, 0.9, 0.5, 1.3, 1.6, 0.8, 0.2, 0.9, 1.4, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chao_praia"]
+size = Vector2(4800, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parede"]
+size = Vector2(60, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plataforma"]
+size = Vector2(280, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_obstaculo"]
+size = Vector2(300, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_portal_retorno"]
+size = Vector2(160, 240)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.12, 0.09, 0.06, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.76, 0.45, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogo"]
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
+bg_color = Color(0.10, 0.07, 0.05, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.85, 0.5, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dica"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.12, 0.08, 0.05, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.55, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Fase1" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_fase1")
+
+[node name="IluminacaoPraia" type="CanvasModulate" parent="."]
+color = Color(1, 0.97, 0.90, 1)
+
+[node name="FundoMar1" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(1365, 384)
+scale = Vector2(1, 0.5)
+texture = ExtResource("2_bg_mar")
+
+[node name="FundoMar2" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(4095, 384)
+scale = Vector2(1, 0.5)
+texture = ExtResource("2_bg_mar")
+
+[node name="ParticulasMaresia" type="CPUParticles2D" parent="."]
+position = Vector2(2400, 480)
+amount = 80
+lifetime = 4.0
+preprocess = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(2400, 200)
+direction = Vector2(-1, -0.3)
+spread = 30.0
+gravity = Vector2(0, -6)
+initial_velocity_min = 15.0
+initial_velocity_max = 35.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_maresia")
+
+[node name="ChaoPraia" type="StaticBody2D" parent="."]
+position = Vector2(2400, 590)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChaoPraia"]
+shape = SubResource("RectangleShape2D_chao_praia")
+
+[node name="ParedeEsquerda" type="StaticBody2D" parent="."]
+position = Vector2(-20, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeEsquerda"]
+shape = SubResource("RectangleShape2D_parede")
+
+[node name="ParedeDireita" type="StaticBody2D" parent="."]
+position = Vector2(4700, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeDireita"]
+shape = SubResource("RectangleShape2D_parede")
+
+[node name="PlataformasMadeira" type="Node2D" parent="."]
+
+[node name="Plat1" type="StaticBody2D" parent="PlataformasMadeira"]
+position = Vector2(850, 440)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformasMadeira/Plat1"]
+shape = SubResource("RectangleShape2D_plataforma")
+one_way_collision = true
+
+[node name="ColorRect" type="ColorRect" parent="PlataformasMadeira/Plat1"]
+offset_left = -140.0
+offset_top = -12.0
+offset_right = 140.0
+offset_bottom = 12.0
+color = Color(0.42, 0.28, 0.16, 1)
+
+[node name="Plat2" type="StaticBody2D" parent="PlataformasMadeira"]
+position = Vector2(1250, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformasMadeira/Plat2"]
+shape = SubResource("RectangleShape2D_plataforma")
+one_way_collision = true
+
+[node name="ColorRect" type="ColorRect" parent="PlataformasMadeira/Plat2"]
+offset_left = -140.0
+offset_top = -12.0
+offset_right = 140.0
+offset_bottom = 12.0
+color = Color(0.42, 0.28, 0.16, 1)
+
+[node name="Plat3" type="StaticBody2D" parent="PlataformasMadeira"]
+position = Vector2(1650, 440)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformasMadeira/Plat3"]
+shape = SubResource("RectangleShape2D_plataforma")
+one_way_collision = true
+
+[node name="ColorRect" type="ColorRect" parent="PlataformasMadeira/Plat3"]
+offset_left = -140.0
+offset_top = -12.0
+offset_right = 140.0
+offset_bottom = 12.0
+color = Color(0.42, 0.28, 0.16, 1)
+
+[node name="Plat4" type="StaticBody2D" parent="PlataformasMadeira"]
+position = Vector2(2500, 420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformasMadeira/Plat4"]
+shape = SubResource("RectangleShape2D_plataforma")
+one_way_collision = true
+
+[node name="ColorRect" type="ColorRect" parent="PlataformasMadeira/Plat4"]
+offset_left = -140.0
+offset_top = -12.0
+offset_right = 140.0
+offset_bottom = 12.0
+color = Color(0.42, 0.28, 0.16, 1)
+
+[node name="Plat5" type="StaticBody2D" parent="PlataformasMadeira"]
+position = Vector2(2950, 340)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlataformasMadeira/Plat5"]
+shape = SubResource("RectangleShape2D_plataforma")
+one_way_collision = true
+
+[node name="ColorRect" type="ColorRect" parent="PlataformasMadeira/Plat5"]
+offset_left = -140.0
+offset_top = -12.0
+offset_right = 140.0
+offset_bottom = 12.0
+color = Color(0.42, 0.28, 0.16, 1)
+
+[node name="ObstaculosCafe" type="Node2D" parent="."]
+
+[node name="SacosCafe1" type="StaticBody2D" parent="ObstaculosCafe"]
+position = Vector2(2050, 480)
+
+[node name="Sprite2D" type="Sprite2D" parent="ObstaculosCafe/SacosCafe1"]
+texture_filter = 1
+texture = ExtResource("10_tex_sacos")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ObstaculosCafe/SacosCafe1"]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_obstaculo")
+
+[node name="SacosCafe2" type="StaticBody2D" parent="ObstaculosCafe"]
+position = Vector2(3450, 480)
+
+[node name="Sprite2D" type="Sprite2D" parent="ObstaculosCafe/SacosCafe2"]
+texture_filter = 1
+texture = ExtResource("10_tex_sacos")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ObstaculosCafe/SacosCafe2"]
+position = Vector2(0, 20)
+shape = SubResource("RectangleShape2D_obstaculo")
+
+[node name="Colecionaveis" type="Node2D" parent="."]
+
+[node name="Item1_Chave" parent="Colecionaveis" instance=ExtResource("6_colecionavel")]
+position = Vector2(1250, 290)
+tipo_item = "chave"
+texto_nome = "Chave do Trapiche Alfandegário"
+
+[node name="SpriteItem" type="Sprite2D" parent="Colecionaveis/Item1_Chave"]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_tex_chave")
+
+[node name="Item2_Lupa" parent="Colecionaveis" instance=ExtResource("6_colecionavel")]
+position = Vector2(2950, 270)
+tipo_item = "lupa"
+texto_nome = "Lupa do Historiador"
+
+[node name="SpriteItem" type="Sprite2D" parent="Colecionaveis/Item2_Lupa"]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_tex_lupa")
+
+[node name="Item3_Carta" parent="Colecionaveis" instance=ExtResource("6_colecionavel")]
+position = Vector2(3800, 480)
+tipo_item = "carta"
+texto_nome = "Manifesto Abolicionista de 1884"
+
+[node name="SpriteItem" type="Sprite2D" parent="Colecionaveis/Item3_Carta"]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_tex_carta")
+
+[node name="DragaoDoMarNPC" parent="." instance=ExtResource("5_dragao")]
+position = Vector2(4150, 480)
+
+[node name="AreaPortalRetorno" type="Area2D" parent="."]
+position = Vector2(4500, 450)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaPortalRetorno"]
+shape = SubResource("RectangleShape2D_portal_retorno")
+
+[node name="LuzPortalRetorno" type="PointLight2D" parent="AreaPortalRetorno"]
+color = Color(1, 0.88, 0.45, 1)
+energy = 1.6
+texture_scale = 1.6
+
+[node name="ParticulasPortal" type="CPUParticles2D" parent="AreaPortalRetorno"]
+amount = 40
+lifetime = 2.0
+emission_shape = 3
+emission_rect_extents = Vector2(70, 110)
+direction = Vector2(0, -1)
+spread = 45.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 12.0
+initial_velocity_max = 28.0
+scale_amount_min = 2.5
+scale_amount_max = 4.5
+color_ramp = SubResource("Gradient_portal_ouro")
+
+[node name="PlayerFase1" parent="." instance=ExtResource("4_player_menino")]
+position = Vector2(250, 520)
+
+[node name="MusicaPraia" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(2400, 384)
+stream = ExtResource("3_musica")
+autoplay = true
+bus = &"musica"
+
+[node name="CanvasLayerHUD" type="CanvasLayer" parent="."]
+
+[node name="CardMissao" type="PanelContainer" parent="CanvasLayerHUD"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 440.0
+offset_bottom = 90.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayerHUD/CardMissao"]
+layout_mode = 2
+
+[node name="LabelTituloFase" type="Label" parent="CanvasLayerHUD/CardMissao/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.65, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 15
+text = "FASE 1: JANGADAS E LIBERDADE • 1884"
+
+[node name="HBoxInfo" type="HBoxContainer" parent="CanvasLayerHUD/CardMissao/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LabelNomePlayer" type="Label" parent="CanvasLayerHUD/CardMissao/VBox/HBoxInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.8, 0.72, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 13
+text = "Herói: Bento"
+
+[node name="LabelPontos" type="Label" parent="CanvasLayerHUD/CardMissao/VBox/HBoxInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 13
+text = "Pontos: 0"
+
+[node name="LabelItens" type="Label" parent="CanvasLayerHUD/CardMissao/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.92, 0.75, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 13
+text = "Artefatos Históricos: 0/3"
+
+[node name="BotaoConfiguracoesHUD" type="Button" parent="CanvasLayerHUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -170.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_hud")
+text = "CONFIGURAÇÕES"
+
+[node name="ContainerDicaPortal" type="CenterContainer" parent="CanvasLayerHUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="LabelDicaPortal" type="Label" parent="CanvasLayerHUD/ContainerDicaPortal"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.65, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_dica")
+text = "Pressione [ ESPAÇO ] para retornar ao Museu da UNIFOR com a história viva!"
+
+[node name="PainelDialogoFase1" type="PanelContainer" parent="CanvasLayerHUD"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 60.0
+offset_top = -190.0
+offset_right = -60.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogo")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayerHUD/PainelDialogoFase1"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayerHUD/PainelDialogoFase1/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LabelNomeNPC" type="Label" parent="CanvasLayerHUD/PainelDialogoFase1/MarginContainer/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 18
+text = "Dragão do Mar"
+
+[node name="RichTextLabelFala" type="RichTextLabel" parent="CanvasLayerHUD/PainelDialogoFase1/MarginContainer/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_fonts/normal_font = ExtResource("12_font")
+theme_override_font_sizes/normal_font_size = 17
+scroll_active = false
+autowrap_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="CanvasLayerHUD/PainelDialogoFase1/MarginContainer/VBox"]
+layout_mode = 2
+alignment = 2
+
+[node name="LabelIndicadorFala" type="Label" parent="CanvasLayerHUD/PainelDialogoFase1/MarginContainer/VBox/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 14
+text = "[ Enter / Espaço / Clique ] ▶"
+
+[node name="FadeTransicao" type="ColorRect" parent="CanvasLayerHUD"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.03, 0.05, 1)
+
+[node name="options_menu" parent="CanvasLayerHUD" instance=ExtResource("11_options")]
+visible = false
