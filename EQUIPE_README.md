@@ -1,0 +1,56 @@
+# 🚀 Guia de Desenvolvimento Colaborativo & Status do Projeto
+**Viagem à Terra da Luz (Godot 4)**
+
+---
+
+## 1. 📋 O que Já Foi Feito
+
+### 👤 Sistema de Personagem & Customização
+- **Spritesheets 4x3:** Substituição dos moldes legados e matrizes 6x6 por matrizes padronizadas 4 colunas × 3 linhas (Baixo, Cima, Direita), com `flip_h` no script para esquerda.
+- **Palette Swap Shaders:** Customização de tons de pele (Clara, Média, Escura/Negra) e camisa (Vermelha, Azul, Verde, Amarela).
+- **5 Cortes de Cabelo por Gênero:** Cabelos estilizados em spritesheets próprios acompanhando a matriz 4x3.
+- **Persistência Global:** [`Global.gd`](scripts/Global.gd) preservando todas as escolhas entre cenas.
+
+### 🏛️ Museu da UNIFOR (Área Hub)
+- **Cenário Amplo (~5500px):** Galeria ampla com iluminação de spots, CanvasModulate e poeira suspensa.
+- **Quadros Históricos Interativos:** Componente modular [`QuadroHistorico.tscn`](cenas/QuadroHistorico.tscn) com balão de interação e modal em tela cheia com arte em Alta Definição (HD) e ficha técnica de 4 obras cearenses.
+- **Mobiliário Modular Integrado:** Bancos, vitrines históricas, pedestais com estátuas e placas de ala recortados de `assets/Museu Sprites/`.
+- **NPCs Visitantes (Estudantes):** Figurantes andando de forma autônoma pelo salão com variações de cabelo, pele e gênero.
+- **Portal Histórico:** Efeito luminoso e portal no quadro dos jangadeiros que leva à Fase 1.
+
+### 🌊 Fase 1: "Jangadas e Liberdade • 1884 - Dragão do Mar"
+- **Cenário Histórico da Praia do Peixe:** Areia, estrada de terra, ondas do mar animadas e atmosfera litorânea.
+- **NPC Histórico:** Dragão do Mar com diálogo explicativo sobre a recusa em transportar escravizados no Ceará.
+- **Mecânica de Coleta:** Colecionáveis de documentos históricos com interface de contagem.
+
+---
+
+## 2. 👥 Como Trabalhar em Equipe Sem Conflito no Git (Godot 4)
+
+> ⚠️ **Atenção:** No Godot, os arquivos `.tscn` (cenas) são arquivos de texto estruturados. Se duas pessoas editarem a mesma cena ao mesmo tempo na mesma branch, haverá conflito de merge de IDs que pode corromper a cena.
+
+### As 3 Regras de Ouro:
+1. **Nunca commitar direto na `main`:**
+   Toda nova tarefa deve ser feita em uma branch própria:
+   ```bash
+   git checkout -b feature/nome-da-tarefa
+   ```
+2. **Divisão Modular por Arquivo:**
+   - Quem mexe em **Lógica/Fase 1** mexe em `cenas/fase_1.tscn` e `scripts/fase_1.gd`.
+   - Quem mexe em **Arte/Museu** mexe em sub-cenas dedicadas.
+   - Sempre que possível, converta elementos em **sub-cenas instanciadas** (ex: criar uma cena para cada minigame ou NPC), para que ninguém edite a mesma cena raiz ao mesmo tempo.
+3. **Rotina de Sincronização:**
+   - **Antes de começar:** `git checkout main` -> `git pull origin main` -> `git checkout sua-branch` -> `git merge main`.
+   - **Ao terminar:** `git push origin sua-branch` e abra um Pull Request (PR) para revisão e merge no GitHub.
+
+---
+
+## 3. 🎯 Próximos Passos (Divisão de Tarefas Sugerida)
+
+| Área | Tarefa | Arquivos de Foco |
+|---|---|---|
+| **Fase 1 (Gameplay)** | Minigame da travessia de jangada ou entrega de manifesto | `cenas/fase_1.tscn`, `scripts/fase_1.gd` |
+| **Fase 1 (Conclusão)** | Cutscene/diálogo final com Dragão do Mar e portal de retorno | `cenas/fase_1.tscn`, `cenas/DragaoDoMarNPC.tscn` |
+| **Museu (Interface)** | Livro de Visitas / Álbum de Conquistas das Fases | `assets/Museu Sprites/5. ...`, `cenas/museu_fase.tscn` |
+| **Sonoplastia & UI** | Sons de passos, clique de botões e trilha regional da praia | `audios/`, `cenas/options_menu.tscn` |
+| **NPCs & Roteiro** | Variações de diálogo da Professora Sofia ao voltar da fase | `scripts/DialogoProfessora.gd` |
