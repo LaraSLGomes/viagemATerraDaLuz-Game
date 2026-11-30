@@ -157,7 +157,10 @@ func exibir_modal_quadro(dados: Dictionary) -> void:
 	if is_instance_valid(modal_descricao):
 		modal_descricao.text = dados.get("descricao", "")
 	if is_instance_valid(modal_textura):
-		modal_textura.texture = dados.get("textura", null)
+		var tex: Texture2D = dados.get("textura_hd", null)
+		if tex == null:
+			tex = dados.get("textura", null)
+		modal_textura.texture = tex
 		
 	modal_quadro.visible = true
 	modal_quadro.modulate.a = 0.0
