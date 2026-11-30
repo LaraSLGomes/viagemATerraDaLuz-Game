@@ -88,6 +88,23 @@ func _ready() -> void:
 	if is_instance_valid(label_dica_interacao):
 		label_dica_interacao.visible = false
 
+	# Retorno triunfal saindo da moldura do quadro após concluir a missão
+	if Engine.has_singleton("Global") or has_node("/root/Global"):
+		var g: Node = get_node("/root/Global")
+		var retorno_id: String = str(g.get("quadro_retorno_id"))
+		if retorno_id == "jangadeiros":
+			g.set("quadro_retorno_id", "")
+			var quadro_ref: Node2D = find_child("Quadro1_Jangadeiros", true, false) as Node2D
+			var target_pos: Vector2 = quadro_ref.position if is_instance_valid(quadro_ref) else Vector2(1250, 430)
+			var player_node: Node2D = player.get_parent() if is_instance_valid(player) and player.get_parent() is Node2D and player.get_parent() != self else player
+			if is_instance_valid(player_node):
+				player_node.position = Vector2(target_pos.x, 520)
+				player_node.visible = true
+				player_node.modulate.a = 0.0
+				var tween_saida: Tween = create_tween().set_parallel(true)
+				tween_saida.tween_property(player_node, "modulate:a", 1.0, 0.6)
+				tween_saida.tween_property(player_node, "position:y", 520.0, 0.6).from(target_pos.y - 40.0)
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _modal_aberto:

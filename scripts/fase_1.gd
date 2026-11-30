@@ -68,17 +68,18 @@ func _ready() -> void:
 		sexo_escolhido = str(g.sexo)
 		nome_heroi = str(g.nome_personagem)
 
-	var player_existente: Node2D = get_node_or_null("PlayerFase1") as Node2D
+	var player_existente: Node2D = find_child("PlayerFase1", true, false) as Node2D
 	if sexo_escolhido == "feminina":
 		var pos_inicial: Vector2 = player_existente.position if is_instance_valid(player_existente) else Vector2(250, 520)
 		var cena_fem: PackedScene = load("res://cenas/Personagem_menina.tscn")
 		if cena_fem:
+			var parent_node: Node = player_existente.get_parent() if is_instance_valid(player_existente) else self
 			if is_instance_valid(player_existente):
 				player_existente.queue_free()
 			var novo_player: Node2D = cena_fem.instantiate() as Node2D
 			novo_player.name = "PlayerFase1"
 			novo_player.position = pos_inicial
-			add_child(novo_player)
+			parent_node.add_child(novo_player)
 			player = novo_player.find_child("CharacterBody2D", true, false) as CharacterBody2D
 
 	if not is_instance_valid(player):
@@ -213,6 +214,14 @@ func _on_portal_retorno_exited(body: Node2D) -> void:
 
 func _voltar_ao_museu() -> void:
 	_em_transicao = true
+	if Engine.has_singleton("Global") or has_node("/root/Global"):
+		var g: Node = get_node("/root/Global")
+		g.set("quadro_retorno_id", "jangadeiros")
+		var concluidas: Array = g.get("fases_concluidas") if g.get("fases_concluidas") != null else []
+		if not ("fase_1" in concluidas):
+			concluidas.append("fase_1")
+			g.set("fases_concluidas", concluidas)
+
 	var fade: ColorRect = find_child("FadeTransicao", true, false) as ColorRect
 	var tween: Tween = create_tween()
 	if is_instance_valid(fade):
