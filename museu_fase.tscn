@@ -10,6 +10,12 @@
 [ext_resource type="Script" uid="uid://beumkl1jrtpmh" path="res://scripts/DialogoProfessora.gd" id="7_dialogo"]
 [ext_resource type="PackedScene" uid="uid://c7m5p2q0w8k4y" path="res://cenas/ProfessoraNPC.tscn" id="8_professora"]
 [ext_resource type="Texture2D" uid="uid://bkcv3cy3bwqcv" path="res://assets/manual.jpg" id="9_2pyqi"]
+[ext_resource type="PackedScene" uid="uid://bquadrohist01" path="res://cenas/QuadroHistorico.tscn" id="10_quadro"]
+[ext_resource type="PackedScene" uid="uid://bestudantefig01" path="res://cenas/EstudanteFigurante.tscn" id="11_estudante"]
+[ext_resource type="Texture2D" path="res://assets/quadros/jangadeiros_dragao_do_mar.png" id="12_tex_jangada"]
+[ext_resource type="Texture2D" path="res://assets/quadros/seca_1877_memoria.png" id="13_tex_seca"]
+[ext_resource type="Texture2D" path="res://assets/quadros/iracema_virgem_labios_mel.png" id="14_tex_iracema"]
+[ext_resource type="Texture2D" path="res://assets/quadros/padre_cicero_juazeiro.png" id="15_tex_padrecicero"]
 
 [sub_resource type="Environment" id="Environment_museu_real"]
 background_mode = 3
@@ -31,7 +37,7 @@ offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
 colors = PackedColorArray(0.9, 0.95, 1, 0, 0.95, 0.92, 0.82, 0.4, 1, 0.9, 0.7, 0.3, 0.9, 0.95, 1, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chao"]
-size = Vector2(2850, 60)
+size = Vector2(5600, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_parede"]
 size = Vector2(60, 900)
@@ -87,6 +93,40 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_quadro"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.10, 0.07, 0.05, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92, 0.78, 0.42, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.75)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_fechar"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.22, 0.15, 0.10, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.70, 0.40, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [node name="MuseuFase" type="Node2D" unique_id=1006936044]
 script = ExtResource("1_script")
 
@@ -96,9 +136,15 @@ environment = SubResource("Environment_museu_real")
 [node name="IluminacaoMuseu" type="CanvasModulate" parent="." unique_id=1095295558]
 color = Color(0.85, 0.88, 0.95, 1)
 
-[node name="FundoMuseu" type="Sprite2D" parent="." unique_id=1910569166]
+[node name="FundoMuseuAlaOeste" type="Sprite2D" parent="." unique_id=1910569166]
 texture_filter = 1
 position = Vector2(1376, 384)
+scale = Vector2(1, 0.5)
+texture = ExtResource("2_bg_museu")
+
+[node name="FundoMuseuAlaLeste" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(4128, 384)
 scale = Vector2(1, 0.5)
 texture = ExtResource("2_bg_museu")
 
@@ -126,13 +172,13 @@ scale_amount_max = 5.0
 color_ramp = SubResource("Gradient_portal_luz")
 
 [node name="PoeiraMuseu" type="CPUParticles2D" parent="." unique_id=871287415]
-position = Vector2(1376, 350)
-amount = 55
+position = Vector2(2750, 350)
+amount = 110
 lifetime = 6.0
 preprocess = 2.0
 randomness = 0.5
 emission_shape = 3
-emission_rect_extents = Vector2(1350, 380)
+emission_rect_extents = Vector2(2750, 380)
 direction = Vector2(0, -1)
 spread = 60.0
 gravity = Vector2(0, -4)
@@ -143,7 +189,7 @@ scale_amount_max = 3.5
 color_ramp = SubResource("Gradient_poeira_sala")
 
 [node name="ChaoColisao" type="StaticBody2D" parent="." unique_id=1396557981]
-position = Vector2(1376, 590)
+position = Vector2(2750, 590)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChaoColisao" unique_id=697652069]
 shape = SubResource("RectangleShape2D_chao")
@@ -155,7 +201,7 @@ position = Vector2(-20, 300)
 shape = SubResource("RectangleShape2D_parede")
 
 [node name="ParedeDireita" type="StaticBody2D" parent="." unique_id=808935280]
-position = Vector2(2760, 300)
+position = Vector2(5510, 300)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeDireita" unique_id=560451379]
 shape = SubResource("RectangleShape2D_parede")
@@ -167,16 +213,94 @@ position = Vector2(1716, 456)
 position = Vector2(460, -42)
 shape = SubResource("RectangleShape2D_portal_area")
 
+[node name="QuadrosDeExposicao" type="Node2D" parent="."]
+
+[node name="Quadro1_Jangadeiros" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+position = Vector2(1250, 430)
+id_obra = "jangadeiros"
+titulo_obra = "Arrasto das Jangadas"
+autor_obra = "Vicente Leite, 1928"
+ano_obra = "Acervo Fundação Edson Queiroz"
+descricao_obra = "Uma homenagem vívida aos jangadeiros cearenses e à bravura nas ondas da Ponta de Mucuripe. A mobilização desses homens do mar sob a liderança de Chico da Matilde (Dragão do Mar) fez do Ceará a primeira província brasileira a abolir a escravidão, em 1884."
+textura_quadro = ExtResource("12_tex_jangada")
+
+[node name="Quadro2_Seca" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+position = Vector2(3050, 430)
+id_obra = "seca_1877"
+titulo_obra = "Vozes da Caatinga"
+autor_obra = "Cena Histórica do Sertão, séc. XIX"
+ano_obra = "Memória da Seca dos Três Setes"
+descricao_obra = "Retrata a resistência perseverante do povo sertanejo frente às grandes secas do semiárido cearense. Entre a aspereza dos mandacarus e o calor da terra, forjou-se a riqueza poética dos cordéis, das cantorias e a fé inabalável do povo de nossa terra."
+textura_quadro = ExtResource("13_tex_seca")
+
+[node name="Quadro3_Iracema" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+position = Vector2(3850, 430)
+id_obra = "iracema"
+titulo_obra = "Lendas do Alencar (Iracema)"
+autor_obra = "Inspirado na obra de José de Alencar"
+ano_obra = "Clássicos do Romantismo Brasileiro"
+descricao_obra = "A lenda da virgem dos lábios de mel que tinha os cabelos mais negros que a asa da graúna. Obra-prima fundadora da identidade literária cearense, unindo o mito indígena Tabajara à chegada dos primeiros navegantes lusitanos nas praias alencarinas."
+textura_quadro = ExtResource("14_tex_iracema")
+
+[node name="Quadro4_PadreCicero" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+position = Vector2(4650, 430)
+id_obra = "padre_cicero"
+titulo_obra = "Romeiros da Fé de Juazeiro"
+autor_obra = "Arte Popular do Cariri Cearense"
+ano_obra = "Tradição do Sertão Místico"
+descricao_obra = "A celebração das romarias ao Juazeiro do Norte e a figura transformadora do Padre Cícero Romão Batista. Um movimento sociocultural de imensa relevância econômica, espiritual e artesanal que até hoje ecoa pelas colinas do Horto."
+textura_quadro = ExtResource("15_tex_padrecicero")
+
+[node name="EstudantesFigurantes" type="Node2D" parent="."]
+
+[node name="Estudante1" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
+position = Vector2(1100, 520)
+limite_min_x = 400.0
+limite_max_x = 1800.0
+sexo_npc = "feminina"
+estilo_cabelo_npc = "ondulado"
+
+[node name="Estudante2" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
+position = Vector2(1500, 520)
+limite_min_x = 700.0
+limite_max_x = 2100.0
+sexo_npc = "masculino"
+estilo_cabelo_npc = "crespo_curto"
+
+[node name="Estudante3" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
+position = Vector2(2900, 520)
+limite_min_x = 2400.0
+limite_max_x = 3500.0
+sexo_npc = "feminina"
+estilo_cabelo_npc = "curto"
+
+[node name="Estudante4" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
+position = Vector2(3600, 520)
+limite_min_x = 3100.0
+limite_max_x = 4200.0
+sexo_npc = "masculino"
+estilo_cabelo_npc = "longo"
+
+[node name="Estudante5" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
+position = Vector2(4400, 520)
+limite_min_x = 3900.0
+limite_max_x = 5200.0
+sexo_npc = "feminina"
+estilo_cabelo_npc = "crespo_grande"
+
 [node name="PlayerMuseu" parent="." unique_id=1715880864 instance=ExtResource("4_player_menino")]
 visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(380, 520)
 
 [node name="MusicaMuseu" type="AudioStreamPlayer2D" parent="." unique_id=2020998885]
-position = Vector2(1376, 384)
+position = Vector2(2750, 384)
 stream = ExtResource("3_music")
 autoplay = true
 bus = &"musica"
+
+[node name="ProfessoraNPC" parent="." unique_id=1285533386 instance=ExtResource("8_professora")]
+position = Vector2(880, 520)
 
 [node name="CanvasLayerHUD" type="CanvasLayer" parent="." unique_id=522563268]
 
@@ -241,7 +365,7 @@ theme_override_constants/shadow_offset_y = 2
 theme_override_fonts/font = ExtResource("6_font")
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_dica_bg")
-text = "Pressione [ ESPAÇO ] para interagir e tocar no Quadro Mágico"
+text = "Pressione [ ESPAÇO ] para tocar no Quadro Mágico e entrar no Portal"
 
 [node name="FadeTransicao" type="ColorRect" parent="CanvasLayerHUD" unique_id=1523681814]
 visible = false
@@ -257,8 +381,93 @@ color = Color(0.04, 0.03, 0.05, 1)
 [node name="options_menu" parent="CanvasLayerHUD" unique_id=500623810 instance=ExtResource("5_options")]
 visible = false
 
-[node name="ProfessoraNPC" parent="." unique_id=1285533386 instance=ExtResource("8_professora")]
-position = Vector2(880, 520)
+[node name="ModalQuadroHistorico" type="Control" parent="CanvasLayerHUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ModalBackdrop" type="ColorRect" parent="CanvasLayerHUD/ModalQuadroHistorico"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayerHUD/ModalQuadroHistorico"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PainelQuadro" type="PanelContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer"]
+custom_minimum_size = Vector2(850, 480)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_quadro")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ContainerVisualObra" type="VBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+alignment = 1
+
+[node name="ModalTexturaObra" type="TextureRect" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerVisualObra"]
+custom_minimum_size = Vector2(340, 240)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ContainerInfoObra" type="VBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="ModalTituloObra" type="Label" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.50, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 22
+text = "Arrasto das Jangadas"
+
+[node name="ModalAutorObra" type="Label" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.75, 0.60, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 14
+text = "Vicente Leite, 1928 • Acervo Fundação Edson Queiroz"
+
+[node name="HSeparator" type="HSeparator" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
+layout_mode = 2
+
+[node name="ModalDescricaoObra" type="RichTextLabel" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.94, 0.92, 0.86, 1)
+theme_override_fonts/normal_font = ExtResource("6_font")
+theme_override_font_sizes/normal_font_size = 16
+text = "Descrição histórica da obra em destaque."
+
+[node name="HBoxBotoes" type="HBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
+layout_mode = 2
+alignment = 2
+
+[node name="ModalBotaoFechar" type="Button" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra/HBoxBotoes"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.70, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_fechar")
+text = "Fechar [ ESC ]"
 
 [node name="CanvasLayerDialogo" type="CanvasLayer" parent="." unique_id=1326629978]
 layer = 5
