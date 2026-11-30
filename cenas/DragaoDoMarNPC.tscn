@@ -1,0 +1,70 @@
+[gd_scene load_steps=7 format=3 uid="uid://bdragaodomar01"]
+
+[ext_resource type="Script" path="res://scripts/DragaoDoMarNPC.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/fase1_processed/jangada_dragao_npc.png" id="2_tex_jangada"]
+[ext_resource type="FontFile" uid="uid://dhvxkpkoqfkpx" path="res://assets/fonts/RevMiniPixel.ttf" id="3_font"]
+[ext_resource type="AudioStream" uid="uid://72rts4j024f2" path="res://audios/npcs/fala_jangadeiro_1.ogg" id="4_audio"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(340, 260)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tag"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.12, 0.08, 0.04, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.82, 0.45, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="DragaoDoMarNPC" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="SpriteJangada" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -60)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_tex_jangada")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-220, 20, 220, 20, 180, 60, -180, 60)
+
+[node name="AreaInteracao" type="Area2D" parent="."]
+position = Vector2(0, -60)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaInteracao"]
+shape = SubResource("RectangleShape2D_area")
+
+[node name="IndicadorInteracao" type="Label" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -220.0
+offset_right = 110.0
+offset_bottom = -190.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.92, 0.65, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_tag")
+text = "[ Espaço ] Ouvir Dragão do Mar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AudioFala" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_audio")
+bus = &"efeitos"

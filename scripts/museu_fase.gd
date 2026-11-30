@@ -3,7 +3,9 @@ extends Node2D
 ## Gerencia a atmosfera solene do museu, expansão com quadros históricos,
 ## figurantes estudantes, interação com quadros-portais e HUD/Opções.
 
-const CENA_PUZZLE_UM: String = "res://cenas/puzzle_um.tscn"
+const CENA_FASE_1: String = "res://cenas/fase_1.tscn"
+const SOM_PORTAL: AudioStream = preload("res://audios/personagem/portal_quadro.ogg")
+const SOM_AMBIENTE_PESSOAS: AudioStream = preload("res://audios/sounds/ambiente_pessoas.mp3")
 
 var _em_transicao: bool = false
 var _modal_aberto: bool = false
@@ -125,13 +127,19 @@ func _on_portal_body_exited(body: Node2D) -> void:
 
 func _entrar_no_quadro_portal() -> void:
 	_em_transicao = true
+	var sfx: AudioStreamPlayer = AudioStreamPlayer.new()
+	sfx.stream = SOM_PORTAL
+	sfx.bus = &"efeitos"
+	add_child(sfx)
+	sfx.play()
+
 	var tween: Tween = create_tween().set_parallel(true)
 	var fade_overlay: ColorRect = find_child("FadeTransicao", true, false) as ColorRect
 	if is_instance_valid(fade_overlay):
 		fade_overlay.visible = true
 		tween.tween_property(fade_overlay, "modulate:a", 1.0, 0.5)
 	tween.chain().tween_callback(func() -> void:
-		get_tree().change_scene_to_file(CENA_PUZZLE_UM)
+		get_tree().change_scene_to_file(CENA_FASE_1)
 	)
 
 
