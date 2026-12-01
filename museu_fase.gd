@@ -1,21 +1,40 @@
 extends Node2D
-## Controlador da ambientação do Museu (Museu da UNIFOR - Hub da História)
-## Gerencia a atmosfera solene do museu, expansão com quadros históricos,
-## figurantes estudantes, interação com quadros-portais e HUD/Opções.
+## Controlador da ambientação do Museu (Museu da UNIFOR - Hub Central)
+## Gerencia a atmosfera solene do museu, quadros históricos interativos,
+## progressão sequencial de quadros-portais, interação com a Professora Sofia,
+## figurantes estudantes e HUD/Opções.
 
 const CENA_FASE_1: String = "res://cenas/fase_1.tscn"
 const SOM_PORTAL: AudioStream = preload("res://audios/personagem/portal_quadro.ogg")
 const SOM_AMBIENTE_PESSOAS: AudioStream = preload("res://audios/sounds/ambiente_pessoas.mp3")
 
+const MAPA_QUADROS_RETORNO: Dictionary = {
+	"jangadeiros": "Quadro1_DragaoDoMar",
+	"fase_1": "Quadro1_DragaoDoMar",
+	"cariri_lampiao": "Quadro5_CaririLampiao",
+	"fase_2_cariri": "Quadro5_CaririLampiao",
+	"seca_patu_1932": "Quadro6_SegredoPatu",
+	"fase_3_patu": "Quadro6_SegredoPatu",
+	"iracema": "Quadro7_Iracema",
+	"fase_4_iracema": "Quadro7_Iracema",
+}
+
 var _em_transicao: bool = false
 var _modal_aberto: bool = false
+var _jogador_proximo_professora: bool = false
+var _primeiro_portal_despertado: bool = false
+var _dados_quadro_atual: Dictionary = {}
+var _tween_aviso: Tween
 
 @onready var options_menu: Control = find_child("options_menu", true, false) as Control
 @onready var btn_config: Button = find_child("BotaoConfiguracoesHUD", true, false) as Button
 @onready var label_nome_player: Label = find_child("LabelNomePlayer", true, false) as Label
 @onready var label_dica_interacao: Label = find_child("LabelDicaInteracao", true, false) as Label
+@onready var label_aviso_museu: Label = find_child("LabelAvisoMuseu", true, false) as Label
 @onready var player: CharacterBody2D = find_child("PlayerMuseu", true, false) as CharacterBody2D
-@onready var area_portal_quadro: Area2D = find_child("AreaPortalQuadro", true, false) as Area2D
+@onready var area_professora: Area2D = find_child("AreaProfessora", true, false) as Area2D
+@onready var dialogo_layer: CanvasLayer = find_child("CanvasLayerDialogo", true, false) as CanvasLayer
+@onready var professora_npc: Node2D = find_child("ProfessoraNPC", true, false) as Node2D
 
 # Componentes do Modal de Obras Históricas
 @onready var modal_quadro: Control = find_child("ModalQuadroHistorico", true, false) as Control
@@ -24,8 +43,7 @@ var _modal_aberto: bool = false
 @onready var modal_autor: Label = find_child("ModalAutorObra", true, false) as Label
 @onready var modal_descricao: RichTextLabel = find_child("ModalDescricaoObra", true, false) as RichTextLabel
 @onready var modal_btn_fechar: Button = find_child("ModalBotaoFechar", true, false) as Button
-
-var _jogador_proximo_quadro: bool = false
+@onready var modal_btn_entrar_portal: Button = find_child("ModalBotaoEntrarPortal", true, false) as Button
 
 
 func _ready() -> void:
@@ -42,23 +60,44 @@ func _ready() -> void:
 	if is_instance_valid(modal_btn_fechar):
 		modal_btn_fechar.pressed.connect(fechar_modal_quadro)
 
+	if is_instance_valid(modal_btn_entrar_portal):
+		modal_btn_entrar_portal.pressed.connect(_on_modal_entrar_portal_pressed)
+		modal_btn_entrar_portal.visible = false
+
 	if is_instance_valid(modal_quadro):
 		modal_quadro.visible = false
 
-	# Instancia o personagem escolhido (Menino ou Menina)
+	if is_instance_valid(label_aviso_museu):
+		label_aviso_museu.visible = false
+		label_aviso_museu.modulate.a = 0.0
+
+	if is_instance_valid(dialogo_layer) and dialogo_layer.has_signal("guia_fechado"):
+		dialogo_layer.connect("guia_fechado", _on_guia_intro_fechado)
+
+	# Lê dados globais do personagem e progresso
 	var sexo_escolhido: String = "masculino"
 	var nome_heroi: String = "Bento"
-	if Engine.has_singleton("Global") or has_node("/root/Global"):
-		var g: Node = get_node("/root/Global")
+	var pular_intro_museu: bool = false
+	var retorno_id: String = ""
+	var fases_ja_concluidas: Array = []
+
+	var g: Node = get_node_or_null("/root/Global")
+	if is_instance_valid(g):
 		sexo_escolhido = str(g.sexo)
 		nome_heroi = str(g.nome_personagem)
+		g.set("fase_atual", "museu")
+		g.set("cena_atual_path", "res://cenas/museu_fase.tscn")
+		retorno_id = str(g.get("quadro_retorno_id"))
+		var fc = g.get("fases_concluidas")
+		if fc is Array:
+			fases_ja_concluidas = fc
+		pular_intro_museu = bool(g.get("intro_museu_concluida")) or bool(g.get("restaurar_posicao_salva")) or retorno_id != ""
+
+	# Se o jogador já retornou de algum quadro ou já tem fases concluídas, o hub já está desperto
+	if fases_ja_concluidas.size() > 0 or retorno_id != "":
+		_primeiro_portal_despertado = true
 
 	# Se for menina e o PlayerMuseu atual for o menino padrão, substitui pela cena feminina
-	var pular_intro_museu: bool = false
-	if has_node("/root/Global"):
-		var g_check: Node = get_node("/root/Global")
-		pular_intro_museu = bool(g_check.get("intro_museu_concluida")) or bool(g_check.get("restaurar_posicao_salva")) or str(g_check.get("quadro_retorno_id")) != ""
-
 	var player_existente: Node2D = get_node_or_null("PlayerMuseu") as Node2D
 	if sexo_escolhido == "feminina":
 		var pos_inicial: Vector2 = player_existente.position if is_instance_valid(player_existente) else Vector2(380, 520)
@@ -74,97 +113,300 @@ func _ready() -> void:
 			novo_player.modulate.a = 1.0 if pular_intro_museu else 0.0
 			add_child(novo_player)
 			player = novo_player.find_child("CharacterBody2D", true, false) as CharacterBody2D
-			var dialogo_node: Node = find_child("CanvasLayerDialogo", true, false)
-			if is_instance_valid(dialogo_node):
-				dialogo_node.set("player_root", novo_player)
-				dialogo_node.set("player", player)
-				if dialogo_node.has_method("_definir_bloqueio_jogador"):
-					dialogo_node.call("_definir_bloqueio_jogador", not pular_intro_museu)
+			if is_instance_valid(dialogo_layer):
+				dialogo_layer.set("player_root", novo_player)
+				dialogo_layer.set("player", player)
+				if dialogo_layer.has_method("_definir_bloqueio_jogador"):
+					dialogo_layer.call("_definir_bloqueio_jogador", not pular_intro_museu)
 
 	if not is_instance_valid(player):
 		player = find_child("CharacterBody2D", true, false) as CharacterBody2D
 
 	# Restaura posição salva ao carregar um jogo do SaveManager
-	if has_node("/root/Global"):
-		var g_pos: Node = get_node("/root/Global")
-		if bool(g_pos.get("restaurar_posicao_salva")):
-			var pos_salva: Vector2 = g_pos.get("posicao_jogador_salva")
-			g_pos.set("restaurar_posicao_salva", false)
-			if is_instance_valid(player):
-				player.global_position = pos_salva
-				var p_pai: Node = player.get_parent()
-				if p_pai is Node2D and p_pai != self:
-					(p_pai as Node2D).visible = true
-					(p_pai as Node2D).modulate.a = 1.0
-				player.set("bloqueado", false)
+	if is_instance_valid(g) and bool(g.get("restaurar_posicao_salva")):
+		var pos_salva: Vector2 = g.get("posicao_jogador_salva")
+		g.set("restaurar_posicao_salva", false)
+		_primeiro_portal_despertado = true
+		if is_instance_valid(player):
+			player.global_position = pos_salva
+			var p_pai: Node = player.get_parent()
+			if p_pai is Node2D and p_pai != self:
+				(p_pai as Node2D).visible = true
+				(p_pai as Node2D).modulate.a = 1.0
+			player.set("bloqueado", false)
 
 	# Atualiza o nome do protagonista personalizado
 	if is_instance_valid(label_nome_player):
 		label_nome_player.text = "Expedição: %s" % nome_heroi
 
-	if is_instance_valid(area_portal_quadro):
-		area_portal_quadro.body_entered.connect(_on_portal_body_entered)
-		area_portal_quadro.body_exited.connect(_on_portal_body_exited)
+	if is_instance_valid(area_professora):
+		area_professora.body_entered.connect(_on_professora_body_entered)
+		area_professora.body_exited.connect(_on_professora_body_exited)
 
 	if is_instance_valid(label_dica_interacao):
 		label_dica_interacao.visible = false
+		label_dica_interacao.text = "[ E ] Falar com Professora Sofia"
+
+	# Atualiza estados visuais dos 7 quadros da galeria (Exposição / Bloqueado / Ativo / Concluído)
+	_atualizar_progressao_quadros(false)
 
 	# Retorno triunfal saindo da moldura do quadro após concluir a missão
-	if Engine.has_singleton("Global") or has_node("/root/Global"):
-		var g: Node = get_node("/root/Global")
-		var retorno_id: String = str(g.get("quadro_retorno_id"))
-		if retorno_id == "jangadeiros":
-			g.set("quadro_retorno_id", "")
-			var quadro_ref: Node2D = find_child("Quadro1_Jangadeiros", true, false) as Node2D
-			var target_pos: Vector2 = quadro_ref.position if is_instance_valid(quadro_ref) else Vector2(1250, 430)
-			var player_node: Node2D = player.get_parent() if is_instance_valid(player) and player.get_parent() is Node2D and player.get_parent() != self else player
-			if is_instance_valid(player_node):
-				player_node.position = Vector2(target_pos.x, 520)
-				player_node.visible = true
-				player_node.modulate.a = 0.0
-				var tween_saida: Tween = create_tween().set_parallel(true)
-				tween_saida.tween_property(player_node, "modulate:a", 1.0, 0.6)
-				tween_saida.tween_property(player_node, "position:y", 520.0, 0.6).from(target_pos.y - 40.0)
+	if is_instance_valid(g) and retorno_id != "":
+		g.set("quadro_retorno_id", "")
+		_executar_retorno_de_quadro(retorno_id)
+
+
+func _on_guia_intro_fechado() -> void:
+	if not _primeiro_portal_despertado:
+		_mostrar_aviso_museu("Explore os quadros ou fale com a Professora Sofia [ E ] para iniciar a expedição!", 5.0)
+
+
+func _executar_retorno_de_quadro(retorno_id: String) -> void:
+	var nome_no: String = str(MAPA_QUADROS_RETORNO.get(retorno_id, "Quadro1_DragaoDoMar"))
+	var quadro_ref: Node2D = find_child(nome_no, true, false) as Node2D
+	var target_pos: Vector2 = quadro_ref.position if is_instance_valid(quadro_ref) else Vector2(1350, 418)
+	var player_node: Node2D = player.get_parent() if is_instance_valid(player) and player.get_parent() is Node2D and player.get_parent() != self else player
+
+	if is_instance_valid(player_node):
+		player_node.position = Vector2(target_pos.x, 520.0)
+		player_node.visible = true
+		player_node.modulate.a = 0.0
+		var tween_saida: Tween = create_tween().set_parallel(true)
+		tween_saida.tween_property(player_node, "modulate:a", 1.0, 0.6)
+		tween_saida.tween_property(player_node, "position:y", 520.0, 0.6).from(target_pos.y - 30.0)
+
+	var sfx: AudioStreamPlayer = AudioStreamPlayer.new()
+	sfx.stream = SOM_PORTAL
+	sfx.bus = &"efeitos"
+	add_child(sfx)
+	sfx.play()
+	sfx.finished.connect(sfx.queue_free)
+
+	# Reavalia os portais e anuncia o próximo quadro desbloqueado
+	var proximo_portal: QuadroHistorico = _obter_portal_ativo_atual()
+	if is_instance_valid(proximo_portal):
+		_mostrar_aviso_museu("Obra concluída! Novo quadro iluminado na galeria: %s!" % proximo_portal.titulo_obra, 5.5)
+	else:
+		_mostrar_aviso_museu("Todas as obras da galeria foram concluídas! Fale com a Professora Sofia [ E ]!", 6.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _modal_aberto:
-		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept"):
+		if _eh_tecla_interagir(event) and bool(_dados_quadro_atual.get("portal_liberado", false)):
+			_on_modal_entrar_portal_pressed()
+			get_viewport().set_input_as_handled()
+			return
+		if event.is_action_pressed("ui_cancel"):
 			fechar_modal_quadro()
 			get_viewport().set_input_as_handled()
 			return
+		return
 
 	if event.is_action_pressed("ui_cancel"):
 		if is_instance_valid(options_menu):
 			if options_menu.visible:
 				_fechar_configuracoes()
-			else:
+			elif pode_interagir_no_museu():
 				_abrir_configuracoes()
 			get_viewport().set_input_as_handled()
 			return
 
-	if _jogador_proximo_quadro and not _em_transicao and not _modal_aberto:
-		if event.is_action_pressed("jump") or event.is_action_pressed("ui_accept"):
-			_entrar_no_quadro_portal()
+	if _jogador_proximo_professora and pode_interagir_no_museu():
+		if _eh_tecla_interagir(event):
+			_interagir_com_professora()
 			get_viewport().set_input_as_handled()
 
 
-func _on_portal_body_entered(body: Node2D) -> void:
-	if body == player or body.is_in_group("player"):
-		_jogador_proximo_quadro = true
-		if is_instance_valid(label_dica_interacao):
+func _eh_tecla_interagir(event: InputEvent) -> bool:
+	if InputMap.has_action("interagir") and event.is_action_pressed("interagir"):
+		return true
+	if event is InputEventKey and event.is_pressed() and not event.is_echo():
+		var k: InputEventKey = event as InputEventKey
+		if k.keycode == KEY_E or k.physical_keycode == KEY_E:
+			return true
+	return false
+
+
+func pode_interagir_no_museu() -> bool:
+	if _modal_aberto or _em_transicao:
+		return false
+	if is_instance_valid(options_menu) and options_menu.visible:
+		return false
+	var inv: Node = get_node_or_null("/root/InventoryManager")
+	if is_instance_valid(inv) and inv.has_method("esta_aberta") and bool(inv.call("esta_aberta")):
+		return false
+	if is_instance_valid(dialogo_layer):
+		var painel_d: Control = dialogo_layer.get_node_or_null("PainelDialogo") as Control
+		var painel_g: Control = dialogo_layer.get_node_or_null("PainelGuiaComoJogar") as Control
+		if (is_instance_valid(painel_d) and painel_d.visible) or (is_instance_valid(painel_g) and painel_g.visible):
+			return false
+	return true
+
+
+func _on_professora_body_entered(body: Node2D) -> void:
+	if body == player or body.is_in_group("player") or body.name == "CharacterBody2D":
+		_jogador_proximo_professora = true
+		if is_instance_valid(label_dica_interacao) and pode_interagir_no_museu():
+			label_dica_interacao.text = "[ E ] Falar com Professora Sofia"
 			label_dica_interacao.visible = true
 
 
-func _on_portal_body_exited(body: Node2D) -> void:
-	if body == player or body.is_in_group("player"):
-		_jogador_proximo_quadro = false
+func _on_professora_body_exited(body: Node2D) -> void:
+	if body == player or body.is_in_group("player") or body.name == "CharacterBody2D":
+		_jogador_proximo_professora = false
 		if is_instance_valid(label_dica_interacao):
 			label_dica_interacao.visible = false
 
 
-func _entrar_no_quadro_portal() -> void:
+func _interagir_com_professora() -> void:
+	var acabou_de_despertar: bool = false
+	if not _primeiro_portal_despertado:
+		_despertar_primeiro_portal(false)
+		acabou_de_despertar = true
+
+	# Pequena animação de fala na Professora Sofia
+	if is_instance_valid(professora_npc):
+		var spr: AnimatedSprite2D = professora_npc.find_child("AnimatedSprite2D", true, false) as AnimatedSprite2D
+		if is_instance_valid(spr) and is_instance_valid(spr.sprite_frames) and spr.sprite_frames.has_animation("falar"):
+			spr.play("falar")
+			get_tree().create_timer(2.0).timeout.connect(func() -> void:
+				if is_instance_valid(spr) and is_instance_valid(spr.sprite_frames) and spr.sprite_frames.has_animation("idle"):
+					spr.play("idle")
+			)
+
+	var nome_heroi: String = "estudante"
+	var g: Node = get_node_or_null("/root/Global")
+	if is_instance_valid(g):
+		nome_heroi = str(g.nome_personagem)
+
+	if acabou_de_despertar:
+		_mostrar_aviso_museu("Professora Sofia: Olhe, %s! O quadro do Dragão do Mar começou a brilhar! Aproxime-se e aperte [ E ] para investigar." % nome_heroi, 5.5)
+		return
+
+	var portal_ativo: QuadroHistorico = _obter_portal_ativo_atual()
+	if not is_instance_valid(portal_ativo):
+		_mostrar_aviso_museu("Professora Sofia: Incrível, %s! Você completou todas as obras da exposição! Nossa turma inteira está orgulhosa." % nome_heroi, 5.5)
+		return
+
+	match portal_ativo.id_fase_portal:
+		"fase_1":
+			_mostrar_aviso_museu("Professora Sofia: O quadro do Dragão do Mar está iluminado logo ali! Aperte [ E ] nele para começar a jornada.", 5.0)
+		"fase_2_cariri":
+			_mostrar_aviso_museu("Professora Sofia: Ótimo trabalho! Siga pelo corredor até o quadro de Lampião e as Joias do Cariri — ele acabou de brilhar!", 5.0)
+		"fase_3_patu":
+			_mostrar_aviso_museu("Professora Sofia: O próximo portal iluminado é O Segredo do Patu (1932), mais adiante na ala leste.", 5.0)
+		"fase_4_iracema":
+			_mostrar_aviso_museu("Professora Sofia: Falta só uma obra! Siga até o fim da galeria para desvendar A Lenda de Iracema.", 5.0)
+		_:
+			_mostrar_aviso_museu("Professora Sofia: Siga até o quadro iluminado \"%s\" e aperte [ E ] para continuar." % portal_ativo.titulo_obra, 5.0)
+
+
+func _despertar_primeiro_portal(notificar: bool = true) -> void:
+	if _primeiro_portal_despertado:
+		return
+	_primeiro_portal_despertado = true
+	_atualizar_progressao_quadros(notificar)
+
+
+func _atualizar_progressao_quadros(notificar_novo: bool = false) -> void:
+	var fases_concluidas: Array = []
+	var g: Node = get_node_or_null("/root/Global")
+	if is_instance_valid(g):
+		var fc = g.get("fases_concluidas")
+		if fc is Array:
+			fases_concluidas = fc
+
+	var quadros: Array[QuadroHistorico] = []
+	for no in get_tree().get_nodes_in_group("quadros_museu"):
+		if no is QuadroHistorico:
+			quadros.append(no as QuadroHistorico)
+
+	quadros.sort_custom(func(a: QuadroHistorico, b: QuadroHistorico) -> bool:
+		return a.ordem_portal < b.ordem_portal
+	)
+
+	var proximo_portal_ja_definido: bool = false
+	var portal_desbloqueado_agora: QuadroHistorico = null
+
+	for q: QuadroHistorico in quadros:
+		if not q.eh_portal:
+			q.definir_estado_portal(QuadroHistorico.EstadoPortal.EXPOSICAO)
+			continue
+
+		if fases_concluidas.has(q.id_fase_portal):
+			q.definir_estado_portal(QuadroHistorico.EstadoPortal.CONCLUIDO)
+		elif _primeiro_portal_despertado and not proximo_portal_ja_definido:
+			var estava_bloqueado: bool = q.estado_portal != QuadroHistorico.EstadoPortal.ATIVO
+			q.definir_estado_portal(QuadroHistorico.EstadoPortal.ATIVO)
+			proximo_portal_ja_definido = true
+			if estava_bloqueado:
+				portal_desbloqueado_agora = q
+		else:
+			q.definir_estado_portal(QuadroHistorico.EstadoPortal.BLOQUEADO)
+
+	if notificar_novo and is_instance_valid(portal_desbloqueado_agora):
+		_mostrar_aviso_museu("Um novo quadro começou a brilhar na galeria: %s!" % portal_desbloqueado_agora.titulo_obra, 5.0)
+
+
+func _obter_portal_ativo_atual() -> QuadroHistorico:
+	for no in get_tree().get_nodes_in_group("quadros_museu"):
+		if no is QuadroHistorico:
+			var q: QuadroHistorico = no as QuadroHistorico
+			if q.eh_portal and q.estado_portal == QuadroHistorico.EstadoPortal.ATIVO:
+				return q
+	return null
+
+
+func _mostrar_aviso_museu(mensagem: String, duracao: float = 4.5) -> void:
+	if not is_instance_valid(label_aviso_museu):
+		return
+	if is_instance_valid(_tween_aviso):
+		_tween_aviso.kill()
+
+	label_aviso_museu.text = mensagem
+	label_aviso_museu.visible = true
+	label_aviso_museu.modulate.a = 0.0
+
+	_tween_aviso = create_tween()
+	_tween_aviso.tween_property(label_aviso_museu, "modulate:a", 1.0, 0.25)
+	_tween_aviso.tween_interval(duracao)
+	_tween_aviso.tween_property(label_aviso_museu, "modulate:a", 0.0, 0.35)
+	_tween_aviso.tween_callback(func() -> void:
+		if is_instance_valid(label_aviso_museu):
+			label_aviso_museu.visible = false
+	)
+
+
+func _on_modal_entrar_portal_pressed() -> void:
+	if not bool(_dados_quadro_atual.get("portal_liberado", false)):
+		return
+	var cena_destino: String = str(_dados_quadro_atual.get("cena_destino", ""))
+	var id_fase: String = str(_dados_quadro_atual.get("id_fase_portal", ""))
+	var titulo_obra: String = str(_dados_quadro_atual.get("titulo", "Obra"))
+
+	if cena_destino == "" or not ResourceLoader.exists(cena_destino):
+		fechar_modal_quadro()
+		_mostrar_aviso_museu("A fase \"%s\" ainda está em construção pela equipe. Em breve este portal poderá ser atravessado!" % titulo_obra, 5.0)
+		return
+
+	# Fecha o modal imediatamente e dispara a transição mágica do portal
+	if is_instance_valid(modal_quadro):
+		modal_quadro.visible = false
+	_modal_aberto = false
+	_entrar_no_quadro_portal(cena_destino, id_fase)
+
+
+func _entrar_no_quadro_portal(cena_destino: String = CENA_FASE_1, id_fase_portal: String = "fase_1") -> void:
+	if _em_transicao:
+		return
 	_em_transicao = true
+	_bloquear_player(true)
+
+	var g: Node = get_node_or_null("/root/Global")
+	if is_instance_valid(g):
+		g.set("fase_atual", id_fase_portal)
+		g.set("cena_atual_path", cena_destino)
+
 	var sfx: AudioStreamPlayer = AudioStreamPlayer.new()
 	sfx.stream = SOM_PORTAL
 	sfx.bus = &"efeitos"
@@ -177,30 +419,59 @@ func _entrar_no_quadro_portal() -> void:
 		fade_overlay.visible = true
 		tween.tween_property(fade_overlay, "modulate:a", 1.0, 0.5)
 	tween.chain().tween_callback(func() -> void:
-		get_tree().change_scene_to_file(CENA_FASE_1)
+		get_tree().change_scene_to_file(cena_destino)
 	)
 
 
 func exibir_modal_quadro(dados: Dictionary) -> void:
-	if not is_instance_valid(modal_quadro):
+	if not is_instance_valid(modal_quadro) or _modal_aberto or _em_transicao:
 		return
-		
+
+	# Ao examinar qualquer obra pela primeira vez, desperta o primeiro quadro-portal do corredor
+	var despertou_agora: bool = false
+	if not _primeiro_portal_despertado:
+		var eh_primeiro_portal: bool = bool(dados.get("eh_portal", false)) and int(dados.get("ordem_portal", 0)) == 1
+		_despertar_primeiro_portal(not eh_primeiro_portal)
+		despertou_agora = true
+		if eh_primeiro_portal:
+			dados["portal_liberado"] = true
+
+	_dados_quadro_atual = dados.duplicate(true)
 	_modal_aberto = true
 	_bloquear_player(true)
-	
+
+	if is_instance_valid(label_dica_interacao):
+		label_dica_interacao.visible = false
+
 	if is_instance_valid(modal_titulo):
-		modal_titulo.text = dados.get("titulo", "Obra Histórica")
+		modal_titulo.text = str(dados.get("titulo", "Obra Histórica"))
 	if is_instance_valid(modal_autor):
-		modal_autor.text = "%s • %s" % [dados.get("autor", ""), dados.get("ano", "")]
+		modal_autor.text = "%s • %s" % [str(dados.get("autor", "")), str(dados.get("ano", ""))]
 	if is_instance_valid(modal_descricao):
-		modal_descricao.text = dados.get("descricao", "")
+		var texto_desc: String = str(dados.get("descricao", ""))
+		if bool(dados.get("eh_portal", false)):
+			if bool(dados.get("portal_concluido", false)):
+				texto_desc += "\n\n★ Missão concluída! Você já viveu esta história, mas pode revisitar o quadro quando quiser."
+			elif bool(dados.get("portal_liberado", false)):
+				texto_desc += "\n\n✨ Este quadro está irradiando uma luz misteriosa! Aperte [ E ] ou clique em 'Entrar no Quadro' para viajar no tempo."
+			else:
+				texto_desc += "\n\n[Portal selado: conclua os quadros anteriores da galeria para despertar esta viagem no tempo.]"
+		modal_descricao.text = texto_desc
+
 	if is_instance_valid(modal_textura):
 		var tex: Texture2D = dados.get("textura_hd", null)
 		if tex == null:
 			tex = dados.get("textura", null)
 		modal_textura.texture = tex
 
-	# Registra a descoberta da obra no Diário Mágico
+	# Configura botão de entrada no portal se este quadro estiver ativo ou concluído
+	var portal_liberado: bool = bool(dados.get("portal_liberado", false))
+	if is_instance_valid(modal_btn_entrar_portal):
+		modal_btn_entrar_portal.visible = portal_liberado
+		if portal_liberado:
+			modal_btn_entrar_portal.text = "[ E ] Revisitar Quadro" if bool(dados.get("portal_concluido", false)) else "[ E ] Entrar no Quadro"
+
+	# Registra a descoberta da obra no Caderno da Mochila
 	var inv: Node = _garantir_inventory_manager()
 	if is_instance_valid(inv) and inv.has_method("registrar_descoberta_diario"):
 		inv.call(
@@ -210,18 +481,23 @@ func exibir_modal_quadro(dados: Dictionary) -> void:
 			"%s • %s" % [str(dados.get("autor", "")), str(dados.get("ano", ""))],
 			str(dados.get("descricao", ""))
 		)
-		
+
 	modal_quadro.visible = true
 	modal_quadro.modulate.a = 0.0
 	modal_quadro.scale = Vector2(0.92, 0.92)
 	modal_quadro.pivot_offset = modal_quadro.size * 0.5
-	
+
 	var tween: Tween = create_tween().set_parallel(true)
 	tween.tween_property(modal_quadro, "modulate:a", 1.0, 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween.tween_property(modal_quadro, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	
-	if is_instance_valid(modal_btn_fechar):
+
+	if portal_liberado and is_instance_valid(modal_btn_entrar_portal):
+		modal_btn_entrar_portal.grab_focus()
+	elif is_instance_valid(modal_btn_fechar):
 		modal_btn_fechar.grab_focus()
+
+	if despertou_agora and portal_liberado:
+		_mostrar_aviso_museu("O quadro \"%s\" despertou com um brilho mágico!" % str(dados.get("titulo", "")), 4.0)
 
 
 func _garantir_inventory_manager() -> Node:
@@ -240,14 +516,17 @@ func _garantir_inventory_manager() -> Node:
 func fechar_modal_quadro() -> void:
 	if not is_instance_valid(modal_quadro) or not _modal_aberto:
 		return
-		
+
 	var tween: Tween = create_tween().set_parallel(true)
 	tween.tween_property(modal_quadro, "modulate:a", 0.0, 0.2)
 	tween.tween_property(modal_quadro, "scale", Vector2(0.94, 0.94), 0.2)
 	tween.chain().tween_callback(func() -> void:
 		modal_quadro.visible = false
 		_modal_aberto = false
+		_dados_quadro_atual.clear()
 		_bloquear_player(false)
+		if _jogador_proximo_professora and is_instance_valid(label_dica_interacao):
+			label_dica_interacao.visible = true
 	)
 
 

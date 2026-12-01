@@ -12,19 +12,20 @@
 [ext_resource type="Texture2D" uid="uid://bkcv3cy3bwqcv" path="res://assets/manual.jpg" id="9_2pyqi"]
 [ext_resource type="PackedScene" uid="uid://bquadrohist01" path="res://cenas/QuadroHistorico.tscn" id="10_quadro"]
 [ext_resource type="PackedScene" uid="uid://bestudantefig01" path="res://cenas/EstudanteFigurante.tscn" id="11_estudante"]
-[ext_resource type="Texture2D" path="res://assets/quadros/jangadeiros_dragao_do_mar.png" id="12_tex_jangada"]
-[ext_resource type="Texture2D" path="res://assets/quadros/seca_1877_memoria.png" id="13_tex_seca"]
-[ext_resource type="Texture2D" path="res://assets/quadros/iracema_virgem_labios_mel.png" id="14_tex_iracema"]
-[ext_resource type="Texture2D" path="res://assets/quadros/padre_cicero_juazeiro.png" id="15_tex_padrecicero"]
+[ext_resource type="Texture2D" path="res://assets/quadros/parede_obra_1.png" id="12_tex_dragao"]
+[ext_resource type="Texture2D" path="res://assets/quadros/parede_obra_2.png" id="13_tex_greve"]
+[ext_resource type="Texture2D" path="res://assets/quadros/parede_obra_3.png" id="14_tex_redencao"]
+[ext_resource type="Texture2D" path="res://assets/quadros/parede_obra_4.png" id="15_tex_alforria"]
 [ext_resource type="Texture2D" path="res://assets/quadros/hd_obra_1.png" id="16_hd_obra1"]
 [ext_resource type="Texture2D" path="res://assets/quadros/hd_obra_2.png" id="17_hd_obra2"]
 [ext_resource type="Texture2D" path="res://assets/quadros/hd_obra_3.png" id="18_hd_obra3"]
 [ext_resource type="Texture2D" path="res://assets/quadros/hd_obra_4.png" id="19_hd_obra4"]
-[ext_resource type="Texture2D" path="res://assets/cenario_museu/banco_museu_1.png" id="20_banco1"]
-[ext_resource type="Texture2D" path="res://assets/cenario_museu/vitrine_museu_1.png" id="21_vitrine"]
-[ext_resource type="Texture2D" path="res://assets/cenario_museu/pedestal_estatua.png" id="22_pedestal"]
-[ext_resource type="Texture2D" path="res://assets/cenario_museu/banco_museu_2.png" id="23_banco2"]
-[ext_resource type="Texture2D" path="res://assets/cenario_museu/placa_informativa.png" id="24_placa"]
+[ext_resource type="Texture2D" path="res://assets/quadros/parede_cariri.png" id="20_tex_cariri"]
+[ext_resource type="Texture2D" path="res://assets/quadros/hd_cariri.png" id="21_hd_cariri"]
+[ext_resource type="Texture2D" path="res://assets/quadros/parede_patu.png" id="22_tex_patu"]
+[ext_resource type="Texture2D" path="res://assets/quadros/hd_patu.png" id="23_hd_patu"]
+[ext_resource type="Texture2D" path="res://assets/quadros/parede_iracema.png" id="24_tex_iracema"]
+[ext_resource type="Texture2D" path="res://assets/quadros/hd_iracema.png" id="25_hd_iracema"]
 [ext_resource type="AudioStream" path="res://audios/sounds/ambiente_pessoas.mp3" id="16_amb_pessoas"]
 
 [sub_resource type="Environment" id="Environment_museu_real"]
@@ -37,10 +38,6 @@ glow_bloom = 0.15
 adjustment_enabled = true
 adjustment_contrast = 1.05
 adjustment_saturation = 1.05
-
-[sub_resource type="Gradient" id="Gradient_portal_luz"]
-offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
-colors = PackedColorArray(1.4, 1.1, 0.4, 0, 1.5, 1.25, 0.55, 0.85, 0.4, 1.4, 1.5, 0.75, 0.2, 1, 1.3, 0)
 
 [sub_resource type="Gradient" id="Gradient_poeira_sala"]
 offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
@@ -137,6 +134,22 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_portal"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.16, 0.42, 0.24, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.85, 0.45, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [node name="MuseuFase" type="Node2D" unique_id=1006936044]
 script = ExtResource("1_script")
 
@@ -157,29 +170,7 @@ texture_filter = 1
 position = Vector2(4128, 384)
 scale = Vector2(1, 0.5)
 texture = ExtResource("2_bg_museu")
-
-[node name="LuzQuadroPortal" type="PointLight2D" parent="." unique_id=2052924393]
-position = Vector2(2117, 494)
-color = Color(1, 0.85, 0.5, 1)
-energy = 1.6
-texture_scale = 1.8
-
-[node name="ParticulasQuadroPortal" type="CPUParticles2D" parent="." unique_id=365553537]
-position = Vector2(2187, 398)
-amount = 45
-lifetime = 2.4
-preprocess = 1.0
-randomness = 0.4
-emission_shape = 3
-emission_rect_extents = Vector2(80, 110)
-direction = Vector2(0, -1)
-spread = 50.0
-gravity = Vector2(0, -12)
-initial_velocity_min = 12.0
-initial_velocity_max = 30.0
-scale_amount_min = 2.5
-scale_amount_max = 5.0
-color_ramp = SubResource("Gradient_portal_luz")
+flip_h = true
 
 [node name="PoeiraMuseu" type="CPUParticles2D" parent="." unique_id=871287415]
 position = Vector2(2750, 350)
@@ -216,141 +207,156 @@ position = Vector2(5510, 300)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeDireita" unique_id=560451379]
 shape = SubResource("RectangleShape2D_parede")
 
-[node name="AreaPortalQuadro" type="Area2D" parent="." unique_id=2019084470]
-position = Vector2(1716, 456)
+[node name="AreaProfessora" type="Area2D" parent="."]
+position = Vector2(980, 490)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaPortalQuadro" unique_id=501203144]
-position = Vector2(460, -42)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaProfessora"]
 shape = SubResource("RectangleShape2D_portal_area")
 
 [node name="QuadrosDeExposicao" type="Node2D" parent="."]
 
-[node name="Quadro1_Jangadeiros" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
-position = Vector2(1250, 430)
+[node name="Quadro1_DragaoDoMar" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+position = Vector2(1350, 418)
 id_obra = "jangadeiros"
-titulo_obra = "Arrasto das Jangadas"
-autor_obra = "Vicente Leite, 1928"
-ano_obra = "Acervo Fundação Edson Queiroz"
-descricao_obra = "Uma homenagem vívida aos jangadeiros cearenses e à bravura nas ondas da Ponta de Mucuripe. A mobilização desses homens do mar sob a liderança de Chico da Matilde (Dragão do Mar) fez do Ceará a primeira província brasileira a abolir a escravidão, em 1884."
-textura_quadro = ExtResource("12_tex_jangada")
+titulo_obra = "Dragão do Mar (Francisco José do Nascimento)"
+autor_obra = "Retrato Histórico do Ceará"
+ano_obra = "Fortaleza • 1881–1884"
+descricao_obra = "Líder jangadeiro e herói abolicionista cearense. Comandou a histórica paralisação do porto de Fortaleza em 1881, recusando-se a embarcar pessoas escravizadas e abrindo caminho para o Ceará se tornar a Terra da Luz."
+textura_quadro = ExtResource("12_tex_dragao")
 textura_hd = ExtResource("16_hd_obra1")
+escala_sprite = Vector2(0.32, 0.32)
+eh_portal = true
+ordem_portal = 1
+id_fase_portal = "fase_1"
+cena_destino_portal = "res://cenas/fase_1.tscn"
 
-[node name="Quadro2_Seca" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
-position = Vector2(3050, 430)
-id_obra = "seca_1877"
-titulo_obra = "Vozes da Caatinga"
-autor_obra = "Cena Histórica do Sertão, séc. XIX"
-ano_obra = "Memória da Seca dos Três Setes"
-descricao_obra = "Retrata a resistência perseverante do povo sertanejo frente às grandes secas do semiárido cearense. Entre a aspereza dos mandacarus e o calor da terra, forjou-se a riqueza poética dos cordéis, das cantorias e a fé inabalável do povo de nossa terra."
-textura_quadro = ExtResource("13_tex_seca")
+[node name="Quadro2_GreveJangadeiros" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+position = Vector2(1860, 418)
+id_obra = "greve_jangadeiros"
+titulo_obra = "A Greve dos Jangadeiros (1881)"
+autor_obra = "Cena do Porto de Fortaleza"
+ano_obra = "Acervo Abolicionista • 1881"
+descricao_obra = "O porto de Fortaleza parou quando os jangadeiros, liderados por Francisco José do Nascimento (o Dragão do Mar), fecharam o embarque com o grito histórico: \"No porto do Ceará não se embarcam mais escravizados!\""
+textura_quadro = ExtResource("13_tex_greve")
 textura_hd = ExtResource("17_hd_obra2")
+escala_sprite = Vector2(0.28, 0.28)
 
-[node name="Quadro3_Iracema" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
-position = Vector2(3850, 430)
-id_obra = "iracema"
-titulo_obra = "Lendas do Alencar (Iracema)"
-autor_obra = "Inspirado na obra de José de Alencar"
-ano_obra = "Clássicos do Romantismo Brasileiro"
-descricao_obra = "A lenda da virgem dos lábios de mel que tinha os cabelos mais negros que a asa da graúna. Obra-prima fundadora da identidade literária cearense, unindo o mito indígena Tabajara à chegada dos primeiros navegantes lusitanos nas praias alencarinas."
-textura_quadro = ExtResource("14_tex_iracema")
+[node name="Quadro3_Redencao" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+position = Vector2(2520, 418)
+id_obra = "redencao_1884"
+titulo_obra = "Redenção e a Abolição (1884)"
+autor_obra = "Memória da Terra da Luz"
+ano_obra = "25 de Março de 1884"
+descricao_obra = "Em 25 de março de 1884, o Ceará tornou-se a primeira província do Brasil a abolir a escravidão, quatro anos antes da Lei Áurea. A festa nas ruas de Redenção e Fortaleza consagrou o estado como a \"Terra da Luz\"."
+textura_quadro = ExtResource("14_tex_redencao")
 textura_hd = ExtResource("18_hd_obra3")
+escala_sprite = Vector2(0.3, 0.3)
 
-[node name="Quadro4_PadreCicero" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
-position = Vector2(4650, 430)
-id_obra = "padre_cicero"
-titulo_obra = "Romeiros da Fé de Juazeiro"
-autor_obra = "Arte Popular do Cariri Cearense"
-ano_obra = "Tradição do Sertão Místico"
-descricao_obra = "A celebração das romarias ao Juazeiro do Norte e a figura transformadora do Padre Cícero Romão Batista. Um movimento sociocultural de imensa relevância econômica, espiritual e artesanal que até hoje ecoa pelas colinas do Horto."
-textura_quadro = ExtResource("15_tex_padrecicero")
+[node name="Quadro4_CartaAlforria" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+position = Vector2(2960, 418)
+id_obra = "carta_alforria"
+titulo_obra = "Carta de Alforria (1884)"
+autor_obra = "Documento Histórico Original"
+ano_obra = "Sociedades Abolicionistas do Ceará"
+descricao_obra = "Documentos históricos que concediam oficialmente a liberdade aos escravizados, compradas ou doadas graças à forte mobilização popular e às sociedades abolicionistas cearenses."
+textura_quadro = ExtResource("15_tex_alforria")
 textura_hd = ExtResource("19_hd_obra4")
+escala_sprite = Vector2(0.32, 0.32)
 
-[node name="MobiliarioDecorativo" type="Node2D" parent="."]
+[node name="Quadro5_CaririLampiao" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+position = Vector2(3620, 418)
+id_obra = "cariri_lampiao"
+titulo_obra = "Lampião e as Joias do Cariri (1924–1926)"
+autor_obra = "Memórias da Chapada do Araripe"
+ano_obra = "Cariri Cearense • 1924–1926"
+descricao_obra = "A densa caatinga, os platôs e as cavernas da Chapada do Araripe serviram de refúgio estratégico para Lampião e o bando de Massilon Leite. Entre trilhas escondidas e vigias na chapada, guardam-se histórias marcantes do sertão."
+textura_quadro = ExtResource("20_tex_cariri")
+textura_hd = ExtResource("21_hd_cariri")
+escala_sprite = Vector2(0.42, 0.42)
+eh_portal = true
+ordem_portal = 2
+id_fase_portal = "fase_2_cariri"
+cena_destino_portal = "res://cenas/fase_2_cariri.tscn"
 
-[node name="PlacaEntrada" type="Sprite2D" parent="MobiliarioDecorativo"]
-texture_filter = 1
-position = Vector2(550, 520)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("24_placa")
+[node name="Quadro6_SegredoPatu" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+position = Vector2(4120, 418)
+id_obra = "seca_patu_1932"
+titulo_obra = "O Segredo do Patu (1932)"
+autor_obra = "Memória de Senador Pompeu"
+ano_obra = "Seca de 1932 • Sertão Central"
+descricao_obra = "Nos casarões ingleses de pedra ao longo dos trilhos de trem de Senador Pompeu, milhares de retirantes da seca de 1932 resistiram com coragem e solidariedade. Uma página fundamental da memória social do Ceará."
+textura_quadro = ExtResource("22_tex_patu")
+textura_hd = ExtResource("23_hd_patu")
+escala_sprite = Vector2(0.42, 0.42)
+eh_portal = true
+ordem_portal = 3
+id_fase_portal = "fase_3_patu"
+cena_destino_portal = "res://cenas/fase_3_patu.tscn"
 
-[node name="BancoOeste" type="Sprite2D" parent="MobiliarioDecorativo"]
-texture_filter = 1
-position = Vector2(880, 525)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("20_banco1")
-
-[node name="VitrineHistorica1" type="Sprite2D" parent="MobiliarioDecorativo"]
-texture_filter = 1
-position = Vector2(1750, 500)
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("21_vitrine")
-
-[node name="PedestalEstatua" type="Sprite2D" parent="MobiliarioDecorativo"]
-texture_filter = 1
-position = Vector2(2550, 495)
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("22_pedestal")
-
-[node name="BancoCentro" type="Sprite2D" parent="MobiliarioDecorativo"]
-texture_filter = 1
-position = Vector2(3450, 525)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("20_banco1")
-
-[node name="VitrineHistorica2" type="Sprite2D" parent="MobiliarioDecorativo"]
-texture_filter = 1
-position = Vector2(4250, 500)
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("21_vitrine")
-
-[node name="BancoLeste" type="Sprite2D" parent="MobiliarioDecorativo"]
-texture_filter = 1
-position = Vector2(5050, 530)
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("23_banco2")
-
-[node name="PlacaSaida" type="Sprite2D" parent="MobiliarioDecorativo"]
-texture_filter = 1
-position = Vector2(5350, 520)
-scale = Vector2(0.35, 0.35)
-texture = ExtResource("24_placa")
+[node name="Quadro7_Iracema" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+position = Vector2(4920, 418)
+id_obra = "iracema"
+titulo_obra = "A Lenda de Iracema"
+autor_obra = "Inspirado na obra de José de Alencar"
+ano_obra = "Clássicos da Literatura Cearense"
+descricao_obra = "Iracema, a virgem dos lábios de mel que guarda o segredo da bebida sagrada da Jurema nas matas cearenses. Um símbolo eterno da literatura romântica e das raízes indígenas do povo cearense."
+textura_quadro = ExtResource("24_tex_iracema")
+textura_hd = ExtResource("25_hd_iracema")
+escala_sprite = Vector2(0.42, 0.42)
+eh_portal = true
+ordem_portal = 4
+id_fase_portal = "fase_4_iracema"
+cena_destino_portal = "res://cenas/fase_4_iracema.tscn"
 
 [node name="EstudantesFigurantes" type="Node2D" parent="."]
 
 [node name="Estudante1" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(1100, 520)
-limite_min_x = 400.0
-limite_max_x = 1800.0
+position = Vector2(760, 520)
+limite_min_x = 420.0
+limite_max_x = 1280.0
 sexo_npc = "feminina"
 estilo_cabelo_npc = "ondulado"
+falas_personalizadas = PackedStringArray("Aff, sem sinal de Wi-Fi aqui...", "Que horas vai ser o lanche?", "Olha, a prof Sofia tá chamando atenção!", "Aquele retrato do Dragão do Mar é incrível!")
 
 [node name="Estudante2" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(1500, 520)
-limite_min_x = 700.0
-limite_max_x = 2100.0
+position = Vector2(1620, 520)
+limite_min_x = 1200.0
+limite_max_x = 2200.0
 sexo_npc = "masculino"
 estilo_cabelo_npc = "crespo_curto"
+falas_personalizadas = PackedStringArray("Gente, o quadro do Dragão do Mar tá brilhando?!", "Olha quantas jangadas no porto!", "Vou anotar isso pro trabalho de História!")
 
 [node name="Estudante3" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(2900, 520)
-limite_min_x = 2400.0
-limite_max_x = 3500.0
+position = Vector2(2680, 520)
+limite_min_x = 2250.0
+limite_max_x = 3250.0
 sexo_npc = "feminina"
 estilo_cabelo_npc = "curto"
+falas_personalizadas = PackedStringArray("1884! O Ceará aboliu 4 anos antes da Lei Áurea!", "Essa Carta de Alforria me deu arrepio...", "Deixa eu tirar uma foto dessa obra!")
 
 [node name="Estudante4" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(3600, 520)
-limite_min_x = 3100.0
-limite_max_x = 4200.0
+position = Vector2(3480, 520)
+limite_min_x = 3050.0
+limite_max_x = 4050.0
 sexo_npc = "masculino"
 estilo_cabelo_npc = "longo"
+falas_personalizadas = PackedStringArray("Olha o quadro do Cariri e da Chapada!", "Minha bateria tá em 12%...", "Eu já ouvi meu avô contar histórias de Lampião!")
 
 [node name="Estudante5" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(4400, 520)
+position = Vector2(4320, 520)
 limite_min_x = 3900.0
-limite_max_x = 5200.0
+limite_max_x = 4850.0
 sexo_npc = "feminina"
 estilo_cabelo_npc = "crespo_grande"
+falas_personalizadas = PackedStringArray("Nossa, eu não conhecia a história do Campo do Patu...", "Esse corredor é gigante, tô cansada já!", "Pessoal, esperem por mim!")
+
+[node name="Estudante6" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
+position = Vector2(5060, 520)
+limite_min_x = 4700.0
+limite_max_x = 5320.0
+sexo_npc = "masculino"
+estilo_cabelo_npc = "ondulado"
+falas_personalizadas = PackedStringArray("A Lenda de Iracema! A gente leu na escola!", "Será que tem alguma passagem secreta nessa galeria?", "Que luz bonita nessa pintura!")
 
 [node name="PlayerMuseu" parent="." unique_id=1715880864 instance=ExtResource("4_player_menino")]
 visible = false
@@ -434,9 +440,28 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_fonts/font = ExtResource("6_font")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_dica_bg")
-text = "Pressione [ ESPAÇO ] para tocar no Quadro Mágico e entrar no Portal"
+text = "[ E ] Falar com Professora Sofia"
+
+[node name="LabelAvisoMuseu" type="Label" parent="CanvasLayerHUD"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 86.0
+offset_right = 360.0
+offset_bottom = 142.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_dica_bg")
+text = "Aviso do Museu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="FadeTransicao" type="ColorRect" parent="CanvasLayerHUD" unique_id=1523681814]
 visible = false
@@ -479,7 +504,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PainelQuadro" type="PanelContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer"]
-custom_minimum_size = Vector2(850, 480)
+custom_minimum_size = Vector2(860, 480)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_modal_quadro")
 
@@ -493,7 +518,7 @@ layout_mode = 2
 alignment = 1
 
 [node name="ModalTexturaObra" type="TextureRect" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerVisualObra"]
-custom_minimum_size = Vector2(340, 240)
+custom_minimum_size = Vector2(340, 260)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
@@ -507,15 +532,16 @@ theme_override_constants/separation = 12
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.50, 1)
 theme_override_fonts/font = ExtResource("6_font")
-theme_override_font_sizes/font_size = 22
-text = "Arrasto das Jangadas"
+theme_override_font_sizes/font_size = 21
+text = "Dragão do Mar"
+autowrap_mode = 2
 
 [node name="ModalAutorObra" type="Label" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.75, 0.60, 1)
 theme_override_fonts/font = ExtResource("6_font")
 theme_override_font_sizes/font_size = 14
-text = "Vicente Leite, 1928 • Acervo Fundação Edson Queiroz"
+text = "Fortaleza • 1881–1884"
 
 [node name="HSeparator" type="HSeparator" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
 layout_mode = 2
@@ -530,7 +556,17 @@ text = "Descrição histórica da obra em destaque."
 
 [node name="HBoxBotoes" type="HBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
 layout_mode = 2
+theme_override_constants/separation = 12
 alignment = 2
+
+[node name="ModalBotaoEntrarPortal" type="Button" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra/HBoxBotoes"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 1, 0.88, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_portal")
+text = "[ E ] Entrar no Quadro"
 
 [node name="ModalBotaoFechar" type="Button" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra/HBoxBotoes"]
 layout_mode = 2

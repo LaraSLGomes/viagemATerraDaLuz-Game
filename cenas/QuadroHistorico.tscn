@@ -1,62 +1,136 @@
-[gd_scene load_steps=5 format=3 uid="uid://bquadrohist01"]
+[gd_scene format=3 uid="uid://bquadrohist01"]
 
 [ext_resource type="Script" path="res://scripts/QuadroHistorico.gd" id="1_script"]
 [ext_resource type="FontFile" uid="uid://dhvxkpkoqfkpx" path="res://assets/fonts/RevMiniPixel.ttf" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/quadros/selo_concluido.png" id="3_selo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
-size = Vector2(220, 260)
+size = Vector2(210, 270)
+
+[sub_resource type="Gradient" id="Gradient_spot_luz"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.96, 0.85, 1, 1, 0.9, 0.68, 0.45, 1, 0.85, 0.5, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_spot"]
+gradient = SubResource("Gradient_spot_luz")
+width = 160
+height = 160
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.0)
+
+[sub_resource type="Gradient" id="Gradient_particulas_portal"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(1, 0.9, 0.45, 0, 1.2, 0.98, 0.55, 0.9, 0.45, 1.15, 1.25, 0.75, 0.3, 0.9, 1.1, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tag"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+bg_color = Color(0.11, 0.08, 0.05, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.78, 0.44, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_concluido"]
 content_margin_left = 8.0
-content_margin_top = 4.0
+content_margin_top = 3.0
 content_margin_right = 8.0
-content_margin_bottom = 4.0
-bg_color = Color(0.12, 0.08, 0.05, 0.9)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.9, 0.75, 0.45, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+content_margin_bottom = 3.0
+bg_color = Color(0.28, 0.19, 0.06, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.4, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [node name="QuadroHistorico" type="Area2D"]
 script = ExtResource("1_script")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -60)
+position = Vector2(0, -40)
 shape = SubResource("RectangleShape2D_area")
+
+[node name="LuzSpot" type="PointLight2D" parent="."]
+position = Vector2(0, -68)
+color = Color(1, 0.92, 0.72, 1)
+energy = 0.65
+texture = SubResource("GradientTexture2D_spot")
+texture_scale = 2.0
+
+[node name="ParticulasPortal" type="CPUParticles2D" parent="."]
+position = Vector2(0, -68)
+emitting = false
+amount = 28
+lifetime = 2.1
+preprocess = 0.8
+randomness = 0.45
+emission_shape = 3
+emission_rect_extents = Vector2(72, 82)
+direction = Vector2(0, -1)
+spread = 40.0
+gravity = Vector2(0, -12)
+initial_velocity_min = 10.0
+initial_velocity_max = 26.0
+scale_amount_min = 2.2
+scale_amount_max = 4.2
+color_ramp = SubResource("Gradient_particulas_portal")
 
 [node name="SpriteQuadro" type="Sprite2D" parent="."]
 texture_filter = 1
 position = Vector2(0, -70)
-scale = Vector2(0.45, 0.45)
+scale = Vector2(0.32, 0.32)
 
-[node name="LuzSpot" type="PointLight2D" parent="."]
-position = Vector2(0, -70)
-color = Color(1, 0.92, 0.7, 1)
-energy = 0.8
-texture_scale = 1.2
+[node name="SeloConcluido" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+position = Vector2(72, -148)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("3_selo")
+
+[node name="BadgeConcluido" type="Label" parent="."]
+visible = false
+offset_left = -56.0
+offset_top = -182.0
+offset_right = 56.0
+offset_bottom = -158.0
+theme_override_colors/font_color = Color(1, 0.92, 0.52, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_badge_concluido")
+text = "CONCLUÍDO"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="IndicadorInteracao" type="Label" parent="."]
 visible = false
+z_index = 20
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -70.0
-offset_top = 15.0
-offset_right = 70.0
-offset_bottom = 40.0
+offset_left = -125.0
+offset_top = 24.0
+offset_right = 125.0
+offset_bottom = 52.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
+theme_override_colors/font_color = Color(1, 0.94, 0.74, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("StyleBoxFlat_tag")
-text = "[ Espaço ] Examinar"
+text = "[ E ] Examinar"
 horizontal_alignment = 1
 vertical_alignment = 1
