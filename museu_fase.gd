@@ -15,8 +15,10 @@ const MAPA_QUADROS_RETORNO: Dictionary = {
 	"fase_2_cariri": "Quadro5_CaririLampiao",
 	"seca_patu_1932": "Quadro6_SegredoPatu",
 	"fase_3_patu": "Quadro6_SegredoPatu",
-	"iracema": "Quadro7_Iracema",
-	"fase_4_iracema": "Quadro7_Iracema",
+	"iracema": "Pedestal_Iracema",
+	"fase_4_iracema": "Pedestal_Iracema",
+	"quixada_luzes": "Vitrine_Quixada",
+	"sidequest_quixada": "Vitrine_Quixada",
 }
 
 var _em_transicao: bool = false
@@ -297,7 +299,7 @@ func _interagir_com_professora() -> void:
 
 	var portal_ativo: QuadroHistorico = _obter_portal_ativo_atual()
 	if not is_instance_valid(portal_ativo):
-		_mostrar_aviso_museu("Professora Sofia: Incrível, %s! Você completou todas as obras da exposição! Nossa turma inteira está orgulhosa." % nome_heroi, 5.5)
+		_mostrar_aviso_museu("Professora Sofia: Incrível, %s! Você completou os 3 quadros históricos! Explore também o Livro de Iracema e a Vitrine de Quixadá no fim da ala leste." % nome_heroi, 5.5)
 		return
 
 	match portal_ativo.id_fase_portal:
@@ -306,9 +308,7 @@ func _interagir_com_professora() -> void:
 		"fase_2_cariri":
 			_mostrar_aviso_museu("Professora Sofia: Ótimo trabalho! Siga pelo corredor até o quadro de Lampião e as Joias do Cariri — ele acabou de brilhar!", 5.0)
 		"fase_3_patu":
-			_mostrar_aviso_museu("Professora Sofia: O próximo portal iluminado é O Segredo do Patu (1932), mais adiante na ala leste.", 5.0)
-		"fase_4_iracema":
-			_mostrar_aviso_museu("Professora Sofia: Falta só uma obra! Siga até o fim da galeria para desvendar A Lenda de Iracema.", 5.0)
+			_mostrar_aviso_museu("Professora Sofia: O próximo quadro iluminado é O Segredo do Patu (1932). No fim da galeria também há dois puzzles interativos!", 5.0)
 		_:
 			_mostrar_aviso_museu("Professora Sofia: Siga até o quadro iluminado \"%s\" e aperte [ E ] para continuar." % portal_ativo.titulo_obra, 5.0)
 
@@ -356,6 +356,12 @@ func _atualizar_progressao_quadros(notificar_novo: bool = false) -> void:
 		else:
 			q.definir_estado_portal(QuadroHistorico.EstadoPortal.BLOQUEADO)
 
+	# Sincroniza os expositores de Mini-game / Puzzle (Iracema e Quixadá)
+	for no_exp in get_tree().get_nodes_in_group("expositores_minigame"):
+		if no_exp.has_method("definir_concluido"):
+			var id_mini: String = str(no_exp.get("id_fase_minigame"))
+			no_exp.call("definir_concluido", fases_concluidas.has(id_mini))
+
 	if notificar_novo and is_instance_valid(portal_desbloqueado_agora):
 		_mostrar_aviso_museu("Um novo quadro começou a brilhar na galeria: %s!" % portal_desbloqueado_agora.titulo_obra, 5.0)
 
@@ -398,7 +404,10 @@ func _on_modal_entrar_portal_pressed() -> void:
 
 	if cena_destino == "" or not ResourceLoader.exists(cena_destino):
 		fechar_modal_quadro()
-		_mostrar_aviso_museu("A fase \"%s\" ainda está em construção pela equipe. Em breve este portal poderá ser atravessado!" % titulo_obra, 5.0)
+		if bool(_dados_quadro_atual.get("eh_minigame", false)):
+			_mostrar_aviso_museu("O mini-game/puzzle \"%s\" está sendo preparado pela equipe. Em breve você poderá jogar por este expositor!" % titulo_obra, 5.0)
+		else:
+			_mostrar_aviso_museu("A fase \"%s\" ainda está em construção pela equipe. Em breve este portal poderá ser atravessado!" % titulo_obra, 5.0)
 		return
 
 	# Fecha o modal imediatamente e dispara a transição mágica do portal
@@ -439,10 +448,12 @@ func exibir_modal_quadro(dados: Dictionary) -> void:
 	if not is_instance_valid(modal_quadro) or _modal_aberto or _em_transicao:
 		return
 
+	var eh_minigame: bool = bool(dados.get("eh_minigame", false))
+
 	# Ao examinar qualquer obra pela primeira vez, desperta o primeiro quadro-portal do corredor
 	var despertou_agora: bool = false
 	if not _primeiro_portal_despertado:
-		var eh_primeiro_portal: bool = bool(dados.get("eh_portal", false)) and int(dados.get("ordem_portal", 0)) == 1
+		var eh_primeiro_portal: bool = (not eh_minigame) and bool(dados.get("eh_portal", false)) and int(dados.get("ordem_portal", 0)) == 1
 		_despertar_primeiro_portal(not eh_primeiro_portal)
 		despertou_agora = true
 		if eh_primeiro_portal:
@@ -461,7 +472,12 @@ func exibir_modal_quadro(dados: Dictionary) -> void:
 		modal_autor.text = "%s • %s" % [str(dados.get("autor", "")), str(dados.get("ano", ""))]
 	if is_instance_valid(modal_descricao):
 		var texto_desc: String = str(dados.get("descricao", ""))
-		if bool(dados.get("eh_portal", false)):
+		if eh_minigame:
+			if bool(dados.get("portal_concluido", false)):
+				texto_desc += "\n\n★ Puzzle concluído! Você já desvendou este desafio, mas pode rejogar quando quiser."
+			else:
+				texto_desc += "\n\n✨ Estação interativa de Mini-game / Puzzle! Aperte [ E ] ou clique em 'Iniciar Puzzle' para jogar."
+		elif bool(dados.get("eh_portal", false)):
 			if bool(dados.get("portal_concluido", false)):
 				texto_desc += "\n\n★ Missão concluída! Você já viveu esta história, mas pode revisitar o quadro quando quiser."
 			elif bool(dados.get("portal_liberado", false)):
@@ -476,12 +492,15 @@ func exibir_modal_quadro(dados: Dictionary) -> void:
 			tex = dados.get("textura", null)
 		modal_textura.texture = tex
 
-	# Configura botão de entrada no portal se este quadro estiver ativo ou concluído
+	# Configura botão de entrada no portal ou mini-game
 	var portal_liberado: bool = bool(dados.get("portal_liberado", false))
 	if is_instance_valid(modal_btn_entrar_portal):
 		modal_btn_entrar_portal.visible = portal_liberado
 		if portal_liberado:
-			modal_btn_entrar_portal.text = "[ E ] Revisitar Quadro" if bool(dados.get("portal_concluido", false)) else "[ E ] Entrar no Quadro"
+			if eh_minigame:
+				modal_btn_entrar_portal.text = "[ E ] Rejogar Puzzle" if bool(dados.get("portal_concluido", false)) else "[ E ] Iniciar Puzzle"
+			else:
+				modal_btn_entrar_portal.text = "[ E ] Revisitar Quadro" if bool(dados.get("portal_concluido", false)) else "[ E ] Entrar no Quadro"
 
 	# Registra a descoberta da obra no Caderno da Mochila
 	var inv: Node = _garantir_inventory_manager()

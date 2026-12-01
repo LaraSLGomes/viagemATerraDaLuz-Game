@@ -24,8 +24,11 @@
 [ext_resource type="Texture2D" path="res://assets/quadros/hd_cariri.png" id="21_hd_cariri"]
 [ext_resource type="Texture2D" path="res://assets/quadros/parede_patu.png" id="22_tex_patu"]
 [ext_resource type="Texture2D" path="res://assets/quadros/hd_patu.png" id="23_hd_patu"]
-[ext_resource type="Texture2D" path="res://assets/quadros/parede_iracema.png" id="24_tex_iracema"]
-[ext_resource type="Texture2D" path="res://assets/quadros/hd_iracema.png" id="25_hd_iracema"]
+[ext_resource type="PackedScene" uid="uid://bexpositormini01" path="res://cenas/ExpositorMinigame.tscn" id="24_expositor"]
+[ext_resource type="Texture2D" path="res://assets/expositor_minigame/pedestal_iracema.png" id="25_pedestal_iracema"]
+[ext_resource type="Texture2D" path="res://assets/expositor_minigame/hd_iracema_livro.png" id="26_hd_iracema_livro"]
+[ext_resource type="Texture2D" path="res://assets/expositor_minigame/vitrine_quixada.png" id="27_vitrine_quixada"]
+[ext_resource type="Texture2D" path="res://assets/expositor_minigame/hd_quixada_monolitos.png" id="28_hd_quixada"]
 [ext_resource type="AudioStream" path="res://audios/sounds/ambiente_pessoas.mp3" id="16_amb_pessoas"]
 
 [sub_resource type="Environment" id="Environment_museu_real"]
@@ -293,20 +296,37 @@ ordem_portal = 3
 id_fase_portal = "fase_3_patu"
 cena_destino_portal = "res://cenas/fase_3_patu.tscn"
 
-[node name="Quadro7_Iracema" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
-position = Vector2(4920, 418)
+[node name="ExpositoresMinigame" type="Node2D" parent="."]
+
+[node name="Pedestal_Iracema" parent="ExpositoresMinigame" instance=ExtResource("24_expositor")]
+position = Vector2(4640, 504)
 id_obra = "iracema"
-titulo_obra = "A Lenda de Iracema"
-autor_obra = "Inspirado na obra de José de Alencar"
-ano_obra = "Clássicos da Literatura Cearense"
-descricao_obra = "Iracema, a virgem dos lábios de mel que guarda o segredo da bebida sagrada da Jurema nas matas cearenses. Um símbolo eterno da literatura romântica e das raízes indígenas do povo cearense."
-textura_quadro = ExtResource("24_tex_iracema")
-textura_hd = ExtResource("25_hd_iracema")
-escala_sprite = Vector2(0.42, 0.42)
-eh_portal = true
-ordem_portal = 4
-id_fase_portal = "fase_4_iracema"
-cena_destino_portal = "res://cenas/fase_4_iracema.tscn"
+titulo_obra = "Livro Raro: A Lenda de Iracema"
+autor_obra = "Edição Iluminada • José de Alencar"
+ano_obra = "Mini-game Literário • Side Quest"
+descricao_obra = "Uma edição rara do clássico 'Iracema', de José de Alencar, repousando sobre um pedestal de veludo. Suas páginas guardam o segredo da bebida sagrada da Jurema e um desafio interativo sobre as raízes indígenas do Ceará."
+textura_expositor = ExtResource("25_pedestal_iracema")
+textura_hd = ExtResource("26_hd_iracema_livro")
+id_fase_minigame = "fase_4_iracema"
+cena_destino_minigame = "res://cenas/fase_4_iracema.tscn"
+texto_prompt = "[ E ] Abrir Livro de Iracema (Puzzle)"
+rotulo_badge = "PUZZLE LITERÁRIO"
+cor_luz_ativa = Color(0.55, 0.96, 0.68, 1)
+
+[node name="Vitrine_Quixada" parent="ExpositoresMinigame" instance=ExtResource("24_expositor")]
+position = Vector2(5080, 504)
+id_obra = "quixada_luzes"
+titulo_obra = "Vitrine dos Monólitos: Luzes de Quixadá"
+autor_obra = "Maquete Interativa do Sertão Central"
+ano_obra = "Mini-game das Luzes • Side Quest"
+descricao_obra = "Uma vitrine especial exibindo em miniatura os monólitos de Quixadá e a icônica Pedra da Galinha Choca sob o céu estrelado. Dizem as lendas populares que misteriosos clarões dançam sobre as pedras à noite — desvende o puzzle das luzes!"
+textura_expositor = ExtResource("27_vitrine_quixada")
+textura_hd = ExtResource("28_hd_quixada")
+id_fase_minigame = "sidequest_quixada"
+cena_destino_minigame = "res://cenas/sidequest_quixada.tscn"
+texto_prompt = "[ E ] Examinar Vitrine de Quixadá (Puzzle)"
+rotulo_badge = "PUZZLE DAS LUZES"
+cor_luz_ativa = Color(0.56, 0.86, 1, 1)
 
 [node name="EstudantesFigurantes" type="Node2D" parent="."]
 
@@ -351,12 +371,12 @@ estilo_cabelo_npc = "crespo_grande"
 falas_personalizadas = PackedStringArray("Nossa, eu não conhecia a história do Campo do Patu...", "Esse corredor é gigante, tô cansada já!", "Pessoal, esperem por mim!")
 
 [node name="Estudante6" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(5060, 520)
-limite_min_x = 4700.0
+position = Vector2(4860, 520)
+limite_min_x = 4500.0
 limite_max_x = 5320.0
 sexo_npc = "masculino"
 estilo_cabelo_npc = "ondulado"
-falas_personalizadas = PackedStringArray("A Lenda de Iracema! A gente leu na escola!", "Será que tem alguma passagem secreta nessa galeria?", "Que luz bonita nessa pintura!")
+falas_personalizadas = PackedStringArray("Olha o livro raro de Iracema nesse pedestal!", "Uau! As luzinhas dentro da vitrine de Quixadá tão se mexendo?!", "Essas estações interativas no fim da galeria são muito legais!")
 
 [node name="PlayerMuseu" parent="." unique_id=1715880864 instance=ExtResource("4_player_menino")]
 visible = false
