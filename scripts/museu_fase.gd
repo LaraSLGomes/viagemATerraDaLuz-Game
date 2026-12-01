@@ -167,13 +167,25 @@ func _executar_retorno_de_quadro(retorno_id: String) -> void:
 	var target_pos: Vector2 = quadro_ref.position if is_instance_valid(quadro_ref) else Vector2(1350, 418)
 	var player_node: Node2D = player.get_parent() if is_instance_valid(player) and player.get_parent() is Node2D and player.get_parent() != self else player
 
+	var fade_overlay: ColorRect = find_child("FadeTransicao", true, false) as ColorRect
+	if is_instance_valid(fade_overlay):
+		fade_overlay.visible = true
+		fade_overlay.modulate.a = 1.0
+		var tween_fade: Tween = create_tween()
+		tween_fade.tween_property(fade_overlay, "modulate:a", 0.0, 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tween_fade.tween_callback(func() -> void:
+			if is_instance_valid(fade_overlay):
+				fade_overlay.visible = false
+		)
+
 	if is_instance_valid(player_node):
-		player_node.position = Vector2(target_pos.x, 520.0)
+		player_node.position = Vector2(target_pos.x, 480.0)
 		player_node.visible = true
 		player_node.modulate.a = 0.0
 		var tween_saida: Tween = create_tween().set_parallel(true)
-		tween_saida.tween_property(player_node, "modulate:a", 1.0, 0.6)
-		tween_saida.tween_property(player_node, "position:y", 520.0, 0.6).from(target_pos.y - 30.0)
+		tween_saida.tween_property(player_node, "modulate:a", 1.0, 0.65)
+		tween_saida.tween_property(player_node, "position:y", 480.0, 0.65).from(target_pos.y - 25.0)
+	_bloquear_player(false)
 
 	var sfx: AudioStreamPlayer = AudioStreamPlayer.new()
 	sfx.stream = SOM_PORTAL

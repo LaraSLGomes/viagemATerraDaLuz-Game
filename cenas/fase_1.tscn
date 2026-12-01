@@ -1,61 +1,70 @@
-[gd_scene load_steps=24 format=3 uid="uid://cfase1dragao01"]
+[gd_scene load_steps=34 format=3 uid="uid://cfase1dragao01"]
 
 [ext_resource type="Script" path="res://scripts/fase_1.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/ceu_porto_fortaleza_1884.png" id="2_bg_ceu"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/mar_ondas_parallax.png" id="3_bg_ondas"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/jangada_costeira_mar.png" id="4_jangada_mar"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/faixa_areia_costeira.png" id="5_tex_areia"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/cais_plataforma_deck.png" id="6_cais_deck"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/cais_deck_longo.png" id="7_cais_longo"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/cais_estacas_suporte.png" id="8_cais_estacas"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/cais_poste_amarras.png" id="9_cais_amarras"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/jangada_costeira_areia.png" id="10_jangada_areia"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/porto_barris_mercadorias.png" id="11_barris"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/porto_barricada_cais.png" id="12_barricada"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/obstaculo_sacos_cafe.png" id="13_tex_sacos"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/item_chave_antiga_icon.png" id="14_tex_chave"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/item_lupa_investigacao_icon.png" id="15_tex_lupa"]
-[ext_resource type="Texture2D" path="res://assets/fase1_processed/item_carta_abolicionista_icon.png" id="16_tex_carta"]
-[ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="17_musica"]
-[ext_resource type="PackedScene" uid="uid://digetqgrny5b8" path="res://cenas/Personagem_menino.tscn" id="18_player_menino"]
-[ext_resource type="PackedScene" uid="uid://bdragaodomar01" path="res://cenas/DragaoDoMarNPC.tscn" id="19_dragao"]
-[ext_resource type="PackedScene" uid="uid://ccolecionavelf1" path="res://cenas/ColecionavelFase1.tscn" id="20_colecionavel"]
-[ext_resource type="PackedScene" uid="uid://cgdmk0mjnhy40" path="res://cenas/options_menu.tscn" id="21_options"]
-[ext_resource type="FontFile" uid="uid://dhvxkpkoqfkpx" path="res://assets/fonts/RevMiniPixel.ttf" id="22_font"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/ceu_fortaleza_1884.png" id="2_bg_ceu"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/horizonte_fortaleza_1884.png" id="3_bg_horizonte"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/mar_fortaleza_1884.png" id="4_bg_mar"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/areia_praia_1884.png" id="5_tex_areia"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/cais_madeira_tile.png" id="6_cais_tile"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/poste_lanterna_cais.png" id="7_lanterna"]
+[ext_resource type="Texture2D" path="res://assets/fase1_processed/jangada_costeira_areia.png" id="8_jangada_areia"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_pilha_sacos.png" id="9_pilha_sacos"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_caixote_simples.png" id="10_caixote"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_caixotes_empilhados.png" id="11_caixotes_pilha"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_barril_pe.png" id="12_barril"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_barris_pilha.png" id="13_barris_pilha"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_poste_amarra.png" id="14_poste_amarra"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_cerca_corda.png" id="15_cerca_corda"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_carga_porto.png" id="16_carga_porto"]
+[ext_resource type="Texture2D" path="res://assets/fase1_processed/item_chave_antiga_icon.png" id="17_tex_chave"]
+[ext_resource type="Texture2D" path="res://assets/fase1_processed/item_lupa_investigacao_icon.png" id="18_tex_lupa"]
+[ext_resource type="Texture2D" path="res://assets/fase1_processed/item_carta_abolicionista_icon.png" id="19_tex_carta"]
+[ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="20_musica"]
+[ext_resource type="PackedScene" uid="uid://digetqgrny5b8" path="res://cenas/Personagem_menino.tscn" id="21_player_menino"]
+[ext_resource type="PackedScene" uid="uid://bdragaodomar01" path="res://cenas/DragaoDoMarNPC.tscn" id="22_dragao"]
+[ext_resource type="PackedScene" uid="uid://ccolecionavelf1" path="res://cenas/ColecionavelFase1.tscn" id="23_colecionavel"]
+[ext_resource type="PackedScene" uid="uid://cgdmk0mjnhy40" path="res://cenas/options_menu.tscn" id="24_options"]
+[ext_resource type="FontFile" uid="uid://dhvxkpkoqfkpx" path="res://assets/fonts/RevMiniPixel.ttf" id="25_font"]
 
 [sub_resource type="Environment" id="Environment_fase1"]
 background_mode = 3
 tonemap_mode = 2
 glow_enabled = true
-glow_intensity = 0.9
-glow_strength = 1.0
-glow_bloom = 0.2
+glow_intensity = 0.75
+glow_strength = 0.9
+glow_bloom = 0.14
 adjustment_enabled = true
-adjustment_contrast = 1.08
-adjustment_saturation = 1.12
+adjustment_contrast = 1.05
+adjustment_saturation = 1.08
 
 [sub_resource type="Gradient" id="Gradient_maresia"]
 offsets = PackedFloat32Array(0, 0.4, 0.8, 1)
-colors = PackedColorArray(1, 1, 1, 0, 0.8, 0.95, 1, 0.5, 0.6, 0.85, 1, 0.3, 1, 1, 1, 0)
+colors = PackedColorArray(1, 1, 1, 0, 0.85, 0.96, 1, 0.42, 0.7, 0.9, 1, 0.25, 1, 1, 1, 0)
 
 [sub_resource type="Gradient" id="Gradient_portal_ouro"]
-offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
-colors = PackedColorArray(1.5, 1.2, 0.5, 0, 1.8, 1.4, 0.6, 0.9, 0.5, 1.3, 1.6, 0.8, 0.2, 0.9, 1.4, 0)
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(1.2, 1.0, 0.45, 0, 1.4, 1.15, 0.55, 0.92, 0.5, 1.2, 1.35, 0.75, 0.3, 0.9, 1.15, 0)
+
+[sub_resource type="Gradient" id="Gradient_luz_portal"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.95, 0.7, 1, 1, 0.86, 0.42, 0.45, 1, 0.8, 0.25, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_luz_portal"]
+gradient = SubResource("Gradient_luz_portal")
+width = 160
+height = 160
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chao_praia"]
-size = Vector2(4900, 60)
+size = Vector2(4720, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_parede"]
 size = Vector2(60, 900)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_plataforma"]
-size = Vector2(280, 24)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_obstaculo"]
-size = Vector2(300, 160)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_portal_retorno"]
-size = Vector2(160, 240)
+size = Vector2(180, 240)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
 content_margin_left = 14.0
@@ -72,6 +81,22 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_objetivo"]
+content_margin_left = 22.0
+content_margin_top = 14.0
+content_margin_right = 22.0
+content_margin_bottom = 14.0
+bg_color = Color(0.11, 0.08, 0.05, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.86, 0.46, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogo"]
 content_margin_left = 20.0
@@ -90,20 +115,20 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dica"]
-content_margin_left = 14.0
-content_margin_top = 6.0
-content_margin_right = 14.0
-content_margin_bottom = 6.0
-bg_color = Color(0.12, 0.08, 0.05, 0.9)
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.12, 0.08, 0.05, 0.92)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 0.88, 0.55, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="Fase1" type="Node2D"]
 script = ExtResource("1_script")
@@ -112,45 +137,36 @@ script = ExtResource("1_script")
 environment = SubResource("Environment_fase1")
 
 [node name="IluminacaoPraia" type="CanvasModulate" parent="."]
-color = Color(1, 0.97, 0.9, 1)
+color = Color(1, 0.98, 0.93, 1)
 
 [node name="ParallaxCenario" type="ParallaxBackground" parent="."]
 
 [node name="Camada0_Ceu" type="ParallaxLayer" parent="ParallaxCenario"]
-motion_scale = Vector2(0.08, 0)
-motion_mirroring = Vector2(2560, 0)
+motion_scale = Vector2(0.06, 0)
+motion_mirroring = Vector2(1280, 0)
 
 [node name="SpriteCeu" type="Sprite2D" parent="ParallaxCenario/Camada0_Ceu"]
 texture_filter = 1
-position = Vector2(1280, 240)
+position = Vector2(640, 210)
 texture = ExtResource("2_bg_ceu")
 
-[node name="Camada1_MarOndas" type="ParallaxLayer" parent="ParallaxCenario"]
-motion_scale = Vector2(0.35, 0)
-motion_mirroring = Vector2(2528, 0)
+[node name="Camada1_HorizontePorto" type="ParallaxLayer" parent="ParallaxCenario"]
+motion_scale = Vector2(0.14, 0)
+motion_mirroring = Vector2(1280, 0)
 
-[node name="SpriteMarOndas" type="Sprite2D" parent="ParallaxCenario/Camada1_MarOndas"]
+[node name="SpriteHorizonte" type="Sprite2D" parent="ParallaxCenario/Camada1_HorizontePorto"]
 texture_filter = 1
-position = Vector2(1264, 460)
-texture = ExtResource("3_bg_ondas")
+position = Vector2(640, 316)
+texture = ExtResource("3_bg_horizonte")
 
-[node name="Camada2_JangadasAoLonge" type="ParallaxLayer" parent="ParallaxCenario"]
-motion_scale = Vector2(0.55, 0)
-motion_mirroring = Vector2(2400, 0)
+[node name="Camada2_Mar" type="ParallaxLayer" parent="ParallaxCenario"]
+motion_scale = Vector2(0.28, 0)
+motion_mirroring = Vector2(1280, 0)
 
-[node name="JangadaLonge1" type="Sprite2D" parent="ParallaxCenario/Camada2_JangadasAoLonge"]
+[node name="SpriteMar" type="Sprite2D" parent="ParallaxCenario/Camada2_Mar"]
 texture_filter = 1
-position = Vector2(650, 470)
-scale = Vector2(0.4, 0.4)
-modulate = Color(0.9, 0.95, 1, 0.85)
-texture = ExtResource("4_jangada_mar")
-
-[node name="JangadaLonge2" type="Sprite2D" parent="ParallaxCenario/Camada2_JangadasAoLonge"]
-texture_filter = 1
-position = Vector2(1780, 480)
-scale = Vector2(0.32, 0.32)
-modulate = Color(0.85, 0.9, 1, 0.8)
-texture = ExtResource("4_jangada_mar")
+position = Vector2(640, 488)
+texture = ExtResource("4_bg_mar")
 
 [node name="PlanoMedio_PraiaCais" type="Node2D" parent="."]
 
@@ -158,21 +174,156 @@ texture = ExtResource("4_jangada_mar")
 
 [node name="Areia1" type="Sprite2D" parent="PlanoMedio_PraiaCais/FaixaAreiaCosteira"]
 texture_filter = 1
-position = Vector2(960, 640)
+position = Vector2(640, 658)
 texture = ExtResource("5_tex_areia")
 
 [node name="Areia2" type="Sprite2D" parent="PlanoMedio_PraiaCais/FaixaAreiaCosteira"]
 texture_filter = 1
-position = Vector2(2880, 640)
+position = Vector2(1920, 658)
 texture = ExtResource("5_tex_areia")
 
 [node name="Areia3" type="Sprite2D" parent="PlanoMedio_PraiaCais/FaixaAreiaCosteira"]
 texture_filter = 1
-position = Vector2(4800, 640)
+position = Vector2(3200, 658)
 texture = ExtResource("5_tex_areia")
 
+[node name="Areia4" type="Sprite2D" parent="PlanoMedio_PraiaCais/FaixaAreiaCosteira"]
+texture_filter = 1
+position = Vector2(4480, 658)
+texture = ExtResource("5_tex_areia")
+
+[node name="CaisPortoMadeira" type="Node2D" parent="PlanoMedio_PraiaCais"]
+
+[node name="Cais1" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisPortoMadeira"]
+texture_filter = 1
+position = Vector2(1520, 602)
+texture = ExtResource("6_cais_tile")
+
+[node name="Cais2" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisPortoMadeira"]
+texture_filter = 1
+position = Vector2(1840, 602)
+texture = ExtResource("6_cais_tile")
+
+[node name="Cais3" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisPortoMadeira"]
+texture_filter = 1
+position = Vector2(2160, 602)
+texture = ExtResource("6_cais_tile")
+
+[node name="Cais4" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisPortoMadeira"]
+texture_filter = 1
+position = Vector2(2480, 602)
+texture = ExtResource("6_cais_tile")
+
+[node name="Cais5" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisPortoMadeira"]
+texture_filter = 1
+position = Vector2(2800, 602)
+texture = ExtResource("6_cais_tile")
+
+[node name="Cais6" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisPortoMadeira"]
+texture_filter = 1
+position = Vector2(3120, 602)
+texture = ExtResource("6_cais_tile")
+
+[node name="Cais7" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisPortoMadeira"]
+texture_filter = 1
+position = Vector2(3440, 602)
+texture = ExtResource("6_cais_tile")
+
+[node name="Cais8" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisPortoMadeira"]
+texture_filter = 1
+position = Vector2(3760, 602)
+texture = ExtResource("6_cais_tile")
+
+[node name="Cais9" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisPortoMadeira"]
+texture_filter = 1
+position = Vector2(4080, 602)
+texture = ExtResource("6_cais_tile")
+
+[node name="Cais10" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisPortoMadeira"]
+texture_filter = 1
+position = Vector2(4400, 602)
+texture = ExtResource("6_cais_tile")
+
+[node name="DecoracaoPorto" type="Node2D" parent="PlanoMedio_PraiaCais"]
+
+[node name="JangadaPraia1" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(480, 502)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_jangada_areia")
+
+[node name="PosteAmarraPraia" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(760, 540)
+texture = ExtResource("14_poste_amarra")
+
+[node name="PilhaSacosPraia" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(960, 520)
+texture = ExtResource("9_pilha_sacos")
+
+[node name="BarrilPraia" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(1110, 532)
+texture = ExtResource("12_barril")
+
+[node name="Lanterna1" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(1430, 480)
+texture = ExtResource("7_lanterna")
+
+[node name="Caixote1" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(1660, 526)
+texture = ExtResource("10_caixote")
+
+[node name="CercaCorda1" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(670, 540)
+texture = ExtResource("15_cerca_corda")
+
+[node name="Lanterna2" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(2110, 480)
+texture = ExtResource("7_lanterna")
+
+[node name="CaixotesEmpilhados" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(2280, 508)
+texture = ExtResource("11_caixotes_pilha")
+
+[node name="BarrisPilha" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(2640, 514)
+texture = ExtResource("13_barris_pilha")
+
+[node name="Lanterna3" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(2840, 480)
+texture = ExtResource("7_lanterna")
+
+[node name="CargaPorto" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(3140, 492)
+texture = ExtResource("16_carga_porto")
+
+[node name="PosteAmarraCais" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(3440, 536)
+texture = ExtResource("14_poste_amarra")
+
+[node name="Lanterna4" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(3560, 480)
+texture = ExtResource("7_lanterna")
+
+[node name="LanternaPortal" type="Sprite2D" parent="PlanoMedio_PraiaCais/DecoracaoPorto"]
+texture_filter = 1
+position = Vector2(4280, 480)
+texture = ExtResource("7_lanterna")
+
 [node name="ChaoPraia" type="StaticBody2D" parent="PlanoMedio_PraiaCais"]
-position = Vector2(2400, 590)
+position = Vector2(2280, 594)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlanoMedio_PraiaCais/ChaoPraia"]
 shape = SubResource("RectangleShape2D_chao_praia")
@@ -184,272 +335,99 @@ position = Vector2(-20, 300)
 shape = SubResource("RectangleShape2D_parede")
 
 [node name="ParedeDireita" type="StaticBody2D" parent="PlanoMedio_PraiaCais"]
-position = Vector2(4700, 300)
+position = Vector2(4550, 300)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlanoMedio_PraiaCais/ParedeDireita"]
 shape = SubResource("RectangleShape2D_parede")
 
-[node name="CaisEmbarque" type="Node2D" parent="PlanoMedio_PraiaCais"]
-
-[node name="Plat1" type="StaticBody2D" parent="PlanoMedio_PraiaCais/CaisEmbarque"]
-position = Vector2(850, 440)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat1"]
-shape = SubResource("RectangleShape2D_plataforma")
-one_way_collision = true
-
-[node name="SpriteEstacas" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat1"]
-texture_filter = 1
-position = Vector2(0, 68)
-scale = Vector2(0.85, 0.95)
-texture = ExtResource("8_cais_estacas")
-
-[node name="SpriteDeck" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat1"]
-texture_filter = 1
-position = Vector2(0, -6)
-scale = Vector2(1.3, 0.58)
-texture = ExtResource("6_cais_deck")
-
-[node name="SpriteAmarras" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat1"]
-texture_filter = 1
-position = Vector2(-125, -28)
-scale = Vector2(0.42, 0.42)
-texture = ExtResource("9_cais_amarras")
-
-[node name="Plat2" type="StaticBody2D" parent="PlanoMedio_PraiaCais/CaisEmbarque"]
-position = Vector2(1250, 360)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat2"]
-shape = SubResource("RectangleShape2D_plataforma")
-one_way_collision = true
-
-[node name="SpriteEstacas" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat2"]
-texture_filter = 1
-position = Vector2(0, 115)
-scale = Vector2(0.85, 1.5)
-texture = ExtResource("8_cais_estacas")
-
-[node name="SpriteDeck" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat2"]
-texture_filter = 1
-position = Vector2(0, -6)
-scale = Vector2(1.3, 0.58)
-texture = ExtResource("6_cais_deck")
-
-[node name="SpriteAmarras" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat2"]
-texture_filter = 1
-position = Vector2(125, -28)
-scale = Vector2(0.42, 0.42)
-texture = ExtResource("9_cais_amarras")
-
-[node name="Plat3" type="StaticBody2D" parent="PlanoMedio_PraiaCais/CaisEmbarque"]
-position = Vector2(1650, 440)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat3"]
-shape = SubResource("RectangleShape2D_plataforma")
-one_way_collision = true
-
-[node name="SpriteEstacas" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat3"]
-texture_filter = 1
-position = Vector2(0, 68)
-scale = Vector2(0.85, 0.95)
-texture = ExtResource("8_cais_estacas")
-
-[node name="SpriteDeck" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat3"]
-texture_filter = 1
-position = Vector2(0, -6)
-scale = Vector2(1.5, 0.62)
-texture = ExtResource("7_cais_longo")
-
-[node name="Plat4" type="StaticBody2D" parent="PlanoMedio_PraiaCais/CaisEmbarque"]
-position = Vector2(2500, 420)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat4"]
-shape = SubResource("RectangleShape2D_plataforma")
-one_way_collision = true
-
-[node name="SpriteEstacas" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat4"]
-texture_filter = 1
-position = Vector2(0, 82)
-scale = Vector2(0.85, 1.15)
-texture = ExtResource("8_cais_estacas")
-
-[node name="SpriteDeck" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat4"]
-texture_filter = 1
-position = Vector2(0, -6)
-scale = Vector2(1.3, 0.58)
-texture = ExtResource("6_cais_deck")
-
-[node name="SpriteAmarras" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat4"]
-texture_filter = 1
-position = Vector2(-125, -28)
-scale = Vector2(0.42, 0.42)
-texture = ExtResource("9_cais_amarras")
-
-[node name="Plat5" type="StaticBody2D" parent="PlanoMedio_PraiaCais/CaisEmbarque"]
-position = Vector2(2950, 340)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat5"]
-shape = SubResource("RectangleShape2D_plataforma")
-one_way_collision = true
-
-[node name="SpriteEstacas" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat5"]
-texture_filter = 1
-position = Vector2(0, 128)
-scale = Vector2(0.85, 1.65)
-texture = ExtResource("8_cais_estacas")
-
-[node name="SpriteDeck" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat5"]
-texture_filter = 1
-position = Vector2(0, -6)
-scale = Vector2(1.5, 0.62)
-texture = ExtResource("7_cais_longo")
-
-[node name="SpriteAmarras" type="Sprite2D" parent="PlanoMedio_PraiaCais/CaisEmbarque/Plat5"]
-texture_filter = 1
-position = Vector2(125, -28)
-scale = Vector2(0.42, 0.42)
-texture = ExtResource("9_cais_amarras")
-
-[node name="JangadasAportadas" type="Node2D" parent="PlanoMedio_PraiaCais"]
-
-[node name="JangadaPraia1" type="Sprite2D" parent="PlanoMedio_PraiaCais/JangadasAportadas"]
-texture_filter = 1
-position = Vector2(500, 495)
-scale = Vector2(0.58, 0.58)
-texture = ExtResource("10_jangada_areia")
-
-[node name="JangadaPraia2" type="Sprite2D" parent="PlanoMedio_PraiaCais/JangadasAportadas"]
-texture_filter = 1
-position = Vector2(2240, 495)
-scale = Vector2(0.58, 0.58)
-texture = ExtResource("10_jangada_areia")
-
-[node name="JangadaCais3" type="Sprite2D" parent="PlanoMedio_PraiaCais/JangadasAportadas"]
-texture_filter = 1
-position = Vector2(3650, 470)
-scale = Vector2(0.72, 0.72)
-texture = ExtResource("4_jangada_mar")
-
-[node name="ObstaculosPorto" type="Node2D" parent="PlanoMedio_PraiaCais"]
-
-[node name="SacosCafe1" type="StaticBody2D" parent="PlanoMedio_PraiaCais/ObstaculosPorto"]
-position = Vector2(2050, 480)
-
-[node name="Sprite2D" type="Sprite2D" parent="PlanoMedio_PraiaCais/ObstaculosPorto/SacosCafe1"]
-texture_filter = 1
-texture = ExtResource("13_tex_sacos")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanoMedio_PraiaCais/ObstaculosPorto/SacosCafe1"]
-position = Vector2(0, 20)
-shape = SubResource("RectangleShape2D_obstaculo")
-
-[node name="Barris1" type="Sprite2D" parent="PlanoMedio_PraiaCais/ObstaculosPorto"]
-texture_filter = 1
-position = Vector2(2175, 515)
-scale = Vector2(0.72, 0.72)
-texture = ExtResource("11_barris")
-
-[node name="SacosCafe2" type="StaticBody2D" parent="PlanoMedio_PraiaCais/ObstaculosPorto"]
-position = Vector2(3450, 480)
-
-[node name="Sprite2D" type="Sprite2D" parent="PlanoMedio_PraiaCais/ObstaculosPorto/SacosCafe2"]
-texture_filter = 1
-texture = ExtResource("13_tex_sacos")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlanoMedio_PraiaCais/ObstaculosPorto/SacosCafe2"]
-position = Vector2(0, 20)
-shape = SubResource("RectangleShape2D_obstaculo")
-
-[node name="Barricada2" type="Sprite2D" parent="PlanoMedio_PraiaCais/ObstaculosPorto"]
-texture_filter = 1
-position = Vector2(3315, 475)
-scale = Vector2(0.62, 0.62)
-texture = ExtResource("12_barricada")
-
 [node name="PlanoFrente_PersonagensItens" type="Node2D" parent="."]
 
 [node name="ParticulasMaresia" type="CPUParticles2D" parent="PlanoFrente_PersonagensItens"]
-position = Vector2(2400, 480)
-amount = 80
-lifetime = 4.0
+position = Vector2(2280, 450)
+amount = 65
+lifetime = 4.2
 preprocess = 2.0
 emission_shape = 3
-emission_rect_extents = Vector2(2400, 200)
-direction = Vector2(-1, -0.3)
-spread = 30.0
-gravity = Vector2(0, -6)
-initial_velocity_min = 15.0
-initial_velocity_max = 35.0
+emission_rect_extents = Vector2(2280, 180)
+direction = Vector2(-1, -0.25)
+spread = 28.0
+gravity = Vector2(0, -5)
+initial_velocity_min = 14.0
+initial_velocity_max = 32.0
 scale_amount_min = 2.0
-scale_amount_max = 4.0
+scale_amount_max = 3.5
 color_ramp = SubResource("Gradient_maresia")
 
 [node name="Colecionaveis" type="Node2D" parent="PlanoFrente_PersonagensItens"]
 
-[node name="Item1_Chave" parent="PlanoFrente_PersonagensItens/Colecionaveis" instance=ExtResource("20_colecionavel")]
-position = Vector2(1250, 290)
+[node name="Item1_Chave" parent="PlanoFrente_PersonagensItens/Colecionaveis" instance=ExtResource("23_colecionavel")]
+position = Vector2(1030, 496)
 tipo_item = "chave"
 texto_nome = "Chave do Trapiche Alfandegário"
+textura_item = ExtResource("17_tex_chave")
 
-[node name="SpriteItem" type="Sprite2D" parent="PlanoFrente_PersonagensItens/Colecionaveis/Item1_Chave"]
-texture_filter = 1
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("14_tex_chave")
-
-[node name="Item2_Lupa" parent="PlanoFrente_PersonagensItens/Colecionaveis" instance=ExtResource("20_colecionavel")]
-position = Vector2(2950, 270)
+[node name="Item2_Lupa" parent="PlanoFrente_PersonagensItens/Colecionaveis" instance=ExtResource("23_colecionavel")]
+position = Vector2(2280, 448)
 tipo_item = "lupa"
 texto_nome = "Lupa do Historiador"
+textura_item = ExtResource("18_tex_lupa")
 
-[node name="SpriteItem" type="Sprite2D" parent="PlanoFrente_PersonagensItens/Colecionaveis/Item2_Lupa"]
-texture_filter = 1
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("15_tex_lupa")
-
-[node name="Item3_Carta" parent="PlanoFrente_PersonagensItens/Colecionaveis" instance=ExtResource("20_colecionavel")]
-position = Vector2(3800, 480)
+[node name="Item3_Carta" parent="PlanoFrente_PersonagensItens/Colecionaveis" instance=ExtResource("23_colecionavel")]
+position = Vector2(3180, 478)
 tipo_item = "carta"
 texto_nome = "Manifesto Abolicionista de 1884"
+textura_item = ExtResource("19_tex_carta")
 
-[node name="SpriteItem" type="Sprite2D" parent="PlanoFrente_PersonagensItens/Colecionaveis/Item3_Carta"]
-texture_filter = 1
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("16_tex_carta")
-
-[node name="DragaoDoMarNPC" parent="PlanoFrente_PersonagensItens" instance=ExtResource("19_dragao")]
-position = Vector2(4150, 475)
+[node name="DragaoDoMarNPC" parent="PlanoFrente_PersonagensItens" instance=ExtResource("22_dragao")]
+position = Vector2(3840, 515)
 
 [node name="AreaPortalRetorno" type="Area2D" parent="PlanoFrente_PersonagensItens"]
-position = Vector2(4500, 450)
+position = Vector2(4280, 480)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlanoFrente_PersonagensItens/AreaPortalRetorno"]
 shape = SubResource("RectangleShape2D_portal_retorno")
 
 [node name="LuzPortalRetorno" type="PointLight2D" parent="PlanoFrente_PersonagensItens/AreaPortalRetorno"]
+position = Vector2(0, -24)
 color = Color(1, 0.88, 0.45, 1)
-energy = 1.6
-texture_scale = 1.6
+energy = 0.55
+texture = SubResource("GradientTexture2D_luz_portal")
+texture_scale = 2.2
 
 [node name="ParticulasPortal" type="CPUParticles2D" parent="PlanoFrente_PersonagensItens/AreaPortalRetorno"]
-amount = 40
+emitting = false
+amount = 36
 lifetime = 2.0
 emission_shape = 3
-emission_rect_extents = Vector2(70, 110)
+emission_rect_extents = Vector2(64, 96)
 direction = Vector2(0, -1)
-spread = 45.0
-gravity = Vector2(0, -10)
+spread = 40.0
+gravity = Vector2(0, -12)
 initial_velocity_min = 12.0
 initial_velocity_max = 28.0
-scale_amount_min = 2.5
-scale_amount_max = 4.5
+scale_amount_min = 2.4
+scale_amount_max = 4.2
 color_ramp = SubResource("Gradient_portal_ouro")
 
-[node name="PlayerFase1" parent="PlanoFrente_PersonagensItens" instance=ExtResource("18_player_menino")]
-position = Vector2(250, 520)
+[node name="LabelPlacaPortal" type="Label" parent="PlanoFrente_PersonagensItens/AreaPortalRetorno"]
+offset_left = -115.0
+offset_top = -148.0
+offset_right = 115.0
+offset_bottom = -118.0
+theme_override_colors/font_color = Color(1, 0.92, 0.65, 1)
+theme_override_fonts/font = ExtResource("25_font")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_dica")
+text = "PONTO FINAL • RETORNO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerFase1" parent="PlanoFrente_PersonagensItens" instance=ExtResource("21_player_menino")]
+position = Vector2(220, 468)
 
 [node name="MusicaPraia" type="AudioStreamPlayer2D" parent="PlanoFrente_PersonagensItens"]
-position = Vector2(2400, 384)
-stream = ExtResource("17_musica")
+position = Vector2(2280, 384)
+stream = ExtResource("20_musica")
 autoplay = true
 bus = &"musica"
 
@@ -458,44 +436,97 @@ bus = &"musica"
 [node name="CardMissao" type="PanelContainer" parent="CanvasLayerHUD"]
 offset_left = 24.0
 offset_top = 18.0
-offset_right = 440.0
-offset_bottom = 90.0
+offset_right = 510.0
+offset_bottom = 114.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
 
 [node name="VBox" type="VBoxContainer" parent="CanvasLayerHUD/CardMissao"]
 layout_mode = 2
+theme_override_constants/separation = 4
 
 [node name="LabelTituloFase" type="Label" parent="CanvasLayerHUD/CardMissao/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9, 0.65, 1)
-theme_override_fonts/font = ExtResource("22_font")
+theme_override_fonts/font = ExtResource("25_font")
 theme_override_font_sizes/font_size = 15
 text = "FASE 1: JANGADAS E LIBERDADE • 1884"
 
 [node name="HBoxInfo" type="HBoxContainer" parent="CanvasLayerHUD/CardMissao/VBox"]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 18
 
 [node name="LabelNomePlayer" type="Label" parent="CanvasLayerHUD/CardMissao/VBox/HBoxInfo"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.8, 0.72, 1)
-theme_override_fonts/font = ExtResource("22_font")
+theme_override_fonts/font = ExtResource("25_font")
 theme_override_font_sizes/font_size = 13
 text = "Herói: Bento"
 
-[node name="LabelPontos" type="Label" parent="CanvasLayerHUD/CardMissao/VBox/HBoxInfo"]
+[node name="LabelItens" type="Label" parent="CanvasLayerHUD/CardMissao/VBox/HBoxInfo"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
-theme_override_fonts/font = ExtResource("22_font")
+theme_override_colors/font_color = Color(0.75, 0.95, 0.78, 1)
+theme_override_fonts/font = ExtResource("25_font")
 theme_override_font_sizes/font_size = 13
-text = "Pontos: 0"
+text = "Fragmentos Históricos: 0/3"
 
-[node name="LabelItens" type="Label" parent="CanvasLayerHUD/CardMissao/VBox"]
+[node name="LabelObjetivoAtual" type="Label" parent="CanvasLayerHUD/CardMissao/VBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.92, 0.75, 1)
-theme_override_fonts/font = ExtResource("22_font")
-theme_override_font_sizes/font_size = 13
-text = "Artefatos Históricos: 0/3"
+theme_override_colors/font_color = Color(1, 0.88, 0.48, 1)
+theme_override_fonts/font = ExtResource("25_font")
+theme_override_font_sizes/font_size = 12
+text = "Objetivo: Colete 3 fragmentos pelo porto com [ E ]"
+
+[node name="CardObjetivoEntrada" type="PanelContainer" parent="CanvasLayerHUD"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 128.0
+offset_right = 380.0
+offset_bottom = 228.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_objetivo")
+
+[node name="VBoxObj" type="VBoxContainer" parent="CanvasLayerHUD/CardObjetivoEntrada"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LabelTituloObj" type="Label" parent="CanvasLayerHUD/CardObjetivoEntrada/VBoxObj"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.46, 1)
+theme_override_fonts/font = ExtResource("25_font")
+theme_override_font_sizes/font_size = 16
+text = "OBJETIVO — PORTO DE FORTALEZA (1884)"
+horizontal_alignment = 1
+
+[node name="LabelTextoObj" type="Label" parent="CanvasLayerHUD/CardObjetivoEntrada/VBoxObj"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.94, 0.88, 1)
+theme_override_fonts/font = ExtResource("25_font")
+theme_override_font_sizes/font_size = 14
+text = "Percorra a praia e o cais, colete os 3 fragmentos históricos apertando [ E ] e chegue ao ponto final no fim do cais!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LabelFeedbackColeta" type="Label" parent="CanvasLayerHUD"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 124.0
+offset_right = 360.0
+offset_bottom = 178.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.72, 1)
+theme_override_fonts/font = ExtResource("25_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_dica")
+text = "Fragmento coletado!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="BotaoConfiguracoesHUD" type="Button" parent="CanvasLayerHUD"]
 anchors_preset = 1
@@ -507,7 +538,7 @@ offset_right = -20.0
 offset_bottom = 60.0
 grow_horizontal = 0
 theme_override_colors/font_color = Color(1, 0.9, 0.72, 1)
-theme_override_fonts/font = ExtResource("22_font")
+theme_override_fonts/font = ExtResource("25_font")
 theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBoxFlat_hud")
 text = "CONFIGURAÇÕES"
@@ -517,18 +548,19 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -100.0
+offset_top = -104.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 
 [node name="LabelDicaPortal" type="Label" parent="CanvasLayerHUD/ContainerDicaPortal"]
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.65, 1)
-theme_override_fonts/font = ExtResource("22_font")
-theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_fonts/font = ExtResource("25_font")
+theme_override_font_sizes/font_size = 17
 theme_override_styles/normal = SubResource("StyleBoxFlat_dica")
-text = "Pressione [ ESPAÇO ] para retornar ao Museu da UNIFOR com a história viva!"
+text = "[ E ] Concluir Fase e Retornar ao Museu da UNIFOR"
 
 [node name="PainelDialogoFase1" type="PanelContainer" parent="CanvasLayerHUD"]
 visible = false
@@ -551,14 +583,14 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 6
 
-[node name="VBox" type="VBoxContainer" parent="CanvasLayerHUD/PainelDialogoFase1/MarginContainer/VBox"]
+[node name="VBox" type="VBoxContainer" parent="CanvasLayerHUD/PainelDialogoFase1/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="LabelNomeNPC" type="Label" parent="CanvasLayerHUD/PainelDialogoFase1/MarginContainer/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
-theme_override_fonts/font = ExtResource("22_font")
+theme_override_fonts/font = ExtResource("25_font")
 theme_override_font_sizes/font_size = 18
 text = "Dragão do Mar"
 
@@ -566,7 +598,7 @@ text = "Dragão do Mar"
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0.96, 0.94, 0.88, 1)
-theme_override_fonts/normal_font = ExtResource("22_font")
+theme_override_fonts/normal_font = ExtResource("25_font")
 theme_override_font_sizes/normal_font_size = 17
 scroll_active = false
 autowrap_mode = 2
@@ -578,13 +610,12 @@ alignment = 2
 [node name="LabelIndicadorFala" type="Label" parent="CanvasLayerHUD/PainelDialogoFase1/MarginContainer/VBox/HBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
-theme_override_fonts/font = ExtResource("22_font")
+theme_override_fonts/font = ExtResource("25_font")
 theme_override_font_sizes/font_size = 14
 text = "[ Enter / Espaço / Clique ] ▶"
 
 [node name="FadeTransicao" type="ColorRect" parent="CanvasLayerHUD"]
-visible = false
-modulate = Color(1, 1, 1, 0)
+visible = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -593,5 +624,5 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.04, 0.03, 0.05, 1)
 
-[node name="options_menu" parent="CanvasLayerHUD" instance=ExtResource("21_options")]
+[node name="options_menu" parent="CanvasLayerHUD" instance=ExtResource("24_options")]
 visible = false
