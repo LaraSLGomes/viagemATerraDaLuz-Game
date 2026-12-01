@@ -1,0 +1,397 @@
+[gd_scene format=3 uid="uid://cfase4iracema01"]
+
+[ext_resource type="Script" path="res://scripts/fase_4_iracema.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cplayertopdown01" path="res://cenas/PlayerTopDown.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://cinterativotd01" path="res://cenas/InterativoTopDown.tscn" id="3_interativo"]
+[ext_resource type="PackedScene" uid="uid://chudfasetd01" path="res://cenas/HUDFaseTopDown.tscn" id="4_hud"]
+[ext_resource type="Texture2D" path="res://assets/fase4_iracema/tile_grama_mata.png" id="5_grama"]
+[ext_resource type="Texture2D" path="res://assets/fase4_iracema/tile_trilha_areia.png" id="6_trilha"]
+[ext_resource type="Texture2D" path="res://assets/fase4_iracema/tile_lagoa_iracema.png" id="7_lagoa"]
+[ext_resource type="Texture2D" path="res://assets/fase4_iracema/arvore_jurema.png" id="8_jurema"]
+[ext_resource type="Texture2D" path="res://assets/fase4_iracema/palmeira_carnauba.png" id="9_carnauba"]
+[ext_resource type="Texture2D" path="res://assets/fase4_iracema/pedra_enigma.png" id="10_pedra"]
+[ext_resource type="Texture2D" path="res://assets/fase4_iracema/flor_jurema.png" id="11_flor"]
+[ext_resource type="Texture2D" path="res://assets/fase4_iracema/mel_silvestre.png" id="12_mel"]
+[ext_resource type="Texture2D" path="res://assets/fase4_iracema/agua_sagrada.png" id="13_agua"]
+[ext_resource type="Texture2D" path="res://assets/fase4_iracema/npc_iracema.png" id="14_iracema"]
+[ext_resource type="Texture2D" path="res://assets/fase4_iracema/npc_martim.png" id="15_martim"]
+[ext_resource type="Texture2D" path="res://assets/topdown_shared/portal_retorno.png" id="16_portal"]
+[ext_resource type="AudioStream" path="res://audios/npcs/fala_iracema_1.ogg" id="17_fala_iracema"]
+[ext_resource type="AudioStream" path="res://audios/npcs/fala_historiador_1.ogg" id="18_fala_martim"]
+[ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="19_musica"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_h"]
+size = Vector2(2280, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_v"]
+size = Vector2(40, 1480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arvore"]
+size = Vector2(56, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_palmeira"]
+size = Vector2(34, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lagoa"]
+size = Vector2(490, 260)
+
+[sub_resource type="Gradient" id="Gradient_clareira_luz"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.94, 0.62, 1, 0.65, 0.96, 0.72, 0.45, 0.5, 0.9, 0.6, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_clareira"]
+gradient = SubResource("Gradient_clareira_luz")
+width = 180
+height = 180
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.0)
+
+[sub_resource type="Gradient" id="Gradient_vagalumes"]
+offsets = PackedFloat32Array(0, 0.4, 0.8, 1)
+colors = PackedColorArray(0.95, 1, 0.55, 0, 0.98, 0.95, 0.52, 0.85, 0.62, 1, 0.72, 0.6, 0.5, 0.95, 0.7, 0)
+
+[node name="Fase4Iracema" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="AmbienteMataJurema" type="CanvasModulate" parent="."]
+color = Color(0.86, 0.93, 0.86, 1)
+
+[node name="Chao" type="Node2D" parent="."]
+z_index = -10
+
+[node name="GramaMata" type="TextureRect" parent="Chao"]
+texture_filter = 1
+offset_right = 2200.0
+offset_bottom = 1400.0
+mouse_filter = 2
+texture = ExtResource("5_grama")
+stretch_mode = 1
+
+[node name="TrilhaOesteClareira" type="TextureRect" parent="Chao"]
+texture_filter = 1
+offset_left = 120.0
+offset_top = 665.0
+offset_right = 1580.0
+offset_bottom = 785.0
+mouse_filter = 2
+texture = ExtResource("6_trilha")
+stretch_mode = 1
+
+[node name="TrilhaNorteFlor" type="TextureRect" parent="Chao"]
+texture_filter = 1
+offset_left = 860.0
+offset_top = 240.0
+offset_right = 980.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("6_trilha")
+stretch_mode = 1
+
+[node name="TrilhaClareiraLeste" type="TextureRect" parent="Chao"]
+texture_filter = 1
+offset_left = 1460.0
+offset_top = 480.0
+offset_right = 1940.0
+offset_bottom = 940.0
+mouse_filter = 2
+texture = ExtResource("6_trilha")
+stretch_mode = 1
+
+[node name="LagoaIracema" type="TextureRect" parent="Chao"]
+texture_filter = 1
+offset_left = 540.0
+offset_top = 980.0
+offset_right = 1080.0
+offset_bottom = 1280.0
+mouse_filter = 2
+texture = ExtResource("7_lagoa")
+stretch_mode = 1
+
+[node name="ColisaoLagoa" type="StaticBody2D" parent="Chao"]
+position = Vector2(810, 1130)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chao/ColisaoLagoa"]
+shape = SubResource("RectangleShape2D_lagoa")
+
+[node name="LimitesMapa" type="Node2D" parent="."]
+
+[node name="BordaTopo" type="StaticBody2D" parent="LimitesMapa"]
+position = Vector2(1100, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaTopo"]
+shape = SubResource("RectangleShape2D_borda_h")
+
+[node name="BordaBaixo" type="StaticBody2D" parent="LimitesMapa"]
+position = Vector2(1100, 1420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaBaixo"]
+shape = SubResource("RectangleShape2D_borda_h")
+
+[node name="BordaEsquerda" type="StaticBody2D" parent="LimitesMapa"]
+position = Vector2(-20, 700)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaEsquerda"]
+shape = SubResource("RectangleShape2D_borda_v")
+
+[node name="BordaDireita" type="StaticBody2D" parent="LimitesMapa"]
+position = Vector2(2220, 700)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaDireita"]
+shape = SubResource("RectangleShape2D_borda_v")
+
+[node name="MundoYSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="PlayerTopDown" parent="MundoYSort" instance=ExtResource("2_player")]
+position = Vector2(240, 725)
+
+[node name="LuzClareiraJurema" type="PointLight2D" parent="MundoYSort"]
+position = Vector2(1690, 690)
+color = Color(1, 0.94, 0.65, 1)
+energy = 1.15
+texture = SubResource("GradientTexture2D_clareira")
+texture_scale = 3.8
+
+[node name="ArvoreJurema1" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(440, 480)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/ArvoreJurema1"]
+texture_filter = 1
+position = Vector2(0, -72)
+texture = ExtResource("8_jurema")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/ArvoreJurema1"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_arvore")
+
+[node name="ArvoreJurema2" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(680, 340)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/ArvoreJurema2"]
+texture_filter = 1
+position = Vector2(0, -72)
+texture = ExtResource("8_jurema")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/ArvoreJurema2"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_arvore")
+
+[node name="ArvoreJurema3" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(1180, 390)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/ArvoreJurema3"]
+texture_filter = 1
+position = Vector2(0, -72)
+texture = ExtResource("8_jurema")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/ArvoreJurema3"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_arvore")
+
+[node name="ArvoreJurema4" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(1680, 390)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/ArvoreJurema4"]
+texture_filter = 1
+position = Vector2(0, -72)
+texture = ExtResource("8_jurema")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/ArvoreJurema4"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_arvore")
+
+[node name="ArvoreJurema5" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(1420, 1040)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/ArvoreJurema5"]
+texture_filter = 1
+position = Vector2(0, -72)
+texture = ExtResource("8_jurema")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/ArvoreJurema5"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_arvore")
+
+[node name="ArvoreJurema6" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(360, 960)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/ArvoreJurema6"]
+texture_filter = 1
+position = Vector2(0, -72)
+texture = ExtResource("8_jurema")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/ArvoreJurema6"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_arvore")
+
+[node name="Carnauba1" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(540, 880)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Carnauba1"]
+texture_filter = 1
+position = Vector2(0, -76)
+texture = ExtResource("9_carnauba")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Carnauba1"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_palmeira")
+
+[node name="Carnauba2" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(1150, 960)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Carnauba2"]
+texture_filter = 1
+position = Vector2(0, -76)
+texture = ExtResource("9_carnauba")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Carnauba2"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_palmeira")
+
+[node name="Carnauba3" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(1890, 480)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Carnauba3"]
+texture_filter = 1
+position = Vector2(0, -76)
+texture = ExtResource("9_carnauba")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Carnauba3"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_palmeira")
+
+[node name="Carnauba4" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(1890, 990)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Carnauba4"]
+texture_filter = 1
+position = Vector2(0, -76)
+texture = ExtResource("9_carnauba")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Carnauba4"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_palmeira")
+
+[node name="PedraEnigmaMata" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(1140, 620)
+id_interativo = "pedra_enigma"
+nome_exibicao = "Pedra Ancestral da Mata"
+tipo = "pista"
+texto_acao = "Ler Enigma"
+textura = ExtResource("10_pedra")
+offset_visual = Vector2(0, -34)
+flutuar = false
+cor_brilho = Color(0.55, 0.96, 0.88, 1)
+energia_luz = 0.95
+autor_dialogo = "Enigma da Floresta Tabajara"
+falas_dialogo = PackedStringArray("\"Ao norte brota a flor da Jurema sob as copas; à margem das águas serenas repousa a pureza; entre as carnaúbas do sul escorre o doce ouro das abelhas.\"", "Os símbolos antigos indicam onde encontrar os 3 ingredientes da bebida sagrada de Iracema!")
+consumir_ao_interagir = false
+
+[node name="NPCMartim" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(420, 720)
+id_interativo = "npc_martim"
+nome_exibicao = "Guerreiro Martim"
+tipo = "npc"
+texto_acao = "Ajudar Martim"
+textura = ExtResource("15_martim")
+offset_visual = Vector2(0, -40)
+flutuar = false
+cor_brilho = Color(0.95, 0.88, 0.65, 1)
+energia_luz = 0.55
+autor_dialogo = "Guerreiro Martim"
+falas_dialogo = PackedStringArray("Ah... jovem viajante! Perdi-me nesta mata encantada e minhas forças estão se esvaindo sob o feitiço da floresta.", "Somente Iracema, na clareira sagrada a leste, conhece o segredo da bebida da Jurema. Por favor, procure a Pedra do Enigma e recolha a Flor da Jurema, o Mel Silvestre e a Água da Lagoa!")
+falas_concluido = PackedStringArray("Sinto minhas forças retornando! Obrigado pela sua coragem, jovem. Fale com Iracema na clareira e siga pelo portal de luz!")
+som_interacao = ExtResource("18_fala_martim")
+consumir_ao_interagir = false
+
+[node name="NPCIracema" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(1690, 690)
+id_interativo = "npc_iracema"
+nome_exibicao = "Iracema"
+tipo = "npc"
+texto_acao = "Falar com Iracema"
+textura = ExtResource("14_iracema")
+offset_visual = Vector2(0, -40)
+flutuar = false
+cor_brilho = Color(1, 0.9, 0.58, 1)
+energia_luz = 0.85
+autor_dialogo = "Iracema, a Virgem dos Lábios de Mel"
+falas_dialogo = PackedStringArray("Salve, viajante das terras distantes! A floresta cantou a tua chegada.", "Para quebrar o cansaço que envolve o guerreiro Martim, traga-me três dons da nossa terra: a Flor Rara da Jurema, o Mel Silvestre e a Água Cristalina da Lagoa.")
+falas_concluido = PackedStringArray("Trouxeste todos os dons da mata com pureza de coração! A bebida sagrada da Jurema devolveu o vigor a Martim.", "Recebe este Amuleto Nativo no teu diário mágico. O portal dourado na clareira te levará de volta ao Museu!")
+som_interacao = ExtResource("17_fala_iracema")
+consumir_ao_interagir = false
+
+[node name="Objetivo1_FlorJurema" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(920, 265)
+id_interativo = "flor_jurema"
+nome_exibicao = "Flor Rara da Jurema"
+tipo = "objetivo"
+texto_acao = "Colher Flor Rara"
+textura = ExtResource("11_flor")
+offset_visual = Vector2(0, -24)
+cor_brilho = Color(1, 0.58, 0.86, 1)
+autor_dialogo = "Bosque Norte da Jurema"
+falas_dialogo = PackedStringArray("Você colheu a rara Flor da Jurema, perfumada e luminosa!")
+
+[node name="Objetivo2_AguaLagoa" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(810, 945)
+id_interativo = "agua_lagoa"
+nome_exibicao = "Água Cristalina da Lagoa"
+tipo = "objetivo"
+texto_acao = "Recolher Água"
+textura = ExtResource("13_agua")
+offset_visual = Vector2(0, -24)
+cor_brilho = Color(0.48, 0.92, 1, 1)
+autor_dialogo = "Margem da Lagoa"
+falas_dialogo = PackedStringArray("Você encheu o vaso de barro com a água cristalina da lagoa cearense!")
+
+[node name="Objetivo3_MelSilvestre" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(1520, 1145)
+id_interativo = "mel_silvestre"
+nome_exibicao = "Mel Silvestre"
+tipo = "objetivo"
+texto_acao = "Coletar Mel"
+textura = ExtResource("12_mel")
+offset_visual = Vector2(0, -24)
+cor_brilho = Color(1, 0.82, 0.3, 1)
+autor_dialogo = "Recanto das Carnaúbas"
+falas_dialogo = PackedStringArray("Você coletou o doce Mel Silvestre guardado junto às palmeiras carnaúbas!")
+
+[node name="PortalRetornoMuseu" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(1910, 710)
+id_interativo = "portal_iracema"
+nome_exibicao = "Portal da Clareira • Voltar ao Museu"
+tipo = "portal"
+texto_acao = "Voltar ao Museu"
+textura = ExtResource("16_portal")
+offset_visual = Vector2(0, -56)
+cor_brilho = Color(1, 0.92, 0.5, 1)
+energia_luz = 1.4
+consumir_ao_interagir = false
+bloqueado_inicialmente = true
+
+[node name="VagalumesJurema" type="CPUParticles2D" parent="."]
+position = Vector2(1100, 700)
+amount = 70
+lifetime = 4.8
+preprocess = 2.0
+randomness = 0.7
+emission_shape = 3
+emission_rect_extents = Vector2(1100, 700)
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 6.0
+initial_velocity_max = 18.0
+scale_amount_min = 2.5
+scale_amount_max = 4.5
+color_ramp = SubResource("Gradient_vagalumes")
+
+[node name="MusicaAmbiente" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_musica")
+volume_db = -11.0
+autoplay = true
+bus = &"musica"
+
+[node name="CanvasLayerHUD" parent="." instance=ExtResource("4_hud")]

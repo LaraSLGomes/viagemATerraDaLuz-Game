@@ -1,0 +1,418 @@
+[gd_scene format=3 uid="uid://cfase3patu01"]
+
+[ext_resource type="Script" path="res://scripts/fase_3_patu.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://cplayertopdown01" path="res://cenas/PlayerTopDown.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://cinterativotd01" path="res://cenas/InterativoTopDown.tscn" id="3_interativo"]
+[ext_resource type="PackedScene" uid="uid://cpatrulhatd01" path="res://cenas/PatrulhaTopDown.tscn" id="4_patrulha"]
+[ext_resource type="PackedScene" uid="uid://chudfasetd01" path="res://cenas/HUDFaseTopDown.tscn" id="5_hud"]
+[ext_resource type="Texture2D" path="res://assets/fase3_patu/tile_terra_seca.png" id="6_terra"]
+[ext_resource type="Texture2D" path="res://assets/fase3_patu/tile_trilhos_trem.png" id="7_trilhos"]
+[ext_resource type="Texture2D" path="res://assets/fase3_patu/casarao_ingles_pedra.png" id="8_casarao"]
+[ext_resource type="Texture2D" path="res://assets/fase3_patu/cerca_arame_farpado.png" id="9_cerca"]
+[ext_resource type="Texture2D" path="res://assets/fase3_patu/abrigo_retirantes.png" id="10_abrigo"]
+[ext_resource type="Texture2D" path="res://assets/fase3_patu/cantil_agua_limpa.png" id="11_agua"]
+[ext_resource type="Texture2D" path="res://assets/fase3_patu/caixa_remedios.png" id="12_remedios"]
+[ext_resource type="Texture2D" path="res://assets/fase3_patu/chave_trilhos.png" id="13_chave"]
+[ext_resource type="Texture2D" path="res://assets/fase3_patu/npc_retirante.png" id="14_retirante"]
+[ext_resource type="Texture2D" path="res://assets/fase3_patu/npc_guarda_campo.png" id="15_guarda"]
+[ext_resource type="Texture2D" path="res://assets/topdown_shared/portal_retorno.png" id="16_portal"]
+[ext_resource type="AudioStream" path="res://audios/npcs/fala_sertanejo_1.ogg" id="17_fala"]
+[ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="18_musica"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_h"]
+size = Vector2(2280, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_v"]
+size = Vector2(40, 1480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_casarao"]
+size = Vector2(210, 92)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cerca"]
+size = Vector2(138, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abrigo"]
+size = Vector2(114, 52)
+
+[sub_resource type="Gradient" id="Gradient_janela_luz"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 0.8, 0.45, 0.85, 1, 0.72, 0.35, 0.35, 1, 0.6, 0.25, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_janela"]
+gradient = SubResource("Gradient_janela_luz")
+width = 160
+height = 160
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.0)
+
+[sub_resource type="Gradient" id="Gradient_poeira_seca"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.85, 0.78, 0.68, 0, 0.82, 0.75, 0.66, 0.32, 0.78, 0.7, 0.62, 0)
+
+[node name="Fase3Patu" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="AmbienteEntardecer1932" type="CanvasModulate" parent="."]
+color = Color(0.76, 0.72, 0.74, 1)
+
+[node name="Chao" type="Node2D" parent="."]
+z_index = -10
+
+[node name="TerraSeca" type="TextureRect" parent="Chao"]
+texture_filter = 1
+offset_right = 2200.0
+offset_bottom = 1400.0
+mouse_filter = 2
+texture = ExtResource("6_terra")
+stretch_mode = 1
+
+[node name="TrilhosFerroSul" type="TextureRect" parent="Chao"]
+texture_filter = 1
+offset_top = 1210.0
+offset_right = 2200.0
+offset_bottom = 1274.0
+mouse_filter = 2
+texture = ExtResource("7_trilhos")
+stretch_mode = 1
+
+[node name="LimitesMapa" type="Node2D" parent="."]
+
+[node name="BordaTopo" type="StaticBody2D" parent="LimitesMapa"]
+position = Vector2(1100, -20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaTopo"]
+shape = SubResource("RectangleShape2D_borda_h")
+
+[node name="BordaBaixo" type="StaticBody2D" parent="LimitesMapa"]
+position = Vector2(1100, 1420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaBaixo"]
+shape = SubResource("RectangleShape2D_borda_h")
+
+[node name="BordaEsquerda" type="StaticBody2D" parent="LimitesMapa"]
+position = Vector2(-20, 700)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaEsquerda"]
+shape = SubResource("RectangleShape2D_borda_v")
+
+[node name="BordaDireita" type="StaticBody2D" parent="LimitesMapa"]
+position = Vector2(2220, 700)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaDireita"]
+shape = SubResource("RectangleShape2D_borda_v")
+
+[node name="MundoYSort" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="PlayerTopDown" parent="MundoYSort" instance=ExtResource("2_player")]
+position = Vector2(240, 1020)
+
+[node name="CasaraoIngles1" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(560, 290)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CasaraoIngles1"]
+texture_filter = 1
+position = Vector2(0, -82)
+texture = ExtResource("8_casarao")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CasaraoIngles1"]
+position = Vector2(0, -34)
+shape = SubResource("RectangleShape2D_casarao")
+
+[node name="LuzCasarao1" type="PointLight2D" parent="MundoYSort/CasaraoIngles1"]
+position = Vector2(0, -20)
+color = Color(1, 0.82, 0.45, 1)
+energy = 1.0
+texture = SubResource("GradientTexture2D_janela")
+texture_scale = 2.6
+
+[node name="CasaraoIngles2" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(1260, 290)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CasaraoIngles2"]
+texture_filter = 1
+position = Vector2(0, -82)
+texture = ExtResource("8_casarao")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CasaraoIngles2"]
+position = Vector2(0, -34)
+shape = SubResource("RectangleShape2D_casarao")
+
+[node name="LuzCasarao2" type="PointLight2D" parent="MundoYSort/CasaraoIngles2"]
+position = Vector2(0, -20)
+color = Color(1, 0.82, 0.45, 1)
+energy = 1.0
+texture = SubResource("GradientTexture2D_janela")
+texture_scale = 2.6
+
+[node name="CasaraoIngles3" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(1820, 290)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CasaraoIngles3"]
+texture_filter = 1
+position = Vector2(0, -82)
+texture = ExtResource("8_casarao")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CasaraoIngles3"]
+position = Vector2(0, -34)
+shape = SubResource("RectangleShape2D_casarao")
+
+[node name="Abrigo1" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(280, 880)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Abrigo1"]
+texture_filter = 1
+position = Vector2(0, -44)
+texture = ExtResource("10_abrigo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Abrigo1"]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_abrigo")
+
+[node name="Abrigo2" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(490, 910)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Abrigo2"]
+texture_filter = 1
+position = Vector2(0, -44)
+texture = ExtResource("10_abrigo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Abrigo2"]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_abrigo")
+
+[node name="Abrigo3" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(730, 895)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Abrigo3"]
+texture_filter = 1
+position = Vector2(0, -44)
+texture = ExtResource("10_abrigo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Abrigo3"]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_abrigo")
+
+[node name="CercaDivisoria1" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(160, 740)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaDivisoria1"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaDivisoria1"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="CercaDivisoria2" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(310, 740)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaDivisoria2"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaDivisoria2"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="CercaDivisoria3" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(650, 740)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaDivisoria3"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaDivisoria3"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="CercaDivisoria4" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(800, 740)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaDivisoria4"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaDivisoria4"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="CercaDivisoria5" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(1140, 740)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaDivisoria5"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaDivisoria5"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="CercaDivisoria6" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(1290, 740)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaDivisoria6"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaDivisoria6"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="CercaDivisoria7" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(1630, 740)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaDivisoria7"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaDivisoria7"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="CercaTrilhos1" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(360, 1140)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaTrilhos1"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaTrilhos1"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="CercaTrilhos2" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(880, 1140)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaTrilhos2"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaTrilhos2"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="CercaTrilhos3" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(1420, 1140)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaTrilhos3"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaTrilhos3"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="NPCRetirante" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(410, 1020)
+id_interativo = "npc_retirante"
+nome_exibicao = "Familiar no Campo do Patu"
+tipo = "npc"
+texto_acao = "Conversar"
+textura = ExtResource("14_retirante")
+offset_visual = Vector2(0, -40)
+flutuar = false
+cor_brilho = Color(0.95, 0.85, 0.65, 1)
+energia_luz = 0.55
+autor_dialogo = "Retirante de 1932"
+falas_dialogo = PackedStringArray("Falar baixo, meu filho... Mais de 16 mil sertanejos estão cercados aqui nos casarões de pedra de Senador Pompeu.", "Você é pequeno e ágil — passa pelas aberturas da cerca de arame onde os adultos não conseguem.", "Pegue o Cantil de Água Limpa e os Remédios perto dos casarões ingleses, e a Chave do Portão dos Trilhos sem cair na luz das lanternas dos guardas!")
+falas_concluido = PackedStringArray("Deus abençoe sua coragem! Com água, remédios e a chave dos trilhos, nossa gente finalmente poderá seguir rumo à liberdade. Vá até o portal ao lado dos trilhos!")
+som_interacao = ExtResource("17_fala")
+consumir_ao_interagir = false
+
+[node name="Objetivo1_AguaLimpa" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(560, 415)
+id_interativo = "agua_limpa"
+nome_exibicao = "Cantil de Água Limpa"
+tipo = "objetivo"
+texto_acao = "Pegar Água Limpa"
+textura = ExtResource("11_agua")
+offset_visual = Vector2(0, -24)
+cor_brilho = Color(0.45, 0.85, 1, 1)
+autor_dialogo = "Casarão Inglês Oeste"
+falas_dialogo = PackedStringArray("Você recolheu um cantil de água limpa escondido perto do primeiro casarão de pedra!")
+
+[node name="Objetivo2_CaixaRemedios" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(1260, 415)
+id_interativo = "caixa_remedios"
+nome_exibicao = "Caixa de Remédios"
+tipo = "objetivo"
+texto_acao = "Pegar Remédios"
+textura = ExtResource("12_remedios")
+offset_visual = Vector2(0, -24)
+cor_brilho = Color(1, 0.55, 0.55, 1)
+autor_dialogo = "Depósito dos Casarões Ingleses"
+falas_dialogo = PackedStringArray("Você encontrou a caixa de remédios para ajudar as pessoas doentes no Campo do Patu!")
+
+[node name="Objetivo3_ChaveTrilhos" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(1820, 430)
+id_interativo = "chave_trilhos"
+nome_exibicao = "Chave do Portão dos Trilhos"
+tipo = "objetivo"
+texto_acao = "Pegar Chave"
+textura = ExtResource("13_chave")
+offset_visual = Vector2(0, -24)
+cor_brilho = Color(1, 0.88, 0.38, 1)
+autor_dialogo = "Posto dos Guardas"
+falas_dialogo = PackedStringArray("Com a chave do portão em mãos, agora os retirantes podem escapar seguindo pelos trilhos de ferro!")
+
+[node name="PortalRetornoMuseu" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(1980, 1215)
+id_interativo = "portal_patu"
+nome_exibicao = "Fuga pelos Trilhos • Voltar ao Museu"
+tipo = "portal"
+texto_acao = "Abrir Caminho & Voltar"
+textura = ExtResource("16_portal")
+offset_visual = Vector2(0, -56)
+cor_brilho = Color(1, 0.9, 0.45, 1)
+energia_luz = 1.4
+consumir_ao_interagir = false
+bloqueado_inicialmente = true
+
+[node name="GuardaPatrulha1" parent="MundoYSort" instance=ExtResource("4_patrulha")]
+position = Vector2(460, 560)
+textura_guarda = ExtResource("15_guarda")
+velocidade = 90.0
+pontos_patrulha = PackedVector2Array(0, 0, 620, 0)
+
+[node name="GuardaPatrulha2" parent="MundoYSort" instance=ExtResource("4_patrulha")]
+position = Vector2(1380, 560)
+textura_guarda = ExtResource("15_guarda")
+velocidade = 95.0
+pontos_patrulha = PackedVector2Array(0, 0, 520, 0)
+
+[node name="VentoSecoPatu" type="CPUParticles2D" parent="."]
+position = Vector2(1100, 700)
+amount = 75
+lifetime = 6.0
+preprocess = 2.0
+randomness = 0.6
+emission_shape = 3
+emission_rect_extents = Vector2(1100, 700)
+direction = Vector2(-1, 0.15)
+spread = 20.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 18.0
+initial_velocity_max = 42.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_poeira_seca")
+
+[node name="MusicaAmbiente" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("18_musica")
+volume_db = -12.0
+autoplay = true
+bus = &"musica"
+
+[node name="CanvasLayerHUD" parent="." instance=ExtResource("5_hud")]
