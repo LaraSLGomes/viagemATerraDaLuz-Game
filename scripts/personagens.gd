@@ -303,7 +303,13 @@ func _salvar_no_global() -> void:
 	g.cor_sapato = PALETA_SAPATO[_idx_sapato % PALETA_SAPATO.size()]
 	g.cor_mochila = PALETA_MOCHILA[_idx_mochila % PALETA_MOCHILA.size()]
 
-	g.fase_atual = "museu_introducao"
+	var sm: Node = get_node_or_null("/root/SaveManager")
+	var slot_livre: int = int(sm.call("obter_primeiro_slot_livre")) if is_instance_valid(sm) and sm.has_method("obter_primeiro_slot_livre") else 1
+	if g.has_method("resetar_progresso_nova_jornada"):
+		g.call("resetar_progresso_nova_jornada", slot_livre)
+	else:
+		g.fase_atual = "museu_introducao"
+		g.slot_ativo = slot_livre
 
 
 func _on_concluido_pressed() -> void:

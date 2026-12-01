@@ -101,6 +101,46 @@ border_color = Color(0.6, 0.45, 0.28, 0.8)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_save_normal"]
+bg_color = Color(0.18, 0.44, 0.24, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.88, 0.82, 0.46, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_save_hover"]
+bg_color = Color(0.24, 0.58, 0.32, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.95, 0.68, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_save"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+bg_color = Color(0.12, 0.08, 0.05, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92, 0.78, 0.44, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="options_menu" type="Control" unique_id=181958098]
 layout_mode = 3
 anchors_preset = 15
@@ -499,41 +539,170 @@ script = ExtResource("5_6bffs")
 layout_mode = 0
 offset_left = 68.0
 offset_top = 502.0
-offset_right = 538.0
-offset_bottom = 566.0
-theme_override_constants/separation = 14
+offset_right = 548.0
+offset_bottom = 564.0
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="back" type="Button" parent="ContainerBotoesVoltar" unique_id=1012024935]
-custom_minimum_size = Vector2(220, 56)
+custom_minimum_size = Vector2(140, 54)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.94, 0.82, 1)
 theme_override_colors/font_pressed_color = Color(0.88, 0.78, 0.65, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 0.92, 1)
 theme_override_fonts/font = ExtResource("1_lbr8e")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 text = "< VOLTAR"
 
+[node name="btnSalvarJogo" type="Button" parent="ContainerBotoesVoltar" unique_id=1012024937]
+visible = false
+custom_minimum_size = Vector2(148, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 1, 0.88, 1)
+theme_override_colors/font_pressed_color = Color(0.8, 0.9, 0.72, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 0.94, 1)
+theme_override_fonts/font = ExtResource("1_lbr8e")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_save_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_save_hover")
+text = "SALVAR JOGO"
+
 [node name="btnMenuPrincipal" type="Button" parent="ContainerBotoesVoltar" unique_id=1012024936]
-custom_minimum_size = Vector2(220, 56)
+visible = false
+custom_minimum_size = Vector2(162, 54)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.88, 0.75, 1)
 theme_override_colors/font_pressed_color = Color(0.85, 0.72, 0.58, 1)
 theme_override_colors/font_hover_color = Color(1, 0.95, 0.85, 1)
 theme_override_fonts/font = ExtResource("1_lbr8e")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 text = "MENU PRINCIPAL"
 
+[node name="LabelFeedbackSave" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 68.0
+offset_top = 572.0
+offset_right = 548.0
+offset_bottom = 606.0
+theme_override_colors/font_color = Color(0.65, 1, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.14, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("1_lbr8e")
+theme_override_font_sizes/font_size = 16
+text = "Jogo salvo com sucesso!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PainelEscolherSlotSave" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FundoModalSave" type="ColorRect" parent="PainelEscolherSlotSave"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="PainelEscolherSlotSave"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="JanelaSlots" type="PanelContainer" parent="PainelEscolherSlotSave/CenterContainer"]
+custom_minimum_size = Vector2(540, 340)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_save")
+
+[node name="VBox" type="VBoxContainer" parent="PainelEscolherSlotSave/CenterContainer/JanelaSlots"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TituloModalSave" type="Label" parent="PainelEscolherSlotSave/CenterContainer/JanelaSlots/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.56, 1)
+theme_override_fonts/font = ExtResource("1_lbr8e")
+theme_override_font_sizes/font_size = 22
+text = "SALVAR PROGRESSO"
+horizontal_alignment = 1
+
+[node name="SubtituloModalSave" type="Label" parent="PainelEscolherSlotSave/CenterContainer/JanelaSlots/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.74, 0.9)
+theme_override_fonts/font = ExtResource("1_lbr8e")
+theme_override_font_sizes/font_size = 13
+text = "Escolha em qual pergaminho (slot) deseja gravar:"
+horizontal_alignment = 1
+
+[node name="BtnSalvarSlot_1" type="Button" parent="PainelEscolherSlotSave/CenterContainer/JanelaSlots/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.82, 1)
+theme_override_fonts/font = ExtResource("1_lbr8e")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_key_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "SLOT 1 — [ VAZIO ]"
+
+[node name="BtnSalvarSlot_2" type="Button" parent="PainelEscolherSlotSave/CenterContainer/JanelaSlots/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.82, 1)
+theme_override_fonts/font = ExtResource("1_lbr8e")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_key_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "SLOT 2 — [ VAZIO ]"
+
+[node name="BtnSalvarSlot_3" type="Button" parent="PainelEscolherSlotSave/CenterContainer/JanelaSlots/VBox"]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.82, 1)
+theme_override_fonts/font = ExtResource("1_lbr8e")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_key_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_key_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "SLOT 3 — [ VAZIO ]"
+
+[node name="BtnCancelarSave" type="Button" parent="PainelEscolherSlotSave/CenterContainer/JanelaSlots/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.72, 1)
+theme_override_fonts/font = ExtResource("1_lbr8e")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
+text = "CANCELAR"
+
 [connection signal="pressed" from="ContainerBotoesVoltar/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="ContainerBotoesVoltar/btnSalvarJogo" to="." method="_on_salvar_jogo_pressed"]
 [connection signal="pressed" from="ContainerBotoesVoltar/btnMenuPrincipal" to="." method="_on_menu_principal_pressed"]
+[connection signal="pressed" from="PainelEscolherSlotSave/CenterContainer/JanelaSlots/VBox/BtnCancelarSave" to="." method="_on_cancelar_save_pressed"]
 [connection signal="value_changed" from="musica" to="musica" method="_on_value_changed"]
 [connection signal="value_changed" from="efeitos" to="efeitos" method="_on_value_changed"]
 [connection signal="toggled" from="telaCheia" to="telaCheia" method="_on_toggled"]

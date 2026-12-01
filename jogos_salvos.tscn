@@ -136,10 +136,11 @@ offset_bottom = 320.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_parchment")
-patch_margin_left = 40
-patch_margin_top = 40
-patch_margin_right = 40
-patch_margin_bottom = 40
+region_rect = Rect2(90.91997, 81.986755, 1044.4375, 752.15753)
+patch_margin_left = 28
+patch_margin_top = 28
+patch_margin_right = 28
+patch_margin_bottom = 28
 
 [node name="ConteudoMargem" type="MarginContainer" parent="PainelPergaminho"]
 layout_mode = 1
@@ -173,7 +174,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.5, 0.35, 0.2, 0.9)
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 14
-text = "Selecione um registro para retomar sua expedição pela Terra da Luz"
+text = "Selecione um registro salvo para retomar sua expedição pela Terra da Luz"
 horizontal_alignment = 1
 
 [node name="Separador" type="HSeparator" parent="PainelPergaminho/ConteudoMargem/VBoxPrincipal"]
@@ -200,17 +201,17 @@ theme_override_constants/separation = 4
 
 [node name="LabelNomeSlot" type="Label" parent="PainelPergaminho/ConteudoMargem/VBoxPrincipal/SlotsContainer/Slot_1/HBox/InfoVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
+theme_override_colors/font_color = Color(0.7, 0.65, 0.6, 1)
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
-text = "SLOT 1: Bento"
+text = "SLOT 1: [ VAZIO ]"
 
 [node name="LabelDetalhesSlot" type="Label" parent="PainelPergaminho/ConteudoMargem/VBoxPrincipal/SlotsContainer/Slot_1/HBox/InfoVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.85, 0.75, 0.9)
+theme_override_colors/font_color = Color(0.65, 0.6, 0.55, 0.8)
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 13
-text = "Fase 1: Jangadas e Liberdade • 1884\nÚltimo Acesso: 11/11/2026 14:30  |  Tempo: 00h 42m"
+text = "Nenhum progresso gravado neste pergaminho.\nInicie um Novo Jogo e salve pelo menu de pausa."
 
 [node name="BotoesAcao" type="HBoxContainer" parent="PainelPergaminho/ConteudoMargem/VBoxPrincipal/SlotsContainer/Slot_1/HBox"]
 layout_mode = 2
@@ -227,6 +228,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+disabled = true
 text = "CARREGAR"
 
 [node name="BotaoExcluir" type="Button" parent="PainelPergaminho/ConteudoMargem/VBoxPrincipal/SlotsContainer/Slot_1/HBox/BotoesAcao"]
@@ -239,6 +241,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_delete")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_delete_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+disabled = true
 text = "EXCLUIR"
 
 [node name="Slot_2" type="PanelContainer" parent="PainelPergaminho/ConteudoMargem/VBoxPrincipal/SlotsContainer"]
@@ -257,17 +260,17 @@ theme_override_constants/separation = 4
 
 [node name="LabelNomeSlot" type="Label" parent="PainelPergaminho/ConteudoMargem/VBoxPrincipal/SlotsContainer/Slot_2/HBox/InfoVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.55, 1)
+theme_override_colors/font_color = Color(0.7, 0.65, 0.6, 1)
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 18
-text = "SLOT 2: Maria Flor"
+text = "SLOT 2: [ VAZIO ]"
 
 [node name="LabelDetalhesSlot" type="Label" parent="PainelPergaminho/ConteudoMargem/VBoxPrincipal/SlotsContainer/Slot_2/HBox/InfoVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.85, 0.75, 0.9)
+theme_override_colors/font_color = Color(0.65, 0.6, 0.55, 0.8)
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 13
-text = "Prólogo: Museu do Ceará • Presente\nÚltimo Acesso: 10/11/2026 18:15  |  Tempo: 00h 15m"
+text = "Nenhum progresso gravado neste pergaminho.\nInicie um Novo Jogo e salve pelo menu de pausa."
 
 [node name="BotoesAcao" type="HBoxContainer" parent="PainelPergaminho/ConteudoMargem/VBoxPrincipal/SlotsContainer/Slot_2/HBox"]
 layout_mode = 2
@@ -284,6 +287,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_normal")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+disabled = true
 text = "CARREGAR"
 
 [node name="BotaoExcluir" type="Button" parent="PainelPergaminho/ConteudoMargem/VBoxPrincipal/SlotsContainer/Slot_2/HBox/BotoesAcao"]
@@ -296,6 +300,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_btn_delete")
 theme_override_styles/hover = SubResource("StyleBoxFlat_btn_delete_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_pressed")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_btn_disabled")
+disabled = true
 text = "EXCLUIR"
 
 [node name="Slot_3" type="PanelContainer" parent="PainelPergaminho/ConteudoMargem/VBoxPrincipal/SlotsContainer"]
