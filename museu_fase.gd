@@ -29,6 +29,8 @@ var _jogador_proximo_quadro: bool = false
 
 
 func _ready() -> void:
+	_garantir_inventory_manager()
+
 	if is_instance_valid(btn_config):
 		btn_config.pressed.connect(_abrir_configuracoes)
 
@@ -197,6 +199,17 @@ func exibir_modal_quadro(dados: Dictionary) -> void:
 		if tex == null:
 			tex = dados.get("textura", null)
 		modal_textura.texture = tex
+
+	# Registra a descoberta da obra no Diário Mágico
+	var inv: Node = _garantir_inventory_manager()
+	if is_instance_valid(inv) and inv.has_method("registrar_descoberta_diario"):
+		inv.call(
+			"registrar_descoberta_diario",
+			"quadro_" + str(dados.get("id", "obra")),
+			str(dados.get("titulo", "Obra do Museu")),
+			"%s • %s" % [str(dados.get("autor", "")), str(dados.get("ano", ""))],
+			str(dados.get("descricao", ""))
+		)
 		
 	modal_quadro.visible = true
 	modal_quadro.modulate.a = 0.0
@@ -209,6 +222,19 @@ func exibir_modal_quadro(dados: Dictionary) -> void:
 	
 	if is_instance_valid(modal_btn_fechar):
 		modal_btn_fechar.grab_focus()
+
+
+func _garantir_inventory_manager() -> Node:
+	var inv: Node = get_node_or_null("/root/InventoryManager")
+	if is_instance_valid(inv):
+		return inv
+	var script_inv: Script = load("res://scripts/InventoryManager.gd") as Script
+	if script_inv != null:
+		var novo: Node = script_inv.new()
+		novo.name = "InventoryManager"
+		get_tree().root.add_child(novo)
+		return novo
+	return null
 
 
 func fechar_modal_quadro() -> void:

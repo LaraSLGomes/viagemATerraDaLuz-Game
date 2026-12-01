@@ -1,0 +1,488 @@
+[gd_scene format=3 uid="uid://cmochilaui01"]
+
+[ext_resource type="Script" path="res://scripts/MochilaUI.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://dhvxkpkoqfkpx" path="res://assets/fonts/RevMiniPixel.ttf" id="2_font"]
+[ext_resource type="Texture2D" uid="uid://cnwno4ucolho5" path="res://assets/Gemini_Generated_Image_blpx2iblpx2iblpx.jpg" id="3_parchment"]
+[ext_resource type="Texture2D" path="res://assets/ui_mochila/mochila_icone.png" id="4_icone_mochila"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_btn"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.12, 0.08, 0.05, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.76, 0.42, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_btn_hover"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.24, 0.16, 0.1, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9, 0.56, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_painel_interno"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.22, 0.14, 0.09, 0.65)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.72, 0.56, 0.34, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_aba"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0.42, 0.26, 0.14, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.78, 0.45, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_aba_hover"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0.58, 0.36, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.92, 0.64, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_verde"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.18, 0.44, 0.24, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.88, 0.82, 0.46, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_editor_bg"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+bg_color = Color(0.12, 0.08, 0.05, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.8, 0.44, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="MochilaUI" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_script")
+
+[node name="BotaoHUDMochila" type="Button" parent="."]
+visible = false
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -66.0
+offset_right = 196.0
+offset_bottom = -16.0
+grow_vertical = 0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.92, 0.68, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_hud_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hud_btn_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_hud_btn")
+text = "[F] Mochila"
+icon = ExtResource("4_icone_mochila")
+expand_icon = true
+
+[node name="PainelMochilaRoot" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackdropEscuro" type="ColorRect" parent="PainelMochilaRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.03, 0.05, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="PainelMochilaRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="JanelaPergaminho" type="NinePatchRect" parent="PainelMochilaRoot/CenterContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(920, 560)
+layout_mode = 2
+texture = ExtResource("3_parchment")
+region_rect = Rect2(90.91997, 81.986755, 1044.4375, 752.15753)
+patch_margin_left = 28
+patch_margin_top = 28
+patch_margin_right = 28
+patch_margin_bottom = 28
+
+[node name="Margem" type="MarginContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 28
+
+[node name="VBoxGeral" type="VBoxContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CabecalhoAbas" type="HBoxContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnAbaMochila" type="Button" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/CabecalhoAbas"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_aba")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_aba_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_aba_hover")
+text = "MOCHILA"
+
+[node name="BtnAbaDiario" type="Button" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/CabecalhoAbas"]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_aba")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_aba_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_aba_hover")
+text = "DIÁRIO MÁGICO"
+
+[node name="Espacador" type="Control" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/CabecalhoAbas"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BtnFecharMochila" type="Button" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/CabecalhoAbas"]
+custom_minimum_size = Vector2(150, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.72, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_aba")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_aba_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_aba_hover")
+text = "FECHAR [F]"
+
+[node name="HSeparator" type="HSeparator" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral"]
+layout_mode = 2
+
+[node name="ConteudoMochila" type="HBoxContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="PainelGrade" type="PanelContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoMochila"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_painel_interno")
+
+[node name="GridSlots" type="GridContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoMochila/PainelGrade"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="PainelDetalhes" type="PanelContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoMochila"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_painel_interno")
+
+[node name="VBoxDetalhes" type="VBoxContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoMochila/PainelDetalhes"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxTopoDetalhe" type="HBoxContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoMochila/PainelDetalhes/VBoxDetalhes"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="IconeDetalhe" type="TextureRect" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoMochila/PainelDetalhes/VBoxDetalhes/HBoxTopoDetalhe"]
+texture_filter = 1
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxTitulos" type="VBoxContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoMochila/PainelDetalhes/VBoxDetalhes/HBoxTopoDetalhe"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="LabelNomeDetalhe" type="Label" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoMochila/PainelDetalhes/VBoxDetalhes/HBoxTopoDetalhe/VBoxTitulos"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.54, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+text = "Diário Mágico"
+autowrap_mode = 2
+
+[node name="LabelCategoriaDetalhe" type="Label" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoMochila/PainelDetalhes/VBoxDetalhes/HBoxTopoDetalhe/VBoxTitulos"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.78, 0.64, 0.95)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+text = "Diário  •  Qtd: 1"
+
+[node name="HSepDetalhe" type="HSeparator" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoMochila/PainelDetalhes/VBoxDetalhes"]
+layout_mode = 2
+
+[node name="RichDescDetalhe" type="RichTextLabel" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoMochila/PainelDetalhes/VBoxDetalhes"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.96, 0.93, 0.86, 1)
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_font_sizes/normal_font_size = 15
+text = "Descrição do item selecionado."
+
+[node name="BtnAcaoItem" type="Button" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoMochila/PainelDetalhes/VBoxDetalhes"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 1, 0.88, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_verde")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_aba_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_aba_hover")
+text = "ABRIR DIÁRIO [Enter]"
+
+[node name="ConteudoDiario" type="HBoxContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="ColunaHistoria" type="PanelContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_painel_interno")
+
+[node name="VBoxHist" type="VBoxContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario/ColunaHistoria"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LabelTituloHist" type="Label" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario/ColunaHistoria/VBoxHist"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.52, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 17
+text = "DESCOBERTAS HISTÓRICAS"
+horizontal_alignment = 1
+
+[node name="ScrollHistoria" type="ScrollContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario/ColunaHistoria/VBoxHist"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListaRegistrosHistoria" type="VBoxContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario/ColunaHistoria/VBoxHist/ScrollHistoria"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ColunaNotas" type="PanelContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_painel_interno")
+
+[node name="VBoxNotas" type="VBoxContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario/ColunaNotas"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HBoxTopoNotas" type="HBoxContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario/ColunaNotas/VBoxNotas"]
+layout_mode = 2
+
+[node name="LabelTituloNotas" type="Label" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario/ColunaNotas/VBoxNotas/HBoxTopoNotas"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.88, 0.52, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 17
+text = "MINHAS ANOTAÇÕES"
+
+[node name="BtnNovaAnotacao" type="Button" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario/ColunaNotas/VBoxNotas/HBoxTopoNotas"]
+custom_minimum_size = Vector2(180, 34)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 1, 0.88, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_verde")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_aba_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_aba_hover")
+text = "+ REGISTRAR ANOTAÇÃO"
+
+[node name="LabelStatusDiario" type="Label" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario/ColunaNotas/VBoxNotas"]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+text = "Anotação salva!"
+horizontal_alignment = 1
+
+[node name="ScrollNotas" type="ScrollContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario/ColunaNotas/VBoxNotas"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListaAnotacoesPessoais" type="VBoxContainer" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral/ConteudoDiario/ColunaNotas/VBoxNotas/ScrollNotas"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="RodapeDica" type="Label" parent="PainelMochilaRoot/CenterContainer/JanelaPergaminho/Margem/VBoxGeral"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.27, 0.14, 0.95)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+text = "[WASD / Setas] Navegar  •  [Enter / Clique] Selecionar  •  [F / ESC] Fechar"
+horizontal_alignment = 1
+
+[node name="PainelEditorNota" type="Control" parent="PainelMochilaRoot"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FundoEditor" type="ColorRect" parent="PainelMochilaRoot/PainelEditorNota"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterEditor" type="CenterContainer" parent="PainelMochilaRoot/PainelEditorNota"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CaixaEditor" type="PanelContainer" parent="PainelMochilaRoot/PainelEditorNota/CenterEditor"]
+custom_minimum_size = Vector2(540, 320)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_editor_bg")
+
+[node name="VBoxEditor" type="VBoxContainer" parent="PainelMochilaRoot/PainelEditorNota/CenterEditor/CaixaEditor"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TituloEditor" type="Label" parent="PainelMochilaRoot/PainelEditorNota/CenterEditor/CaixaEditor/VBoxEditor"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.54, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 19
+text = "NOVA ANOTAÇÃO NO DIÁRIO"
+horizontal_alignment = 1
+
+[node name="EditTituloNota" type="LineEdit" parent="PainelMochilaRoot/PainelEditorNota/CenterEditor/CaixaEditor/VBoxEditor"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+placeholder_text = "Título da descoberta ou reflexão..."
+
+[node name="EditTextoNota" type="TextEdit" parent="PainelMochilaRoot/PainelEditorNota/CenterEditor/CaixaEditor/VBoxEditor"]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 14
+placeholder_text = "Escreva o que você aprendeu sobre a história e a cultura do Ceará..."
+wrap_mode = 1
+
+[node name="HBoxBotoesEditor" type="HBoxContainer" parent="PainelMochilaRoot/PainelEditorNota/CenterEditor/CaixaEditor/VBoxEditor"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BtnSalvarNota" type="Button" parent="PainelMochilaRoot/PainelEditorNota/CenterEditor/CaixaEditor/VBoxEditor/HBoxBotoesEditor"]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 1, 0.88, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_verde")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_aba_hover")
+text = "SALVAR ANOTAÇÃO"
+
+[node name="BtnCancelarNota" type="Button" parent="PainelMochilaRoot/PainelEditorNota/CenterEditor/CaixaEditor/VBoxEditor/HBoxBotoesEditor"]
+custom_minimum_size = Vector2(140, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.72, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_aba")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_aba_hover")
+text = "CANCELAR"

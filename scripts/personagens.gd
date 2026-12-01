@@ -317,6 +317,16 @@ func _salvar_no_global() -> void:
 		g.fase_atual = "museu_introducao"
 		g.slot_ativo = slot_livre
 
+	var inv: Node = get_node_or_null("/root/InventoryManager")
+	if not is_instance_valid(inv):
+		var script_inv: Script = load("res://scripts/InventoryManager.gd") as Script
+		if script_inv != null:
+			inv = script_inv.new()
+			inv.name = "InventoryManager"
+			get_tree().root.add_child(inv)
+	if is_instance_valid(inv) and inv.has_method("limpar_inventario_nova_jornada"):
+		inv.call("limpar_inventario_nova_jornada")
+
 
 func _on_concluido_pressed() -> void:
 	_tocar_sfx(SOM_CONFIRMAR)

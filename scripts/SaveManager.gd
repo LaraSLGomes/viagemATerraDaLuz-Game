@@ -64,19 +64,28 @@ func salvar_jogo(slot_id: int = -1) -> bool:
 		for f in fases_orig:
 			fases_arr.append(str(f))
 
-	var itens_arr: Array = []
-	var itens_orig: Variant = g.get("itens_mochila")
-	if itens_orig is Array:
-		for item in itens_orig:
-			if item is Dictionary:
-				itens_arr.append((item as Dictionary).duplicate(true))
-
-	var diario_arr: Array = []
-	var diario_orig: Variant = g.get("anotacoes_diario")
-	if diario_orig is Array:
-		for nota in diario_orig:
-			if nota is Dictionary:
-				diario_arr.append((nota as Dictionary).duplicate(true))
+	var mochila_export: Dictionary = {}
+	var inv: Node = _obter_inventory_manager()
+	if is_instance_valid(inv) and inv.has_method("exportar_para_save"):
+		mochila_export = inv.call("exportar_para_save")
+	else:
+		var itens_arr: Array = []
+		var itens_orig: Variant = g.get("itens_mochila")
+		if itens_orig is Array:
+			for item in itens_orig:
+				if item is Dictionary:
+					itens_arr.append((item as Dictionary).duplicate(true))
+		var diario_arr: Array = []
+		var diario_orig: Variant = g.get("anotacoes_diario")
+		if diario_orig is Array:
+			for nota in diario_orig:
+				if nota is Dictionary:
+					diario_arr.append((nota as Dictionary).duplicate(true))
+		mochila_export = {
+			"itens": itens_arr,
+			"entradas_diario": [],
+			"anotacoes_diario": diario_arr,
+		}
 
 	var tempo_seg: float = float(g.get("tempo_jogo_segundos"))
 	var tempo_fmt: String = g.call("obter_tempo_formatado", tempo_seg) if g.has_method("obter_tempo_formatado") else "00h 00m"
@@ -130,10 +139,7 @@ func salvar_jogo(slot_id: int = -1) -> bool:
 			"posicao_y": pos_jogador.y,
 			"fases_concluidas": fases_arr,
 		},
-		"mochila": {
-			"itens": itens_arr,
-			"anotacoes_diario": diario_arr,
-		}
+		"mochila": mochila_export
 	}
 
 	var caminho: String = obter_caminho_slot(id_alvo)
@@ -266,7 +272,7 @@ func carregar_jogo(slot_id: int) -> Dictionary:
 		fases_typed.append(str(f))
 	g.set("fases_concluidas", fases_typed)
 
-	# Restaurar mochila e diário
+	# Restaurar mochila e diário no Global e no InventoryManager
 	var itens_typed: Array[Dictionary] = []
 	for it in (moch.get("itens", []) as Array):
 		if it is Dictionary:
@@ -278,6 +284,10 @@ func carregar_jogo(slot_id: int) -> Dictionary:
 		if nota is Dictionary:
 			diario_typed.append((nota as Dictionary).duplicate(true))
 	g.set("anotacoes_diario", diario_typed)
+
+	var inv: Node = _obter_inventory_manager()
+	if is_instance_valid(inv) and inv.has_method("carregar_do_save"):
+		inv.call("carregar_do_save", moch)
 
 	# Resolver cena de destino com fallback seguro
 	var cena_destino: String = str(prog.get("cena_atual_path", ""))
@@ -312,6 +322,19 @@ func excluir_save(slot_id: int) -> bool:
 func _obter_global() -> Node:
 	if has_node("/root/Global"):
 		return get_node("/root/Global")
+	return null
+
+
+func _obter_inventory_manager() -> Node:
+	var inv: Node = get_node_or_null("/root/InventoryManager")
+	if is_instance_valid(inv):
+		return inv
+	var script_inv: Script = load("res://scripts/InventoryManager.gd") as Script
+	if script_inv != null:
+		var novo: Node = script_inv.new()
+		novo.name = "InventoryManager"
+		get_tree().root.add_child(novo)
+		return novo
 	return null
 
 

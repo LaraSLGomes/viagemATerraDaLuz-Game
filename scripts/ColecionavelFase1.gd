@@ -42,7 +42,29 @@ func _on_body_entered(body: Node2D) -> void:
 func _coletar() -> void:
 	_foi_coletado = true
 	coletado.emit(tipo_item, pontos)
-	
+
+	var inv: Node = get_node_or_null("/root/InventoryManager")
+	if not is_instance_valid(inv):
+		var script_inv: Script = load("res://scripts/InventoryManager.gd") as Script
+		if script_inv != null:
+			inv = script_inv.new()
+			inv.name = "InventoryManager"
+			get_tree().root.add_child(inv)
+	if is_instance_valid(inv) and inv.has_method("adicionar_item"):
+		var icone_path: String = "res://assets/ui_mochila/fragmento_historia.png"
+		var desc_item: String = "Artefato histórico coletado no porto de Fortaleza (1884)."
+		match tipo_item:
+			"chave":
+				icone_path = "res://assets/ui_mochila/chave_trapiche.png"
+				desc_item = "Chave antiga do trapiche alfandegário de Fortaleza, símbolo da paralisação do porto pelos jangadeiros."
+			"lupa":
+				icone_path = "res://assets/ui_mochila/lupa_historiador.png"
+				desc_item = "Lupa de pesquisador usada para inspecionar documentos e registros da abolição cearense."
+			"carta":
+				icone_path = "res://assets/ui_mochila/manifesto_1884.png"
+				desc_item = "Manifesto abolicionista de 1884 declarando que no porto do Ceará não se embarcam mais escravizados."
+		inv.call("adicionar_item", "fase1_" + tipo_item, texto_nome, desc_item, "Artefato • 1884", icone_path, 1)
+
 	if is_instance_valid(som_coleta):
 		som_coleta.play()
 	

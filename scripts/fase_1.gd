@@ -37,6 +37,13 @@ var _jogador_no_portal_retorno: bool = false
 
 
 func _ready() -> void:
+	if not has_node("/root/InventoryManager"):
+		var script_inv: Script = load("res://scripts/InventoryManager.gd") as Script
+		if script_inv != null:
+			var novo_inv: Node = script_inv.new()
+			novo_inv.name = "InventoryManager"
+			get_tree().root.add_child(novo_inv)
+
 	if is_instance_valid(btn_config):
 		btn_config.pressed.connect(_abrir_configuracoes)
 
@@ -229,6 +236,9 @@ func _voltar_ao_museu() -> void:
 		if not ("fase_1" in concluidas):
 			concluidas.append("fase_1")
 			g.set("fases_concluidas", concluidas)
+	var inv: Node = get_node_or_null("/root/InventoryManager")
+	if is_instance_valid(inv) and inv.has_method("sincronizar_fases_concluidas_no_diario"):
+		inv.call("sincronizar_fases_concluidas_no_diario")
 
 	var fade: ColorRect = find_child("FadeTransicao", true, false) as ColorRect
 	var tween: Tween = create_tween()
