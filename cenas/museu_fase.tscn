@@ -29,6 +29,7 @@
 [ext_resource type="Texture2D" path="res://assets/expositor_minigame/hd_iracema_livro.png" id="26_hd_iracema_livro"]
 [ext_resource type="Texture2D" path="res://assets/expositor_minigame/vitrine_quixada.png" id="27_vitrine_quixada"]
 [ext_resource type="Texture2D" path="res://assets/expositor_minigame/hd_quixada_monolitos.png" id="28_hd_quixada"]
+[ext_resource type="Texture2D" path="res://assets/ui_mochila/diario_magico.png" id="29_diario_icone"]
 [ext_resource type="AudioStream" path="res://audios/sounds/ambiente_pessoas.mp3" id="16_amb_pessoas"]
 
 [sub_resource type="Environment" id="Environment_museu_real"]
@@ -482,6 +483,70 @@ text = "Aviso do Museu"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="PainelDiscursoFinal" type="PanelContainer" parent="CanvasLayerHUD"]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 70.0
+offset_top = -205.0
+offset_right = -70.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogo_bg")
+
+[node name="MarginFinal" type="MarginContainer" parent="CanvasLayerHUD/PainelDiscursoFinal"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxFinal" type="HBoxContainer" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="IconeDiarioDiscurso" type="TextureRect" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal"]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("29_diario_icone")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxFinal" type="VBoxContainer" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="LabelFalanteFinal" type="Label" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal/VBoxFinal"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.46, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 18
+text = "Bento (segurando o Diário)"
+
+[node name="RichTextDiscursoFinal" type="RichTextLabel" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal/VBoxFinal"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.97, 0.95, 0.88, 1)
+theme_override_fonts/normal_font = ExtResource("6_font")
+theme_override_font_sizes/normal_font_size = 17
+scroll_active = false
+autowrap_mode = 2
+
+[node name="LabelAvancarFinal" type="Label" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal/VBoxFinal"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.42, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 14
+text = "[ Enter / Espaço / E / Clique ] ▶"
+horizontal_alignment = 2
 
 [node name="FadeTransicao" type="ColorRect" parent="CanvasLayerHUD" unique_id=1523681814]
 visible = false

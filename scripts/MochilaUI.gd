@@ -630,7 +630,7 @@ func _cena_permite_mochila() -> bool:
 	if not is_instance_valid(cena):
 		return false
 	var p: String = cena.scene_file_path.to_lower()
-	if cena.name == "TelaInicial" or p.contains("title_screen") or p.contains("personagens") or p.contains("jogos_salvos"):
+	if cena.name == "TelaInicial" or p.contains("title_screen") or p.contains("personagens") or p.contains("jogos_salvos") or p.contains("tela_encerramento"):
 		return false
 	return true
 
@@ -639,7 +639,7 @@ func _ha_menu_bloqueante_aberto() -> bool:
 	var cena: Node = get_tree().current_scene
 	if not is_instance_valid(cena):
 		return false
-	for nome_painel: String in ["options_menu", "ModalQuadroHistorico", "PainelDialogo", "PainelGuiaComoJogar", "PainelDialogoFase1"]:
+	for nome_painel: String in ["options_menu", "ModalQuadroHistorico", "PainelDialogo", "PainelGuiaComoJogar", "PainelDialogoFase1", "PainelDiscursoFinal"]:
 		var n: Node = cena.find_child(nome_painel, true, false)
 		if n is CanvasItem and (n as CanvasItem).visible:
 			return true

@@ -33,6 +33,7 @@ enum EstadoPortal { EXPOSICAO, BLOQUEADO, ATIVO, CONCLUIDO }
 var estado_portal: EstadoPortal = EstadoPortal.EXPOSICAO
 var _jogador_no_alcance: bool = false
 var _tempo_pulso: float = 0.0
+var _brilho_final_ativo: bool = false
 
 
 func _ready() -> void:
@@ -55,7 +56,10 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not is_instance_valid(luz_spot):
 		return
-	if estado_portal == EstadoPortal.ATIVO:
+	if _brilho_final_ativo:
+		_tempo_pulso += delta
+		luz_spot.energy = 1.45 + sin(_tempo_pulso * 2.4) * 0.22
+	elif estado_portal == EstadoPortal.ATIVO:
 		_tempo_pulso += delta
 		var base_e: float = 1.65 if _jogador_no_alcance else 1.25
 		luz_spot.energy = base_e + sin(_tempo_pulso * 3.6) * 0.25
@@ -63,6 +67,18 @@ func _process(delta: float) -> void:
 		_tempo_pulso += delta
 		var base_c: float = 1.45 if _jogador_no_alcance else 1.05
 		luz_spot.energy = base_c + sin(_tempo_pulso * 2.0) * 0.12
+
+
+func ativar_brilho_final() -> void:
+	_brilho_final_ativo = true
+	if is_instance_valid(indicador_interacao):
+		indicador_interacao.visible = false
+	if is_instance_valid(particulas_portal):
+		particulas_portal.emitting = true
+	if is_instance_valid(luz_spot):
+		var tween: Tween = create_tween().set_parallel(true)
+		tween.tween_property(luz_spot, "color", Color(1.0, 0.88, 0.46, 1.0), 0.9)
+		tween.tween_property(luz_spot, "energy", 1.5, 0.9)
 
 
 func definir_estado_portal(novo_estado: EstadoPortal) -> void:

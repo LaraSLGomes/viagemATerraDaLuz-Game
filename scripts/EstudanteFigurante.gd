@@ -151,7 +151,15 @@ func _gerar_aparencia_aleatoria() -> void:
 		avatar_visual.aplicar_configuracao(config)
 
 
+var em_cutscene: bool = false
+var _tween_cutscene: Tween
+
+
 func _physics_process(delta: float) -> void:
+	if em_cutscene:
+		velocity = Vector2.ZERO
+		return
+
 	_tempo_no_estado += delta
 	_atualizar_balao_espontaneo(delta)
 
@@ -178,6 +186,56 @@ func _physics_process(delta: float) -> void:
 					avatar_visual.definir_animacao_andando(false)
 
 	move_and_slide()
+
+
+func iniciar_reuniao_final(alvo_x: float, olhar_para_x: float) -> void:
+	em_cutscene = true
+	_tempo_exibindo_fala = 0.0
+	if is_instance_valid(_balao_panel):
+		_balao_panel.visible = false
+		_balao_panel.modulate.a = 0.0
+
+	# Se o aluno estiver muito longe no corredor, posiciona logo fora da câmera para entrar andando
+	var dist_atual: float = abs(global_position.x - alvo_x)
+	if dist_atual > 560.0:
+		var lado: float = -1.0 if alvo_x < olhar_para_x else 1.0
+		global_position.x = clampf(alvo_x + lado * randf_range(380.0, 520.0), 80.0, 5420.0)
+
+	var indo_esquerda: bool = alvo_x < global_position.x
+	if is_instance_valid(avatar_visual):
+		if avatar_visual.has_method("definir_espelhamento"):
+			avatar_visual.definir_espelhamento(indo_esquerda)
+		if avatar_visual.has_method("definir_animacao_andando"):
+			avatar_visual.definir_animacao_andando(true)
+
+	var duracao: float = clampf(abs(global_position.x - alvo_x) / 210.0, 0.85, 2.1)
+	if is_instance_valid(_tween_cutscene):
+		_tween_cutscene.kill()
+	_tween_cutscene = create_tween()
+	_tween_cutscene.tween_property(self, "global_position:x", alvo_x, duracao).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_tween_cutscene.tween_callback(func() -> void:
+		if is_instance_valid(avatar_visual):
+			if avatar_visual.has_method("definir_animacao_andando"):
+				avatar_visual.definir_animacao_andando(false)
+			if avatar_visual.has_method("definir_espelhamento"):
+				avatar_visual.definir_espelhamento(olhar_para_x < global_position.x)
+			if avatar_visual.has_method("tocar_animacao"):
+				avatar_visual.tocar_animacao("idle_front")
+	)
+
+
+func exibir_reacao_final(fala: String) -> void:
+	if not is_instance_valid(_balao_panel) or not is_instance_valid(_balao_label):
+		return
+	_balao_label.text = fala
+	_balao_panel.visible = true
+	_balao_panel.modulate.a = 0.0
+	_balao_panel.scale = Vector2(0.85, 0.85)
+	if is_instance_valid(_tween_balao):
+		_tween_balao.kill()
+	_tween_balao = create_tween().set_parallel(true)
+	_tween_balao.tween_property(_balao_panel, "modulate:a", 1.0, 0.28)
+	_tween_balao.tween_property(_balao_panel, "scale", Vector2.ONE, 0.32).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 func _atualizar_balao_espontaneo(delta: float) -> void:

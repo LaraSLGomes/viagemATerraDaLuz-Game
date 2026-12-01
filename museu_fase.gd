@@ -5,8 +5,10 @@ extends Node2D
 ## figurantes estudantes e HUD/Opções.
 
 const CENA_FASE_1: String = "res://cenas/fase_1.tscn"
+const CENA_ENCERRAMENTO: String = "res://cenas/tela_encerramento.tscn"
 const SOM_PORTAL: AudioStream = preload("res://audios/personagem/portal_quadro.ogg")
 const SOM_AMBIENTE_PESSOAS: AudioStream = preload("res://audios/sounds/ambiente_pessoas.mp3")
+const TEX_DIARIO_MAO: Texture2D = preload("res://assets/ui_mochila/diario_magico.png")
 
 const MAPA_QUADROS_RETORNO: Dictionary = {
 	"jangadeiros": "Quadro1_DragaoDoMar",
@@ -28,6 +30,14 @@ var _primeiro_portal_despertado: bool = false
 var _dados_quadro_atual: Dictionary = {}
 var _tween_aviso: Tween
 
+# Estado da Cena Final e Discurso de Encerramento
+var _cutscene_final_ativa: bool = false
+var _falas_finais: Array[Dictionary] = []
+var _indice_fala_final: int = 0
+var _digitando_final: bool = false
+var _tween_texto_final: Tween
+var _sprite_diario_mao: Sprite2D = null
+
 @onready var options_menu: Control = find_child("options_menu", true, false) as Control
 @onready var btn_config: Button = find_child("BotaoConfiguracoesHUD", true, false) as Button
 @onready var label_nome_player: Label = find_child("LabelNomePlayer", true, false) as Label
@@ -37,6 +47,7 @@ var _tween_aviso: Tween
 @onready var area_professora: Area2D = find_child("AreaProfessora", true, false) as Area2D
 @onready var dialogo_layer: CanvasLayer = find_child("CanvasLayerDialogo", true, false) as CanvasLayer
 @onready var professora_npc: Node2D = find_child("ProfessoraNPC", true, false) as Node2D
+@onready var iluminacao_museu: CanvasModulate = find_child("IluminacaoMuseu", true, false) as CanvasModulate
 
 # Componentes do Modal de Obras Históricas
 @onready var modal_quadro: Control = find_child("ModalQuadroHistorico", true, false) as Control
@@ -46,6 +57,13 @@ var _tween_aviso: Tween
 @onready var modal_descricao: RichTextLabel = find_child("ModalDescricaoObra", true, false) as RichTextLabel
 @onready var modal_btn_fechar: Button = find_child("ModalBotaoFechar", true, false) as Button
 @onready var modal_btn_entrar_portal: Button = find_child("ModalBotaoEntrarPortal", true, false) as Button
+
+# Componentes da Cena Final (Discurso do Protagonista)
+@onready var painel_discurso_final: Control = find_child("PainelDiscursoFinal", true, false) as Control
+@onready var icone_diario_discurso: TextureRect = find_child("IconeDiarioDiscurso", true, false) as TextureRect
+@onready var label_falante_final: Label = find_child("LabelFalanteFinal", true, false) as Label
+@onready var richtext_discurso_final: RichTextLabel = find_child("RichTextDiscursoFinal", true, false) as RichTextLabel
+@onready var label_avancar_final: Label = find_child("LabelAvancarFinal", true, false) as Label
 
 
 func _ready() -> void:
@@ -196,6 +214,12 @@ func _executar_retorno_de_quadro(retorno_id: String) -> void:
 	sfx.play()
 	sfx.finished.connect(sfx.queue_free)
 
+	# Se todos os quadros-portais foram concluídos, dispara automaticamente o Evento Final!
+	if _todos_quadros_portais_concluidos():
+		_bloquear_player(true)
+		get_tree().create_timer(0.85).timeout.connect(_iniciar_evento_final)
+		return
+
 	# Reavalia os portais e anuncia o próximo quadro desbloqueado
 	var proximo_portal: QuadroHistorico = _obter_portal_ativo_atual()
 	if is_instance_valid(proximo_portal):
@@ -205,6 +229,13 @@ func _executar_retorno_de_quadro(retorno_id: String) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _cutscene_final_ativa:
+		if is_instance_valid(painel_discurso_final) and painel_discurso_final.visible:
+			if event.is_action_pressed("ui_accept") or event.is_action_pressed("jump") or _eh_tecla_interagir(event) or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
+				_avancar_discurso_final()
+				get_viewport().set_input_as_handled()
+		return
+
 	if _modal_aberto:
 		if _eh_tecla_interagir(event) and bool(_dados_quadro_atual.get("portal_liberado", false)):
 			_on_modal_entrar_portal_pressed()
@@ -242,7 +273,7 @@ func _eh_tecla_interagir(event: InputEvent) -> bool:
 
 
 func pode_interagir_no_museu() -> bool:
-	if _modal_aberto or _em_transicao:
+	if _modal_aberto or _em_transicao or _cutscene_final_ativa:
 		return false
 	if is_instance_valid(options_menu) and options_menu.visible:
 		return false
@@ -273,20 +304,21 @@ func _on_professora_body_exited(body: Node2D) -> void:
 
 
 func _interagir_com_professora() -> void:
+	if _todos_quadros_portais_concluidos():
+		_iniciar_evento_final()
+		return
+
 	var acabou_de_despertar: bool = false
 	if not _primeiro_portal_despertado:
 		_despertar_primeiro_portal(false)
 		acabou_de_despertar = true
 
 	# Pequena animação de fala na Professora Sofia
-	if is_instance_valid(professora_npc):
-		var spr: AnimatedSprite2D = professora_npc.find_child("AnimatedSprite2D", true, false) as AnimatedSprite2D
-		if is_instance_valid(spr) and is_instance_valid(spr.sprite_frames) and spr.sprite_frames.has_animation("falar"):
-			spr.play("falar")
-			get_tree().create_timer(2.0).timeout.connect(func() -> void:
-				if is_instance_valid(spr) and is_instance_valid(spr.sprite_frames) and spr.sprite_frames.has_animation("idle"):
-					spr.play("idle")
-			)
+	_definir_anim_professora("falar")
+	get_tree().create_timer(2.0).timeout.connect(func() -> void:
+		if not _cutscene_final_ativa:
+			_definir_anim_professora("idle")
+	)
 
 	var nome_heroi: String = "estudante"
 	var g: Node = get_node_or_null("/root/Global")
@@ -299,7 +331,7 @@ func _interagir_com_professora() -> void:
 
 	var portal_ativo: QuadroHistorico = _obter_portal_ativo_atual()
 	if not is_instance_valid(portal_ativo):
-		_mostrar_aviso_museu("Professora Sofia: Incrível, %s! Você completou os 3 quadros históricos! Explore também o Livro de Iracema e a Vitrine de Quixadá no fim da ala leste." % nome_heroi, 5.5)
+		_iniciar_evento_final()
 		return
 
 	match portal_ativo.id_fase_portal:
@@ -584,3 +616,304 @@ func _fechar_configuracoes() -> void:
 		var tween: Tween = create_tween()
 		tween.tween_property(options_menu, "modulate:a", 0.0, 0.15)
 		tween.tween_callback(func() -> void: options_menu.visible = false)
+
+
+# ==============================================================================
+# ETAPA 5: CENA FINAL, REUNIÃO DA TURMA, DISCURSO COM O DIÁRIO E ENCERRAMENTO
+# ==============================================================================
+
+func _todos_quadros_portais_concluidos() -> bool:
+	var g: Node = get_node_or_null("/root/Global")
+	if not is_instance_valid(g):
+		return false
+	var fc: Variant = g.get("fases_concluidas")
+	if not (fc is Array):
+		return false
+	var concluidas: Array = fc as Array
+
+	var total_portais: int = 0
+	for no in get_tree().get_nodes_in_group("quadros_museu"):
+		if no is QuadroHistorico:
+			var q: QuadroHistorico = no as QuadroHistorico
+			if q.eh_portal:
+				total_portais += 1
+				if not concluidas.has(q.id_fase_portal):
+					return false
+	return total_portais > 0
+
+
+func _iniciar_evento_final() -> void:
+	if _cutscene_final_ativa or _em_transicao:
+		return
+	_cutscene_final_ativa = true
+	_bloquear_player(true)
+
+	if is_instance_valid(label_dica_interacao):
+		label_dica_interacao.visible = false
+	if is_instance_valid(modal_quadro):
+		modal_quadro.visible = false
+		_modal_aberto = false
+	if is_instance_valid(options_menu):
+		options_menu.visible = false
+
+	# 1. Todos os quadros da sala passam a brilhar suavemente em dourado
+	for no in get_tree().get_nodes_in_group("quadros_museu"):
+		if no.has_method("ativar_brilho_final"):
+			no.call("ativar_brilho_final")
+
+	if is_instance_valid(iluminacao_museu):
+		var tween_luz: Tween = create_tween()
+		tween_luz.tween_property(iluminacao_museu, "color", Color(1.02, 0.96, 0.85, 1.0), 1.4)
+
+	_mostrar_aviso_museu("★ Todos os quadros da galeria brilham em harmonia!", 3.2)
+
+	# 2. Professora Sofia e os alunos NPCs se aproximam do personagem do jogador
+	_reunir_turma_e_professora()
+
+	# 3. Após a reunião da turma, inicia o discurso emocionante com o Diário
+	get_tree().create_timer(2.0).timeout.connect(_iniciar_discurso_final)
+
+
+func _reunir_turma_e_professora() -> void:
+	var centro_x: float = 1350.0
+	if is_instance_valid(player):
+		centro_x = clampf(player.global_position.x, 520.0, 4980.0)
+
+	# Aproxima a Professora Sofia para ficar ao lado do jogador
+	if is_instance_valid(professora_npc):
+		var alvo_prof_x: float = clampf(centro_x - 135.0, 140.0, 5360.0)
+		if abs(professora_npc.global_position.x - alvo_prof_x) > 540.0:
+			professora_npc.global_position.x = clampf(alvo_prof_x - 420.0, 80.0, 5420.0)
+		_definir_anim_professora("andando")
+		var tween_prof: Tween = create_tween()
+		tween_prof.tween_property(professora_npc, "global_position:x", alvo_prof_x, 1.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tween_prof.tween_callback(func() -> void:
+			_definir_anim_professora("idle")
+		)
+
+	# Aproxima todos os alunos NPCs em semicírculo em volta do jogador
+	var container_alunos: Node = find_child("EstudantesFigurantes", true, false)
+	if is_instance_valid(container_alunos):
+		var offsets: Array[float] = [-290.0, -210.0, 125.0, 205.0, 285.0, 365.0]
+		var idx: int = 0
+		for filho in container_alunos.get_children():
+			if filho.has_method("iniciar_reuniao_final"):
+				var off: float = offsets[idx % offsets.size()]
+				var alvo_x: float = clampf(centro_x + off, 90.0, 5410.0)
+				filho.call("iniciar_reuniao_final", alvo_x, centro_x)
+				idx += 1
+
+
+func _iniciar_discurso_final() -> void:
+	var nome_heroi: String = "Bento"
+	var g: Node = get_node_or_null("/root/Global")
+	if is_instance_valid(g):
+		nome_heroi = str(g.nome_personagem)
+
+	_falas_finais = [
+		{
+			"falante": "Professora Sofia",
+			"texto": "Nossa... olhem para a galeria inteira! Todos os quadros estão brilhando! %s, o que aconteceu aqui?" % nome_heroi,
+			"diario": false,
+			"professora": true,
+			"reacao_turma": false,
+		},
+		{
+			"falante": "%s (segurando o Diário)" % nome_heroi,
+			"texto": "Professora... turma... eu vivi algo inesquecível dentro dessas obras — e registrei cada descoberta aqui neste diário.",
+			"diario": true,
+			"professora": false,
+			"reacao_turma": false,
+		},
+		{
+			"falante": "%s (segurando o Diário)" % nome_heroi,
+			"texto": "Eu vi de perto a coragem do Dragão do Mar e dos jangadeiros no porto de Fortaleza, senti a força do sertão no Cariri e a solidariedade do nosso povo em Senador Pompeu.",
+			"diario": true,
+			"professora": false,
+			"reacao_turma": false,
+		},
+		{
+			"falante": "%s (segurando o Diário)" % nome_heroi,
+			"texto": "Antes eu achava que museu era só um corredor silencioso com quadros antigos na parede... mas agora eu entendi.",
+			"diario": true,
+			"professora": false,
+			"reacao_turma": false,
+		},
+		{
+			"falante": "%s (segurando o Diário)" % nome_heroi,
+			"texto": "A história e a cultura do Ceará não são apenas pinturas antigas: elas são a essência viva de quem nós somos, do nosso sotaque, da nossa coragem e do nosso futuro!",
+			"diario": true,
+			"professora": false,
+			"reacao_turma": false,
+		},
+		{
+			"falante": "Turma da Excursão",
+			"texto": "Uau!! Que incrível! Mostra esse diário pra gente! A gente nunca mais vai olhar pra nossa história do mesmo jeito!",
+			"diario": true,
+			"professora": false,
+			"reacao_turma": true,
+		},
+		{
+			"falante": "Professora Sofia",
+			"texto": "É exatamente isso que eu sempre sonhei que vocês sentissem, turma. Hoje vocês descobriram o verdadeiro brilho da nossa Terra da Luz!",
+			"diario": true,
+			"professora": true,
+			"reacao_turma": false,
+		},
+	]
+
+	_indice_fala_final = 0
+	if is_instance_valid(painel_discurso_final):
+		painel_discurso_final.visible = true
+		painel_discurso_final.modulate.a = 0.0
+		var tween: Tween = create_tween()
+		tween.tween_property(painel_discurso_final, "modulate:a", 1.0, 0.35)
+
+	_exibir_fala_final_atual()
+
+
+func _exibir_fala_final_atual() -> void:
+	if _indice_fala_final >= _falas_finais.size():
+		_finalizar_para_creditos()
+		return
+
+	var bloco: Dictionary = _falas_finais[_indice_fala_final]
+	var texto: String = str(bloco.get("texto", ""))
+	var mostrar_diario: bool = bool(bloco.get("diario", false))
+	var eh_professora: bool = bool(bloco.get("professora", false))
+	var disparar_reacao: bool = bool(bloco.get("reacao_turma", false))
+
+	if is_instance_valid(label_falante_final):
+		label_falante_final.text = str(bloco.get("falante", ""))
+	if is_instance_valid(icone_diario_discurso):
+		icone_diario_discurso.visible = mostrar_diario
+	if is_instance_valid(label_avancar_final):
+		label_avancar_final.visible = false
+
+	_exibir_diario_na_mao(mostrar_diario)
+	_definir_anim_professora("falar" if eh_professora else "idle")
+
+	if disparar_reacao:
+		_disparar_reacoes_turma()
+
+	if is_instance_valid(richtext_discurso_final):
+		richtext_discurso_final.text = texto
+		richtext_discurso_final.visible_characters = 0
+
+	_digitando_final = true
+	if is_instance_valid(_tween_texto_final):
+		_tween_texto_final.kill()
+
+	var duracao: float = float(texto.length()) * 0.032
+	_tween_texto_final = create_tween()
+	_tween_texto_final.tween_property(richtext_discurso_final, "visible_characters", texto.length(), duracao)
+	_tween_texto_final.tween_callback(func() -> void:
+		_digitando_final = false
+		_definir_anim_professora("idle")
+		if is_instance_valid(label_avancar_final):
+			label_avancar_final.visible = true
+	)
+
+
+func _avancar_discurso_final() -> void:
+	if _digitando_final:
+		if is_instance_valid(_tween_texto_final):
+			_tween_texto_final.kill()
+		_digitando_final = false
+		_definir_anim_professora("idle")
+		if is_instance_valid(richtext_discurso_final):
+			richtext_discurso_final.visible_characters = -1
+		if is_instance_valid(label_avancar_final):
+			label_avancar_final.visible = true
+	else:
+		_indice_fala_final += 1
+		_exibir_fala_final_atual()
+
+
+func _exibir_diario_na_mao(mostrar: bool) -> void:
+	if not mostrar:
+		if is_instance_valid(_sprite_diario_mao):
+			_sprite_diario_mao.visible = false
+		return
+
+	if not is_instance_valid(_sprite_diario_mao) and is_instance_valid(player):
+		_sprite_diario_mao = Sprite2D.new()
+		_sprite_diario_mao.texture = TEX_DIARIO_MAO
+		_sprite_diario_mao.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_sprite_diario_mao.scale = Vector2(1.4, 1.4)
+		_sprite_diario_mao.position = Vector2(28, -4)
+		_sprite_diario_mao.z_index = 18
+		player.add_child(_sprite_diario_mao)
+
+	if is_instance_valid(_sprite_diario_mao) and not _sprite_diario_mao.visible:
+		_sprite_diario_mao.visible = true
+		_sprite_diario_mao.modulate.a = 0.0
+		var tween_d: Tween = create_tween().set_parallel(true)
+		tween_d.tween_property(_sprite_diario_mao, "modulate:a", 1.0, 0.35)
+		tween_d.tween_property(_sprite_diario_mao, "position:y", -14.0, 0.4).from(8.0).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+
+func _disparar_reacoes_turma() -> void:
+	var reacoes: Array[String] = [
+		"Que discurso lindo!!",
+		"Quero ler esse diário!",
+		"Museu é incrível mesmo!",
+		"Orgulho de ser cearense!",
+		"Nota 10 em História!",
+		"Nossa cultura é viva!",
+	]
+	var container_alunos: Node = find_child("EstudantesFigurantes", true, false)
+	if not is_instance_valid(container_alunos):
+		return
+	var idx: int = 0
+	for filho in container_alunos.get_children():
+		if filho.has_method("exibir_reacao_final"):
+			var fala: String = reacoes[idx % reacoes.size()]
+			var delay: float = float(idx) * 0.14
+			get_tree().create_timer(delay).timeout.connect(func() -> void:
+				if is_instance_valid(filho):
+					filho.call("exibir_reacao_final", fala)
+			)
+			idx += 1
+
+
+func _definir_anim_professora(anim: String) -> void:
+	if not is_instance_valid(professora_npc):
+		return
+	var spr: AnimatedSprite2D = professora_npc.find_child("AnimatedSprite2D", true, false) as AnimatedSprite2D
+	if not is_instance_valid(spr) or not is_instance_valid(spr.sprite_frames):
+		return
+	if spr.sprite_frames.has_animation(anim):
+		spr.play(anim)
+	elif anim == "andando" and spr.sprite_frames.has_animation("personagem andando"):
+		spr.play("personagem andando")
+	elif spr.sprite_frames.has_animation("idle"):
+		spr.play("idle")
+
+
+func _finalizar_para_creditos() -> void:
+	if _em_transicao:
+		return
+	_em_transicao = true
+
+	if is_instance_valid(painel_discurso_final):
+		var tween_p: Tween = create_tween()
+		tween_p.tween_property(painel_discurso_final, "modulate:a", 0.0, 0.35)
+		tween_p.tween_callback(func() -> void:
+			if is_instance_valid(painel_discurso_final):
+				painel_discurso_final.visible = false
+		)
+
+	var fade_overlay: ColorRect = find_child("FadeTransicao", true, false) as ColorRect
+	var tween_end: Tween = create_tween()
+	tween_end.tween_interval(0.75)
+	if is_instance_valid(fade_overlay):
+		tween_end.tween_callback(func() -> void:
+			fade_overlay.visible = true
+			fade_overlay.modulate.a = 0.0
+		)
+		tween_end.tween_property(fade_overlay, "modulate:a", 1.0, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tween_end.tween_callback(func() -> void:
+		get_tree().change_scene_to_file(CENA_ENCERRAMENTO)
+	)
+
