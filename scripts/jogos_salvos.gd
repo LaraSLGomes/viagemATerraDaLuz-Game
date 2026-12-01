@@ -119,9 +119,22 @@ func _conectar_botoes_slots() -> void:
 			btn_excluir.pressed.connect(_on_excluir_slot_pressed.bind(slot_idx))
 
 
+func _obter_save_manager() -> Node:
+	var sm: Node = get_node_or_null("/root/SaveManager")
+	if is_instance_valid(sm):
+		return sm
+	var script_sm: Script = load("res://scripts/SaveManager.gd") as Script
+	if script_sm != null:
+		var novo_sm: Node = script_sm.new()
+		novo_sm.name = "SaveManager"
+		get_tree().root.add_child(novo_sm)
+		return novo_sm
+	return null
+
+
 ## Lê os arquivos reais user://save_slot_1..3.json via SaveManager e atualiza os 3 slots.
 func atualizar_slots() -> void:
-	var sm: Node = get_node_or_null("/root/SaveManager")
+	var sm: Node = _obter_save_manager()
 	var slots_info: Array = sm.call("listar_slots") if is_instance_valid(sm) and sm.has_method("listar_slots") else []
 
 	for slot_idx: int in range(1, 4):
@@ -170,7 +183,7 @@ func atualizar_slots() -> void:
 func _on_carregar_slot_pressed(slot_idx: int) -> void:
 	if _carregando:
 		return
-	var sm: Node = get_node_or_null("/root/SaveManager")
+	var sm: Node = _obter_save_manager()
 	if not is_instance_valid(sm) or not sm.has_method("carregar_jogo"):
 		return
 
@@ -195,7 +208,7 @@ func _on_carregar_slot_pressed(slot_idx: int) -> void:
 
 func _on_excluir_slot_pressed(slot_idx: int) -> void:
 	_tocar_sfx(SOM_VOLTAR)
-	var sm: Node = get_node_or_null("/root/SaveManager")
+	var sm: Node = _obter_save_manager()
 	if is_instance_valid(sm) and sm.has_method("excluir_save"):
 		sm.call("excluir_save", slot_idx)
 	atualizar_slots()

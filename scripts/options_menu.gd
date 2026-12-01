@@ -115,8 +115,21 @@ func _configurar_botoes_slots_save() -> void:
 				btn_slot.pressed.connect(_on_escolher_slot_save_pressed.bind(slot_idx))
 
 
-func _atualizar_textos_slots_save() -> void:
+func _obter_save_manager() -> Node:
 	var sm: Node = get_node_or_null("/root/SaveManager")
+	if is_instance_valid(sm):
+		return sm
+	var script_sm: Script = load("res://scripts/SaveManager.gd") as Script
+	if script_sm != null:
+		var novo_sm: Node = script_sm.new()
+		novo_sm.name = "SaveManager"
+		get_tree().root.add_child(novo_sm)
+		return novo_sm
+	return null
+
+
+func _atualizar_textos_slots_save() -> void:
+	var sm: Node = _obter_save_manager()
 	var g: Node = get_node_or_null("/root/Global")
 	var slot_ativo: int = int(g.get("slot_ativo")) if is_instance_valid(g) else 1
 
@@ -150,7 +163,7 @@ func _on_salvar_jogo_pressed() -> void:
 
 
 func _on_escolher_slot_save_pressed(slot_idx: int) -> void:
-	var sm: Node = get_node_or_null("/root/SaveManager")
+	var sm: Node = _obter_save_manager()
 	var sucesso: bool = false
 	if is_instance_valid(sm) and sm.has_method("salvar_jogo"):
 		sucesso = bool(sm.call("salvar_jogo", slot_idx))

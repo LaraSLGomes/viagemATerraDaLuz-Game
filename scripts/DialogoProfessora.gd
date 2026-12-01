@@ -68,6 +68,30 @@ func _ready() -> void:
 				cb.collision_layer = 0
 				cb.collision_mask = 0
 
+	# Se o jogador já concluiu a introdução (save carregado ou retorno de quadro), pula o prólogo
+	var pular_intro: bool = false
+	var g: Node = get_node_or_null("/root/Global")
+	if is_instance_valid(g):
+		if bool(g.get("intro_museu_concluida")) or bool(g.get("restaurar_posicao_salva")) or str(g.get("quadro_retorno_id")) != "":
+			pular_intro = true
+
+	if is_instance_valid(botao_fechar_guia):
+		botao_fechar_guia.pressed.connect(_on_fechar_guia_pressed)
+
+	if pular_intro:
+		if is_instance_valid(painel_dialogo):
+			painel_dialogo.visible = false
+		if is_instance_valid(painel_guia):
+			painel_guia.visible = false
+		if is_instance_valid(professora_root):
+			professora_root.global_position = posicao_professora_quadro
+			professora_root.modulate.a = 1.0
+		if is_instance_valid(player_root):
+			player_root.visible = true
+			player_root.modulate.a = 1.0
+		_definir_bloqueio_jogador(false)
+		return
+
 	# 1. Bloqueia o jogador
 	_definir_bloqueio_jogador(true)
 
@@ -79,10 +103,6 @@ func _ready() -> void:
 	# 3. Oculta o guia inicialmente
 	if is_instance_valid(painel_guia):
 		painel_guia.visible = false
-
-	# Conecta botão de fechar guia
-	if is_instance_valid(botao_fechar_guia):
-		botao_fechar_guia.pressed.connect(_on_fechar_guia_pressed)
 
 	# 4. Inicia o diálogo na primeira frase
 	_iniciar_dialogo()
@@ -211,6 +231,10 @@ func _abrir_guia_jogo() -> void:
 
 
 func _on_fechar_guia_pressed() -> void:
+	var g: Node = get_node_or_null("/root/Global")
+	if is_instance_valid(g):
+		g.set("intro_museu_concluida", true)
+
 	if is_instance_valid(painel_guia):
 		var tween_fechar: Tween = create_tween().set_parallel(true)
 		tween_fechar.tween_property(painel_guia, "modulate:a", 0.0, 0.2)

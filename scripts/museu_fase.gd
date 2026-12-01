@@ -52,6 +52,11 @@ func _ready() -> void:
 		nome_heroi = str(g.nome_personagem)
 
 	# Se for menina e o PlayerMuseu atual for o menino padrão, substitui pela cena feminina
+	var pular_intro_museu: bool = false
+	if has_node("/root/Global"):
+		var g_check: Node = get_node("/root/Global")
+		pular_intro_museu = bool(g_check.get("intro_museu_concluida")) or bool(g_check.get("restaurar_posicao_salva")) or str(g_check.get("quadro_retorno_id")) != ""
+
 	var player_existente: Node2D = get_node_or_null("PlayerMuseu") as Node2D
 	if sexo_escolhido == "feminina":
 		var pos_inicial: Vector2 = player_existente.position if is_instance_valid(player_existente) else Vector2(380, 520)
@@ -63,8 +68,8 @@ func _ready() -> void:
 			var novo_player: Node2D = cena_fem.instantiate() as Node2D
 			novo_player.name = "PlayerMuseu"
 			novo_player.position = pos_inicial
-			novo_player.visible = false
-			novo_player.modulate.a = 0.0
+			novo_player.visible = pular_intro_museu
+			novo_player.modulate.a = 1.0 if pular_intro_museu else 0.0
 			add_child(novo_player)
 			player = novo_player.find_child("CharacterBody2D", true, false) as CharacterBody2D
 			var dialogo_node: Node = find_child("CanvasLayerDialogo", true, false)
@@ -72,10 +77,24 @@ func _ready() -> void:
 				dialogo_node.set("player_root", novo_player)
 				dialogo_node.set("player", player)
 				if dialogo_node.has_method("_definir_bloqueio_jogador"):
-					dialogo_node.call("_definir_bloqueio_jogador", true)
+					dialogo_node.call("_definir_bloqueio_jogador", not pular_intro_museu)
 
 	if not is_instance_valid(player):
 		player = find_child("CharacterBody2D", true, false) as CharacterBody2D
+
+	# Restaura posição salva ao carregar um jogo do SaveManager
+	if has_node("/root/Global"):
+		var g_pos: Node = get_node("/root/Global")
+		if bool(g_pos.get("restaurar_posicao_salva")):
+			var pos_salva: Vector2 = g_pos.get("posicao_jogador_salva")
+			g_pos.set("restaurar_posicao_salva", false)
+			if is_instance_valid(player):
+				player.global_position = pos_salva
+				var p_pai: Node = player.get_parent()
+				if p_pai is Node2D and p_pai != self:
+					(p_pai as Node2D).visible = true
+					(p_pai as Node2D).modulate.a = 1.0
+				player.set("bloqueado", false)
 
 	# Atualiza o nome do protagonista personalizado
 	if is_instance_valid(label_nome_player):

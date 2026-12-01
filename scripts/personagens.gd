@@ -304,6 +304,12 @@ func _salvar_no_global() -> void:
 	g.cor_mochila = PALETA_MOCHILA[_idx_mochila % PALETA_MOCHILA.size()]
 
 	var sm: Node = get_node_or_null("/root/SaveManager")
+	if not is_instance_valid(sm):
+		var script_sm: Script = load("res://scripts/SaveManager.gd") as Script
+		if script_sm != null:
+			sm = script_sm.new()
+			sm.name = "SaveManager"
+			get_tree().root.add_child(sm)
 	var slot_livre: int = int(sm.call("obter_primeiro_slot_livre")) if is_instance_valid(sm) and sm.has_method("obter_primeiro_slot_livre") else 1
 	if g.has_method("resetar_progresso_nova_jornada"):
 		g.call("resetar_progresso_nova_jornada", slot_livre)

@@ -82,6 +82,15 @@ func salvar_jogo(slot_id: int = -1) -> bool:
 	var tempo_fmt: String = g.call("obter_tempo_formatado", tempo_seg) if g.has_method("obter_tempo_formatado") else "00h 00m"
 	var nome_fase_legivel: String = g.call("obter_nome_legivel_fase", fase_atual_id) if g.has_method("obter_nome_legivel_fase") else fase_atual_id
 
+	# Captura posição atual do jogador na cena (se existir)
+	var tem_pos_jogador: bool = false
+	var pos_jogador: Vector2 = Vector2.ZERO
+	var player_no: Node = _encontrar_jogador_atual()
+	if player_no is Node2D:
+		pos_jogador = (player_no as Node2D).global_position
+		tem_pos_jogador = true
+		g.set("posicao_jogador_salva", pos_jogador)
+
 	var dados: Dictionary = {
 		"versao_save": VERSAO_SAVE,
 		"slot_id": id_alvo,
@@ -115,6 +124,10 @@ func salvar_jogo(slot_id: int = -1) -> bool:
 			"fase_nome": nome_fase_legivel,
 			"cena_atual_path": cena_path,
 			"quadro_retorno_id": str(g.get("quadro_retorno_id")),
+			"intro_museu_concluida": bool(g.get("intro_museu_concluida")),
+			"tem_posicao_jogador": tem_pos_jogador,
+			"posicao_x": pos_jogador.x,
+			"posicao_y": pos_jogador.y,
 			"fases_concluidas": fases_arr,
 		},
 		"mochila": {
@@ -132,6 +145,7 @@ func salvar_jogo(slot_id: int = -1) -> bool:
 
 	arquivo.store_string(JSON.stringify(dados, "\t"))
 	arquivo.close()
+	print("SaveManager: jogo salvo com sucesso em %s" % ProjectSettings.globalize_path(caminho))
 	jogo_salvo.emit(id_alvo, true)
 	return true
 
@@ -238,6 +252,14 @@ func carregar_jogo(slot_id: int) -> Dictionary:
 	g.set("tempo_jogo_segundos", float(dados.get("tempo_jogo_segundos", 0.0)))
 	g.set("fase_atual", fase_id)
 	g.set("quadro_retorno_id", str(prog.get("quadro_retorno_id", "")))
+	g.set("intro_museu_concluida", bool(prog.get("intro_museu_concluida", false)))
+
+	var tem_pos: bool = bool(prog.get("tem_posicao_jogador", false))
+	if tem_pos:
+		g.set("posicao_jogador_salva", Vector2(float(prog.get("posicao_x", 0.0)), float(prog.get("posicao_y", 0.0))))
+		g.set("restaurar_posicao_salva", true)
+	else:
+		g.set("restaurar_posicao_salva", false)
 
 	var fases_typed: Array[String] = []
 	for f in (prog.get("fases_concluidas", []) as Array):
@@ -266,6 +288,7 @@ func carregar_jogo(slot_id: int) -> Dictionary:
 			cena_destino = "res://cenas/museu_fase.tscn"
 
 	g.set("cena_atual_path", cena_destino)
+	print("SaveManager: slot %d carregado -> cena '%s'" % [slot_id, cena_destino])
 	jogo_carregado.emit(slot_id, true)
 	return {"sucesso": true, "cena_path": cena_destino}
 
@@ -289,6 +312,19 @@ func excluir_save(slot_id: int) -> bool:
 func _obter_global() -> Node:
 	if has_node("/root/Global"):
 		return get_node("/root/Global")
+	return null
+
+
+func _encontrar_jogador_atual() -> Node:
+	var no_grupo: Node = get_tree().get_first_node_in_group("player")
+	if is_instance_valid(no_grupo):
+		return no_grupo
+	var cena: Node = get_tree().current_scene
+	if is_instance_valid(cena):
+		for nome: String in ["PlayerTopDown", "PlayerMuseu", "PlayerFase1", "CharacterBody2D"]:
+			var achado: Node = cena.find_child(nome, true, false)
+			if is_instance_valid(achado):
+				return achado
 	return null
 
 

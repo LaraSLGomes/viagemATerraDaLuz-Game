@@ -85,6 +85,14 @@ func _ready() -> void:
 	if not is_instance_valid(player):
 		player = find_child("CharacterBody2D", true, false) as CharacterBody2D
 
+	if has_node("/root/Global"):
+		var g_pos: Node = get_node("/root/Global")
+		if bool(g_pos.get("restaurar_posicao_salva")):
+			var pos_salva: Vector2 = g_pos.get("posicao_jogador_salva")
+			g_pos.set("restaurar_posicao_salva", false)
+			if is_instance_valid(player):
+				player.global_position = pos_salva
+
 	if is_instance_valid(label_nome_player):
 		label_nome_player.text = "Herói: %s" % nome_heroi
 

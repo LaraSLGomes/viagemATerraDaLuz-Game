@@ -39,6 +39,9 @@ var slot_ativo: int = 1
 var tempo_jogo_segundos: float = 0.0
 var quadro_retorno_id: String = ""
 var fases_concluidas: Array[String] = []
+var intro_museu_concluida: bool = false
+var posicao_jogador_salva: Vector2 = Vector2.ZERO
+var restaurar_posicao_salva: bool = false
 
 # Inventário da Mochila e anotações do Diário (usados no Save e na Etapa 4)
 var itens_mochila: Array[Dictionary] = []
@@ -94,6 +97,9 @@ func resetar_progresso_nova_jornada(novo_slot: int = 1) -> void:
 	cena_atual_path = "res://cenas/museu_fase.tscn"
 	tempo_jogo_segundos = 0.0
 	quadro_retorno_id = ""
+	intro_museu_concluida = false
+	posicao_jogador_salva = Vector2.ZERO
+	restaurar_posicao_salva = false
 	fases_concluidas.clear()
 	itens_mochila.clear()
 	anotacoes_diario.clear()
