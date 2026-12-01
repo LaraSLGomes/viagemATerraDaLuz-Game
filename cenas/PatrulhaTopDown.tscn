@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cpatrulhatd01"]
+
+[ext_resource type="Script" path="res://scripts/PatrulhaTopDown.gd" id="1_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_corpo"]
+size = Vector2(34, 18)
+
+[sub_resource type="Gradient" id="Gradient_lanterna"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 0.9, 0.55, 0.9, 1, 0.8, 0.4, 0.35, 1, 0.7, 0.3, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lanterna"]
+gradient = SubResource("Gradient_lanterna")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.0)
+
+[node name="PatrulhaTopDown" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="ConeVisaoPivot" type="Node2D" parent="."]
+position = Vector2(0, -18)
+
+[node name="PoligonoVisao" type="Polygon2D" parent="ConeVisaoPivot"]
+z_index = -1
+color = Color(1, 0.78, 0.25, 0.26)
+polygon = PackedVector2Array(0, 0, 175, -58, 195, 0, 175, 58)
+
+[node name="LuzLanterna" type="PointLight2D" parent="ConeVisaoPivot"]
+position = Vector2(105, 0)
+color = Color(1, 0.86, 0.5, 1)
+energy = 0.85
+texture = SubResource("GradientTexture2D_lanterna")
+texture_scale = 2.0
+
+[node name="AreaVisao" type="Area2D" parent="ConeVisaoPivot"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="ConeVisaoPivot/AreaVisao"]
+polygon = PackedVector2Array(12, -8, 168, -52, 186, 0, 168, 52, 12, 8)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_corpo")

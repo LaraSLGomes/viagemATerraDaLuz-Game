@@ -1,0 +1,495 @@
+[gd_scene load_steps=20 format=3 uid="uid://csidequixada01"]
+
+[ext_resource type="Script" path="res://scripts/sidequest_quixada.gd" id="1_script"]
+[ext_resource type="Script" path="res://scripts/OvniPatrulha.gd" id="2_ovni_script"]
+[ext_resource type="Texture2D" path="res://assets/sidequest_quixada/ceu_quixada_noite.png" id="3_ceu"]
+[ext_resource type="Texture2D" path="res://assets/sidequest_quixada/chao_quixada_noite.png" id="4_chao"]
+[ext_resource type="Texture2D" path="res://assets/sidequest_quixada/ovni_disco.png" id="5_ovni"]
+[ext_resource type="Texture2D" path="res://assets/sidequest_quixada/cristal_luz_quixada.png" id="6_cristal"]
+[ext_resource type="Texture2D" path="res://assets/sidequest_quixada/rocha_abrigo_quixada.png" id="7_rocha"]
+[ext_resource type="PackedScene" uid="uid://digetqgrny5b8" path="res://cenas/Personagem_menino.tscn" id="8_player"]
+[ext_resource type="PackedScene" uid="uid://cgdmk0mjnhy40" path="res://cenas/options_menu.tscn" id="9_options"]
+[ext_resource type="FontFile" uid="uid://dhvxkpkoqfkpx" path="res://assets/fonts/RevMiniPixel.ttf" id="10_font"]
+[ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="11_musica"]
+
+[sub_resource type="Gradient" id="Gradient_luz"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.8, 1, 1, 1, 0.45, 0.9, 1, 0.45, 0.25, 0.7, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_luz"]
+gradient = SubResource("Gradient_luz")
+width = 160
+height = 160
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chao"]
+size = Vector2(3600, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_parede"]
+size = Vector2(60, 900)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feixe"]
+size = Vector2(118, 390)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_frag"]
+radius = 86.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_portal"]
+size = Vector2(170, 220)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+bg_color = Color(0.08, 0.09, 0.16, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.52, 0.88, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dica"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07, 0.1, 0.18, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.95, 0.88, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="SideQuestQuixada" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="IluminacaoNoite" type="CanvasModulate" parent="."]
+color = Color(0.76, 0.8, 0.94, 1)
+
+[node name="ParallaxQuixada" type="ParallaxBackground" parent="."]
+
+[node name="CamadaCeuNoite" type="ParallaxLayer" parent="ParallaxQuixada"]
+motion_scale = Vector2(0.18, 0)
+motion_mirroring = Vector2(1280, 0)
+
+[node name="SpriteCeu" type="Sprite2D" parent="ParallaxQuixada/CamadaCeuNoite"]
+texture_filter = 1
+position = Vector2(640, 260)
+texture = ExtResource("3_ceu")
+
+[node name="ChaoVisual" type="Node2D" parent="."]
+
+[node name="Chao1" type="Sprite2D" parent="ChaoVisual"]
+texture_filter = 1
+position = Vector2(640, 650)
+texture = ExtResource("4_chao")
+
+[node name="Chao2" type="Sprite2D" parent="ChaoVisual"]
+texture_filter = 1
+position = Vector2(1920, 650)
+texture = ExtResource("4_chao")
+
+[node name="Chao3" type="Sprite2D" parent="ChaoVisual"]
+texture_filter = 1
+position = Vector2(3200, 650)
+texture = ExtResource("4_chao")
+
+[node name="MonolitosDecoracao" type="Node2D" parent="."]
+
+[node name="Rocha1" type="Sprite2D" parent="MonolitosDecoracao"]
+texture_filter = 1
+position = Vector2(460, 505)
+texture = ExtResource("7_rocha")
+
+[node name="Rocha2" type="Sprite2D" parent="MonolitosDecoracao"]
+texture_filter = 1
+position = Vector2(1380, 505)
+texture = ExtResource("7_rocha")
+
+[node name="Rocha3" type="Sprite2D" parent="MonolitosDecoracao"]
+texture_filter = 1
+position = Vector2(2280, 505)
+texture = ExtResource("7_rocha")
+
+[node name="Rocha4" type="Sprite2D" parent="MonolitosDecoracao"]
+texture_filter = 1
+position = Vector2(3140, 495)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("7_rocha")
+
+[node name="ChaoColisao" type="StaticBody2D" parent="."]
+position = Vector2(1700, 594)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChaoColisao"]
+shape = SubResource("RectangleShape2D_chao")
+
+[node name="ParedeEsquerda" type="StaticBody2D" parent="."]
+position = Vector2(-20, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeEsquerda"]
+shape = SubResource("RectangleShape2D_parede")
+
+[node name="ParedeDireita" type="StaticBody2D" parent="."]
+position = Vector2(3390, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeDireita"]
+shape = SubResource("RectangleShape2D_parede")
+
+[node name="FragmentosEstelares" type="Node2D" parent="."]
+
+[node name="Frag1" type="Area2D" parent="FragmentosEstelares"]
+position = Vector2(960, 506)
+metadata/id_item = "quixada_frag_1"
+metadata/nome_item = "Fragmento Estelar da Galinha Choca"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FragmentosEstelares/Frag1"]
+shape = SubResource("CircleShape2D_frag")
+
+[node name="Sprite2D" type="Sprite2D" parent="FragmentosEstelares/Frag1"]
+texture_filter = 1
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_cristal")
+
+[node name="Luz" type="PointLight2D" parent="FragmentosEstelares/Frag1"]
+color = Color(0.55, 0.95, 1, 1)
+energy = 1.35
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 1.5
+
+[node name="Frag2" type="Area2D" parent="FragmentosEstelares"]
+position = Vector2(1860, 506)
+metadata/id_item = "quixada_frag_2"
+metadata/nome_item = "Cristal Luminoso do Açude Cedro"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FragmentosEstelares/Frag2"]
+shape = SubResource("CircleShape2D_frag")
+
+[node name="Sprite2D" type="Sprite2D" parent="FragmentosEstelares/Frag2"]
+texture_filter = 1
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_cristal")
+
+[node name="Luz" type="PointLight2D" parent="FragmentosEstelares/Frag2"]
+color = Color(0.55, 0.95, 1, 1)
+energy = 1.35
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 1.5
+
+[node name="Frag3" type="Area2D" parent="FragmentosEstelares"]
+position = Vector2(2720, 506)
+metadata/id_item = "quixada_frag_3"
+metadata/nome_item = "Eco das Luzes do Sertão"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FragmentosEstelares/Frag3"]
+shape = SubResource("CircleShape2D_frag")
+
+[node name="Sprite2D" type="Sprite2D" parent="FragmentosEstelares/Frag3"]
+texture_filter = 1
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("6_cristal")
+
+[node name="Luz" type="PointLight2D" parent="FragmentosEstelares/Frag3"]
+color = Color(0.55, 0.95, 1, 1)
+energy = 1.35
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 1.5
+
+[node name="AreaPortalQuixada" type="Area2D" parent="."]
+position = Vector2(3140, 480)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaPortalQuixada"]
+shape = SubResource("RectangleShape2D_portal")
+
+[node name="LuzPortalQuixada" type="PointLight2D" parent="AreaPortalQuixada"]
+color = Color(0.55, 1, 0.85, 1)
+energy = 0.55
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 2.2
+
+[node name="ParticulasPortalQuixada" type="CPUParticles2D" parent="AreaPortalQuixada"]
+emitting = false
+amount = 30
+lifetime = 1.8
+emission_shape = 3
+emission_rect_extents = Vector2(60, 85)
+direction = Vector2(0, -1)
+gravity = Vector2(0, -14)
+initial_velocity_min = 12.0
+initial_velocity_max = 26.0
+scale_amount_min = 2.5
+scale_amount_max = 4.5
+color = Color(0.62, 1, 0.9, 0.9)
+
+[node name="LabelPlacaPortal" type="Label" parent="AreaPortalQuixada"]
+offset_left = -105.0
+offset_top = -140.0
+offset_right = 105.0
+offset_bottom = -110.0
+theme_override_colors/font_color = Color(0.75, 1, 0.95, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("StyleBoxFlat_dica")
+text = "ABRIGO (0/3)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerQuixada" parent="." instance=ExtResource("8_player")]
+position = Vector2(210, 468)
+
+[node name="OvnisPatrulha" type="Node2D" parent="."]
+
+[node name="Ovni1" type="Node2D" parent="OvnisPatrulha"]
+position = Vector2(880, 178)
+script = ExtResource("2_ovni_script")
+limite_min_x = 520.0
+limite_max_x = 1320.0
+velocidade_patrulha = 175.0
+atraso_inicial_ciclo = 0.0
+
+[node name="FeixeVisual" type="Polygon2D" parent="OvnisPatrulha/Ovni1"]
+color = Color(0.45, 0.85, 1, 0.16)
+polygon = PackedVector2Array(-32, 34, 32, 34, 82, 410, -82, 410)
+
+[node name="AreaFeixe" type="Area2D" parent="OvnisPatrulha/Ovni1"]
+position = Vector2(0, 224)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OvnisPatrulha/Ovni1/AreaFeixe"]
+shape = SubResource("RectangleShape2D_feixe")
+
+[node name="SpriteOvni" type="Sprite2D" parent="OvnisPatrulha/Ovni1"]
+texture_filter = 1
+texture = ExtResource("5_ovni")
+
+[node name="LuzOvni" type="PointLight2D" parent="OvnisPatrulha/Ovni1"]
+position = Vector2(0, 16)
+color = Color(0.55, 0.9, 1, 1)
+energy = 1.1
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 2.1
+
+[node name="Ovni2" type="Node2D" parent="OvnisPatrulha"]
+position = Vector2(1820, 178)
+script = ExtResource("2_ovni_script")
+limite_min_x = 1420.0
+limite_max_x = 2240.0
+velocidade_patrulha = 195.0
+atraso_inicial_ciclo = 0.9
+
+[node name="FeixeVisual" type="Polygon2D" parent="OvnisPatrulha/Ovni2"]
+color = Color(0.45, 0.85, 1, 0.16)
+polygon = PackedVector2Array(-32, 34, 32, 34, 82, 410, -82, 410)
+
+[node name="AreaFeixe" type="Area2D" parent="OvnisPatrulha/Ovni2"]
+position = Vector2(0, 224)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OvnisPatrulha/Ovni2/AreaFeixe"]
+shape = SubResource("RectangleShape2D_feixe")
+
+[node name="SpriteOvni" type="Sprite2D" parent="OvnisPatrulha/Ovni2"]
+texture_filter = 1
+texture = ExtResource("5_ovni")
+
+[node name="LuzOvni" type="PointLight2D" parent="OvnisPatrulha/Ovni2"]
+position = Vector2(0, 16)
+color = Color(0.55, 0.9, 1, 1)
+energy = 1.1
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 2.1
+
+[node name="Ovni3" type="Node2D" parent="OvnisPatrulha"]
+position = Vector2(2660, 178)
+script = ExtResource("2_ovni_script")
+limite_min_x = 2320.0
+limite_max_x = 3000.0
+velocidade_patrulha = 215.0
+atraso_inicial_ciclo = 1.6
+
+[node name="FeixeVisual" type="Polygon2D" parent="OvnisPatrulha/Ovni3"]
+color = Color(0.45, 0.85, 1, 0.16)
+polygon = PackedVector2Array(-32, 34, 32, 34, 82, 410, -82, 410)
+
+[node name="AreaFeixe" type="Area2D" parent="OvnisPatrulha/Ovni3"]
+position = Vector2(0, 224)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OvnisPatrulha/Ovni3/AreaFeixe"]
+shape = SubResource("RectangleShape2D_feixe")
+
+[node name="SpriteOvni" type="Sprite2D" parent="OvnisPatrulha/Ovni3"]
+texture_filter = 1
+texture = ExtResource("5_ovni")
+
+[node name="LuzOvni" type="PointLight2D" parent="OvnisPatrulha/Ovni3"]
+position = Vector2(0, 16)
+color = Color(0.55, 0.9, 1, 1)
+energy = 1.1
+texture = SubResource("GradientTexture2D_luz")
+texture_scale = 2.1
+
+[node name="MusicaQuixada" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(1700, 384)
+stream = ExtResource("11_musica")
+volume_db = -3.0
+autoplay = true
+bus = &"musica"
+
+[node name="CanvasLayerHUD" type="CanvasLayer" parent="."]
+
+[node name="CardMissao" type="PanelContainer" parent="CanvasLayerHUD"]
+offset_left = 22.0
+offset_top = 16.0
+offset_right = 540.0
+offset_bottom = 114.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="VBox" type="VBoxContainer" parent="CanvasLayerHUD/CardMissao"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="LabelTitulo" type="Label" parent="CanvasLayerHUD/CardMissao/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.95, 1, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 15
+text = "MINI-GAME: AS LUZES DE QUIXADÁ (FUGA DOS OVNIS)"
+
+[node name="HBoxInfo" type="HBoxContainer" parent="CanvasLayerHUD/CardMissao/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LabelNomePlayer" type="Label" parent="CanvasLayerHUD/CardMissao/VBox/HBoxInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.88, 0.96, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 12
+text = "Viajante: Bento"
+
+[node name="LabelFragmentos" type="Label" parent="CanvasLayerHUD/CardMissao/VBox/HBoxInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 1, 0.9, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 12
+text = "Fragmentos Estelares: 0/3"
+
+[node name="LabelEnergia" type="Label" parent="CanvasLayerHUD/CardMissao/VBox/HBoxInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.45, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 12
+text = "Escudos: 3/3"
+
+[node name="LabelObjetivoAtual" type="Label" parent="CanvasLayerHUD/CardMissao/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.56, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 12
+text = "Objetivo: Fuja dos feixes dos OVNIs e colete 0/3 fragmentos com [ E ]"
+
+[node name="BotaoConfiguracoesHUD" type="Button" parent="CanvasLayerHUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -168.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 58.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.86, 0.96, 1, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_hud")
+text = "CONFIGURAÇÕES"
+
+[node name="CardObjetivoEntrada" type="PanelContainer" parent="CanvasLayerHUD"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -380.0
+offset_top = 128.0
+offset_right = 380.0
+offset_bottom = 224.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dica")
+
+[node name="VBoxObj" type="VBoxContainer" parent="CanvasLayerHUD/CardObjetivoEntrada"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LabelTituloObj" type="Label" parent="CanvasLayerHUD/CardObjetivoEntrada/VBoxObj"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.58, 0.96, 1, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 16
+text = "FUGINDO DOS OVNIS EM QUIXADÁ!"
+horizontal_alignment = 1
+
+[node name="LabelTextoObj" type="Label" parent="CanvasLayerHUD/CardObjetivoEntrada/VBoxObj"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 1, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 13
+text = "Corra pelos monólitos e desvie dos feixes de luz dos OVNIs acima de você! Quando o feixe piscar em amarelo, saia debaixo! Colete os 3 Fragmentos Estelares com [ E ] e chegue ao Abrigo Seguro."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LabelAvisoQuixada" type="Label" parent="CanvasLayerHUD"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -360.0
+offset_top = 124.0
+offset_right = 360.0
+offset_bottom = 178.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.86, 1, 0.96, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_dica")
+text = "Aviso"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ContainerDica" type="CenterContainer" parent="CanvasLayerHUD"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="LabelDicaInteracao" type="Label" parent="CanvasLayerHUD/ContainerDica"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 1, 0.95, 1)
+theme_override_fonts/font = ExtResource("10_font")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_dica")
+text = "[ E ] Coletar Fragmento"
+
+[node name="FadeTransicao" type="ColorRect" parent="CanvasLayerHUD"]
+visible = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.03, 0.06, 1)
+
+[node name="options_menu" parent="CanvasLayerHUD" instance=ExtResource("9_options")]
+visible = false
