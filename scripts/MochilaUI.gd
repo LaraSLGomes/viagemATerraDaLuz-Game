@@ -1,6 +1,6 @@
 extends CanvasLayer
-## Interface da Mochila (Inventário) e Diário Mágico com navegação híbrida (Mouse + WASD/Setas + Enter).
-## Abre e fecha com a tecla F durante a gameplay, pausando o movimento do jogador.
+## Interface da Mochila (Inventário) e Caderno/Diário Mágico estilo Minecraft Book & Quill.
+## Abre/fecha com F durante a gameplay, suporta Mouse + WASD/Setas + Enter e pausa o jogador enquanto aberta.
 
 const TOTAL_SLOTS: int = 12
 const COLUNAS_GRID: int = 4
@@ -13,8 +13,11 @@ const SOM_CONFIRMAR: AudioStream = preload("res://audios/ui/menu_confirmar.ogg")
 const FONTE_PIXEL: FontFile = preload("res://assets/fonts/RevMiniPixel.ttf")
 
 var _aberta: bool = false
-var _aba_diario_ativa: bool = false
+var _caderno_aberto: bool = false
+var _escrevendo_nota: bool = false
 var _slot_selecionado: int = 0
+var _pagina_hist_idx: int = 0
+var _pagina_nota_idx: int = 0
 var _botoes_slots: Array[Button] = []
 var _player_bloqueado_por_mim: Node = null
 var _sfx: AudioStreamPlayer
@@ -25,13 +28,10 @@ var _estilo_slot_vazio: StyleBoxFlat
 
 @onready var botao_hud_mochila: Button = find_child("BotaoHUDMochila", true, false) as Button
 @onready var painel_root: Control = find_child("PainelMochilaRoot", true, false) as Control
+@onready var center_mochila: Control = find_child("CenterMochila", true, false) as Control
 @onready var janela_pergaminho: Control = find_child("JanelaPergaminho", true, false) as Control
-
-@onready var btn_aba_mochila: Button = find_child("BtnAbaMochila", true, false) as Button
-@onready var btn_aba_diario: Button = find_child("BtnAbaDiario", true, false) as Button
 @onready var btn_fechar: Button = find_child("BtnFecharMochila", true, false) as Button
 
-@onready var conteudo_mochila: Control = find_child("ConteudoMochila", true, false) as Control
 @onready var grid_slots: GridContainer = find_child("GridSlots", true, false) as GridContainer
 @onready var icone_detalhe: TextureRect = find_child("IconeDetalhe", true, false) as TextureRect
 @onready var lbl_nome_detalhe: Label = find_child("LabelNomeDetalhe", true, false) as Label
@@ -39,16 +39,34 @@ var _estilo_slot_vazio: StyleBoxFlat
 @onready var rich_desc_detalhe: RichTextLabel = find_child("RichDescDetalhe", true, false) as RichTextLabel
 @onready var btn_acao_item: Button = find_child("BtnAcaoItem", true, false) as Button
 
-@onready var conteudo_diario: Control = find_child("ConteudoDiario", true, false) as Control
-@onready var lista_registros_historia: VBoxContainer = find_child("ListaRegistrosHistoria", true, false) as VBoxContainer
-@onready var lista_anotacoes_pessoais: VBoxContainer = find_child("ListaAnotacoesPessoais", true, false) as VBoxContainer
+# Caderno aberto estilo Minecraft
+@onready var painel_caderno: Control = find_child("PainelCadernoMinecraft", true, false) as Control
+@onready var livro_aberto: Control = find_child("LivroAberto", true, false) as Control
+@onready var lbl_num_pag_esq: Label = find_child("LabelNumPagEsq", true, false) as Label
+@onready var lbl_titulo_pag_esq: Label = find_child("LabelTituloPagEsq", true, false) as Label
+@onready var lbl_periodo_pag_esq: Label = find_child("LabelPeriodoPagEsq", true, false) as Label
+@onready var rich_texto_pag_esq: RichTextLabel = find_child("RichTextoPagEsq", true, false) as RichTextLabel
+@onready var btn_pag_hist_ant: Button = find_child("BtnPagHistAnt", true, false) as Button
+@onready var btn_pag_hist_prox: Button = find_child("BtnPagHistProx", true, false) as Button
+
+@onready var lbl_num_pag_dir: Label = find_child("LabelNumPagDir", true, false) as Label
+@onready var modo_leitura_nota: Control = find_child("ModoLeituraNota", true, false) as Control
+@onready var lbl_titulo_nota: Label = find_child("LabelTituloNotaAtual", true, false) as Label
+@onready var lbl_data_nota: Label = find_child("LabelDataNotaAtual", true, false) as Label
+@onready var rich_texto_nota: RichTextLabel = find_child("RichTextoNotaAtual", true, false) as RichTextLabel
+@onready var btn_pag_nota_ant: Button = find_child("BtnPagNotaAnt", true, false) as Button
+@onready var btn_pag_nota_prox: Button = find_child("BtnPagNotaProx", true, false) as Button
 @onready var btn_nova_anotacao: Button = find_child("BtnNovaAnotacao", true, false) as Button
-@onready var painel_editor_nota: Control = find_child("PainelEditorNota", true, false) as Control
+
+@onready var modo_escrita_nota: Control = find_child("ModoEscritaNota", true, false) as Control
 @onready var edit_titulo_nota: LineEdit = find_child("EditTituloNota", true, false) as LineEdit
 @onready var edit_texto_nota: TextEdit = find_child("EditTextoNota", true, false) as TextEdit
 @onready var btn_salvar_nota: Button = find_child("BtnSalvarNota", true, false) as Button
 @onready var btn_cancelar_nota: Button = find_child("BtnCancelarNota", true, false) as Button
+
 @onready var lbl_status_diario: Label = find_child("LabelStatusDiario", true, false) as Label
+@onready var btn_voltar_mochila: Button = find_child("BtnVoltarMochila", true, false) as Button
+@onready var btn_fechar_caderno: Button = find_child("BtnFecharCaderno", true, false) as Button
 
 
 func _ready() -> void:
@@ -62,34 +80,47 @@ func _ready() -> void:
 
 	if is_instance_valid(painel_root):
 		painel_root.visible = false
-	if is_instance_valid(painel_editor_nota):
-		painel_editor_nota.visible = false
+	if is_instance_valid(painel_caderno):
+		painel_caderno.visible = false
+	if is_instance_valid(modo_escrita_nota):
+		modo_escrita_nota.visible = false
 	if is_instance_valid(lbl_status_diario):
 		lbl_status_diario.visible = false
 
 	if is_instance_valid(botao_hud_mochila):
 		botao_hud_mochila.pressed.connect(func() -> void: alternar())
-	if is_instance_valid(btn_aba_mochila):
-		btn_aba_mochila.pressed.connect(func() -> void: _mostrar_aba(false))
-	if is_instance_valid(btn_aba_diario):
-		btn_aba_diario.pressed.connect(func() -> void: _mostrar_aba(true))
 	if is_instance_valid(btn_fechar):
 		btn_fechar.pressed.connect(fechar)
 	if is_instance_valid(btn_acao_item):
 		btn_acao_item.pressed.connect(_on_acao_item_pressed)
+
+	if is_instance_valid(btn_pag_hist_ant):
+		btn_pag_hist_ant.pressed.connect(func() -> void: _mudar_pagina_historia(-1))
+	if is_instance_valid(btn_pag_hist_prox):
+		btn_pag_hist_prox.pressed.connect(func() -> void: _mudar_pagina_historia(1))
+	if is_instance_valid(btn_pag_nota_ant):
+		btn_pag_nota_ant.pressed.connect(func() -> void: _mudar_pagina_nota(-1))
+	if is_instance_valid(btn_pag_nota_prox):
+		btn_pag_nota_prox.pressed.connect(func() -> void: _mudar_pagina_nota(1))
+
 	if is_instance_valid(btn_nova_anotacao):
-		btn_nova_anotacao.pressed.connect(_abrir_editor_nota)
+		btn_nova_anotacao.pressed.connect(_abrir_escrita_na_pagina)
 	if is_instance_valid(btn_salvar_nota):
 		btn_salvar_nota.pressed.connect(_on_salvar_nota_pressed)
 	if is_instance_valid(btn_cancelar_nota):
-		btn_cancelar_nota.pressed.connect(_fechar_editor_nota)
+		btn_cancelar_nota.pressed.connect(_fechar_escrita_na_pagina)
+
+	if is_instance_valid(btn_voltar_mochila):
+		btn_voltar_mochila.pressed.connect(_voltar_para_mochila)
+	if is_instance_valid(btn_fechar_caderno):
+		btn_fechar_caderno.pressed.connect(fechar)
 
 	var inv: Node = get_node_or_null("/root/InventoryManager")
 	if is_instance_valid(inv):
 		if inv.has_signal("inventario_atualizado"):
 			inv.connect("inventario_atualizado", _atualizar_grade_e_detalhes)
 		if inv.has_signal("diario_atualizado"):
-			inv.connect("diario_atualizado", _atualizar_diario)
+			inv.connect("diario_atualizado", _atualizar_paginas_caderno)
 
 
 func _process(_delta: float) -> void:
@@ -104,10 +135,10 @@ func _input(event: InputEvent) -> void:
 	if not _cena_permite_mochila():
 		return
 
-	var digitando_nota: bool = _esta_digitando_texto()
+	var digitando: bool = _esta_digitando_texto()
 
-	# Tecla F abre/fecha a Mochila (respeitando digitação em LineEdit/TextEdit)
-	if not digitando_nota and event is InputEventKey and event.is_pressed() and not event.is_echo():
+	# Tecla F abre/fecha a mochila (sem interromper digitação nas páginas do caderno)
+	if not digitando and event is InputEventKey and event.is_pressed() and not event.is_echo():
 		var k: InputEventKey = event as InputEventKey
 		var pressionou_f: bool = (k.keycode == KEY_F or k.physical_keycode == KEY_F) or (InputMap.has_action("abrir_mochila") and event.is_action_pressed("abrir_mochila"))
 		if pressionou_f:
@@ -120,19 +151,28 @@ func _input(event: InputEvent) -> void:
 	if not _aberta:
 		return
 
-	# ESC fecha o editor de nota ou a mochila sem abrir o menu de opções por trás
 	if event.is_action_pressed("ui_cancel"):
-		if is_instance_valid(painel_editor_nota) and painel_editor_nota.visible:
-			_fechar_editor_nota()
+		if _escrevendo_nota:
+			_fechar_escrita_na_pagina()
+		elif _caderno_aberto:
+			_voltar_para_mochila()
 		else:
 			fechar()
 		get_viewport().set_input_as_handled()
 		return
 
-	# Navegação WASD complementar às setas (ui_left/right/up/down) quando não estiver digitando texto
-	if not digitando_nota and event is InputEventKey and event.is_pressed() and not event.is_echo():
+	if not digitando and event is InputEventKey and event.is_pressed() and not event.is_echo():
 		var key_ev: InputEventKey = event as InputEventKey
-		if not _aba_diario_ativa:
+		if _caderno_aberto:
+			# No caderno aberto, A/← e D/→ viram as páginas do livro!
+			if key_ev.keycode == KEY_A or key_ev.physical_keycode == KEY_A or key_ev.keycode == KEY_LEFT:
+				_mudar_pagina_historia(-1)
+				get_viewport().set_input_as_handled()
+			elif key_ev.keycode == KEY_D or key_ev.physical_keycode == KEY_D or key_ev.keycode == KEY_RIGHT:
+				_mudar_pagina_historia(1)
+				get_viewport().set_input_as_handled()
+		else:
+			# Na mochila, WASD navega pela grade de slots
 			if key_ev.keycode == KEY_D or key_ev.physical_keycode == KEY_D:
 				_mover_foco_grid(1, 0)
 				get_viewport().set_input_as_handled()
@@ -158,25 +198,35 @@ func alternar() -> void:
 		abrir(false)
 
 
-func abrir(ir_para_diario: bool = false) -> void:
+func abrir(ir_direto_caderno: bool = false) -> void:
 	if _aberta or not _cena_permite_mochila():
 		return
 	_aberta = true
 	_bloquear_jogador(true)
 	_atualizar_grade_e_detalhes()
-	_atualizar_diario()
-	_mostrar_aba(ir_para_diario, false)
+	_atualizar_paginas_caderno()
 
 	if is_instance_valid(painel_root):
 		painel_root.visible = true
 		painel_root.modulate.a = 0.0
+		var tw: Tween = create_tween()
+		tw.tween_property(painel_root, "modulate:a", 1.0, 0.16)
+
+	if ir_direto_caderno:
+		_abrir_caderno_minecraft(false)
+	else:
+		_caderno_aberto = false
+		_escrevendo_nota = false
+		if is_instance_valid(center_mochila):
+			center_mochila.visible = true
+		if is_instance_valid(painel_caderno):
+			painel_caderno.visible = false
 		if is_instance_valid(janela_pergaminho):
 			janela_pergaminho.scale = Vector2(0.94, 0.94)
 			janela_pergaminho.pivot_offset = janela_pergaminho.size * 0.5
-		var tw: Tween = create_tween().set_parallel(true)
-		tw.tween_property(painel_root, "modulate:a", 1.0, 0.18).set_trans(Tween.TRANS_SINE)
-		if is_instance_valid(janela_pergaminho):
-			tw.tween_property(janela_pergaminho, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			var tw_j: Tween = create_tween()
+			tw_j.tween_property(janela_pergaminho, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		_focar_slot(_slot_selecionado)
 
 	_tocar_sfx(SOM_ABRIR)
 	_notificar_manager(true)
@@ -186,44 +236,66 @@ func fechar(imediato: bool = false) -> void:
 	if not _aberta:
 		return
 	_aberta = false
-	_fechar_editor_nota()
+	_caderno_aberto = false
+	_escrevendo_nota = false
+	_fechar_escrita_na_pagina(false)
 	_bloquear_jogador(false)
 	_notificar_manager(false)
 
 	if not is_instance_valid(painel_root):
 		return
-
 	if imediato:
 		painel_root.visible = false
 		return
 
 	_tocar_sfx(SOM_FECHAR)
 	var tw: Tween = create_tween()
-	tw.tween_property(painel_root, "modulate:a", 0.0, 0.15)
-	tw.tween_callback(func() -> void: painel_root.visible = false)
+	tw.tween_property(painel_root, "modulate:a", 0.0, 0.14)
+	tw.tween_callback(func() -> void:
+		painel_root.visible = false
+		if is_instance_valid(painel_caderno):
+			painel_caderno.visible = false
+		if is_instance_valid(center_mochila):
+			center_mochila.visible = true
+	)
 
 
-func _mostrar_aba(diario: bool, tocar_som: bool = true) -> void:
-	_aba_diario_ativa = diario
+func _abrir_caderno_minecraft(tocar_som: bool = true) -> void:
+	_caderno_aberto = true
+	_escrevendo_nota = false
 	if tocar_som:
-		_tocar_sfx(SOM_VIRAR_PAGINA)
+		_tocar_sfx(SOM_ABRIR)
+	if is_instance_valid(center_mochila):
+		center_mochila.visible = false
+	if is_instance_valid(painel_caderno):
+		painel_caderno.visible = true
+	if is_instance_valid(modo_leitura_nota):
+		modo_leitura_nota.visible = true
+	if is_instance_valid(modo_escrita_nota):
+		modo_escrita_nota.visible = false
 
-	if is_instance_valid(conteudo_mochila):
-		conteudo_mochila.visible = not diario
-	if is_instance_valid(conteudo_diario):
-		conteudo_diario.visible = diario
+	_atualizar_paginas_caderno()
 
-	if is_instance_valid(btn_aba_mochila) and is_instance_valid(btn_aba_diario):
-		btn_aba_mochila.modulate = Color(0.8, 0.78, 0.74, 1.0) if diario else Color(1.16, 1.1, 0.96, 1.0)
-		btn_aba_diario.modulate = Color(1.16, 1.1, 0.96, 1.0) if diario else Color(0.8, 0.78, 0.74, 1.0)
+	if is_instance_valid(livro_aberto):
+		livro_aberto.scale = Vector2(0.88, 0.88)
+		livro_aberto.pivot_offset = livro_aberto.size * 0.5
+		var tw: Tween = create_tween()
+		tw.tween_property(livro_aberto, "scale", Vector2.ONE, 0.24).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
-	if diario:
-		_atualizar_diario()
-		if is_instance_valid(btn_nova_anotacao):
-			btn_nova_anotacao.grab_focus()
-	else:
-		_atualizar_grade_e_detalhes()
-		_focar_slot(_slot_selecionado)
+	if is_instance_valid(btn_nova_anotacao):
+		btn_nova_anotacao.grab_focus()
+
+
+func _voltar_para_mochila() -> void:
+	_tocar_sfx(SOM_FECHAR)
+	_caderno_aberto = false
+	_escrevendo_nota = false
+	if is_instance_valid(painel_caderno):
+		painel_caderno.visible = false
+	if is_instance_valid(center_mochila):
+		center_mochila.visible = true
+	_atualizar_grade_e_detalhes()
+	_focar_slot(_slot_selecionado)
 
 
 func _criar_estilos_slots() -> void:
@@ -277,7 +349,7 @@ func _construir_grade_slots() -> void:
 
 		btn.focus_entered.connect(_on_slot_focado.bind(idx))
 		btn.mouse_entered.connect(func() -> void:
-			if _aberta and not _aba_diario_ativa:
+			if _aberta and not _caderno_aberto:
 				btn.grab_focus()
 		)
 		btn.pressed.connect(_on_slot_acionado.bind(idx))
@@ -285,7 +357,6 @@ func _construir_grade_slots() -> void:
 		grid_slots.add_child(btn)
 		_botoes_slots.append(btn)
 
-	# Conecta vizinhos explícitos para navegação 100% fluida por setas/teclado
 	for i: int in range(TOTAL_SLOTS):
 		var b: Button = _botoes_slots[i]
 		var col: int = i % COLUNAS_GRID
@@ -298,8 +369,8 @@ func _construir_grade_slots() -> void:
 			b.focus_neighbor_right = b.get_path_to(btn_acao_item)
 		if lin > 0:
 			b.focus_neighbor_top = b.get_path_to(_botoes_slots[i - COLUNAS_GRID])
-		elif is_instance_valid(btn_aba_mochila):
-			b.focus_neighbor_top = b.get_path_to(btn_aba_mochila)
+		elif is_instance_valid(btn_fechar):
+			b.focus_neighbor_top = b.get_path_to(btn_fechar)
 		if i + COLUNAS_GRID < TOTAL_SLOTS:
 			b.focus_neighbor_bottom = b.get_path_to(_botoes_slots[i + COLUNAS_GRID])
 
@@ -348,7 +419,7 @@ func _atualizar_grade_e_detalhes() -> void:
 
 func _on_slot_focado(idx: int) -> void:
 	_slot_selecionado = idx
-	if _aberta:
+	if _aberta and not _caderno_aberto:
 		_tocar_sfx(SOM_NAVEGAR)
 	_exibir_detalhes_slot(idx)
 
@@ -360,7 +431,7 @@ func _on_slot_acionado(idx: int) -> void:
 	if idx < itens.size() and itens[idx] is Dictionary:
 		var item: Dictionary = itens[idx] as Dictionary
 		if str(item.get("id", "")) == "diario_magico":
-			_mostrar_aba(true)
+			_abrir_caderno_minecraft(true)
 			return
 		_tocar_sfx(SOM_CONFIRMAR)
 		if is_instance_valid(rich_desc_detalhe):
@@ -391,7 +462,7 @@ func _exibir_detalhes_slot(idx: int) -> void:
 		if is_instance_valid(btn_acao_item):
 			var eh_diario: bool = str(item.get("id", "")) == "diario_magico"
 			btn_acao_item.visible = true
-			btn_acao_item.text = "ABRIR DIÁRIO [Enter]" if eh_diario else "EXAMINAR ITEM [Enter]"
+			btn_acao_item.text = "ABRIR CADERNO [Enter]" if eh_diario else "EXAMINAR ITEM [Enter]"
 	else:
 		if is_instance_valid(icone_detalhe):
 			icone_detalhe.texture = null
@@ -399,103 +470,105 @@ func _exibir_detalhes_slot(idx: int) -> void:
 		if is_instance_valid(lbl_nome_detalhe):
 			lbl_nome_detalhe.text = "Espaço Vazio"
 		if is_instance_valid(lbl_categoria_detalhe):
-			lbl_categoria_detalhe.text = "Mochila do Estudante"
+			lbl_categoria_detalhe.text = "Mochila do Viajante"
 		if is_instance_valid(rich_desc_detalhe):
-			rich_desc_detalhe.text = "Explore os quadros do Museu e as fases históricas do Ceará para coletar artefatos, pistas e fragmentos para sua mochila."
+			rich_desc_detalhe.text = "Explore os quadros do Museu e as fases históricas do Ceará para guardar artefatos, pistas e fragmentos nesta mochila."
 		if is_instance_valid(btn_acao_item):
 			btn_acao_item.visible = false
 
 
-func _atualizar_diario() -> void:
+# ============================================================================
+# LÓGICA DO CADERNO ABERTO ESTILO MINECRAFT (BOOK & QUILL)
+# ============================================================================
+func _atualizar_paginas_caderno() -> void:
 	var inv: Node = get_node_or_null("/root/InventoryManager")
 	if not is_instance_valid(inv):
 		return
 
-	# 1. Registros históricos (prólogo + fases concluídas + quadros examinados)
-	if is_instance_valid(lista_registros_historia):
-		for c: Node in lista_registros_historia.get_children():
-			c.queue_free()
-		var entradas: Array = inv.call("obter_entradas_diario") if inv.has_method("obter_entradas_diario") else []
-		for e in entradas:
-			if e is Dictionary:
-				lista_registros_historia.add_child(_criar_card_diario(
-					str((e as Dictionary).get("titulo", "Descoberta")),
-					str((e as Dictionary).get("periodo", "Ceará")),
-					str((e as Dictionary).get("texto", "")),
-					Color(0.28, 0.19, 0.11, 0.85)
-				))
+	# Página esquerda: Registros Históricos paginados
+	var entradas: Array = inv.call("obter_entradas_diario") if inv.has_method("obter_entradas_diario") else []
+	var total_hist: int = maxi(1, entradas.size())
+	_pagina_hist_idx = clampi(_pagina_hist_idx, 0, total_hist - 1)
 
-	# 2. Anotações pessoais do personagem
-	if is_instance_valid(lista_anotacoes_pessoais):
-		for c: Node in lista_anotacoes_pessoais.get_children():
-			c.queue_free()
-		var notas: Array = inv.call("obter_anotacoes_pessoais") if inv.has_method("obter_anotacoes_pessoais") else []
-		if notas.is_empty():
-			var vazio: Label = Label.new()
-			vazio.text = "Nenhuma anotação pessoal ainda.\nClique em '+ REGISTRAR ANOTAÇÃO' para escrever suas reflexões!"
-			vazio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			vazio.add_theme_font_override("font", FONTE_PIXEL)
-			vazio.add_theme_font_size_override("font_size", 13)
-			vazio.add_theme_color_override("font_color", Color(0.45, 0.32, 0.2, 0.85))
-			lista_anotacoes_pessoais.add_child(vazio)
-		else:
-			for n in notas:
-				if n is Dictionary:
-					lista_anotacoes_pessoais.add_child(_criar_card_diario(
-						str((n as Dictionary).get("titulo", "Minha Anotação")),
-						"Anotado em %s" % str((n as Dictionary).get("data", "")),
-						str((n as Dictionary).get("texto", "")),
-						Color(0.22, 0.3, 0.18, 0.88)
-					))
+	if is_instance_valid(lbl_num_pag_esq):
+		lbl_num_pag_esq.text = "Pág. %d de %d" % [_pagina_hist_idx + 1, total_hist]
 
+	if _pagina_hist_idx < entradas.size() and entradas[_pagina_hist_idx] is Dictionary:
+		var e: Dictionary = entradas[_pagina_hist_idx] as Dictionary
+		if is_instance_valid(lbl_titulo_pag_esq):
+			lbl_titulo_pag_esq.text = str(e.get("titulo", "Descoberta"))
+		if is_instance_valid(lbl_periodo_pag_esq):
+			lbl_periodo_pag_esq.text = str(e.get("periodo", "Ceará"))
+		if is_instance_valid(rich_texto_pag_esq):
+			rich_texto_pag_esq.text = str(e.get("texto", ""))
 
-func _criar_card_diario(titulo: String, subtitulo: String, corpo: String, cor_fundo: Color) -> PanelContainer:
-	var card: PanelContainer = PanelContainer.new()
-	var sb: StyleBoxFlat = StyleBoxFlat.new()
-	sb.bg_color = cor_fundo
-	sb.set_border_width_all(2)
-	sb.border_color = Color(0.82, 0.68, 0.42, 0.85)
-	sb.set_corner_radius_all(6)
-	sb.content_margin_left = 12.0
-	sb.content_margin_right = 12.0
-	sb.content_margin_top = 8.0
-	sb.content_margin_bottom = 8.0
-	card.add_theme_stylebox_override("panel", sb)
+	if is_instance_valid(btn_pag_hist_ant):
+		btn_pag_hist_ant.disabled = _pagina_hist_idx <= 0
+	if is_instance_valid(btn_pag_hist_prox):
+		btn_pag_hist_prox.disabled = _pagina_hist_idx >= entradas.size() - 1
 
-	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 4)
-	card.add_child(vbox)
-
-	var l_tit: Label = Label.new()
-	l_tit.text = titulo
-	l_tit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l_tit.add_theme_font_override("font", FONTE_PIXEL)
-	l_tit.add_theme_font_size_override("font_size", 15)
-	l_tit.add_theme_color_override("font_color", Color(1.0, 0.88, 0.52, 1.0))
-	vbox.add_child(l_tit)
-
-	var l_sub: Label = Label.new()
-	l_sub.text = subtitulo
-	l_sub.add_theme_font_override("font", FONTE_PIXEL)
-	l_sub.add_theme_font_size_override("font_size", 11)
-	l_sub.add_theme_color_override("font_color", Color(0.85, 0.78, 0.64, 0.9))
-	vbox.add_child(l_sub)
-
-	var l_txt: Label = Label.new()
-	l_txt.text = corpo
-	l_txt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l_txt.add_theme_font_override("font", FONTE_PIXEL)
-	l_txt.add_theme_font_size_override("font_size", 13)
-	l_txt.add_theme_color_override("font_color", Color(0.96, 0.93, 0.86, 1.0))
-	vbox.add_child(l_txt)
-
-	return card
+	# Página direita: Anotações Pessoais paginadas
+	var notas: Array = inv.call("obter_anotacoes_pessoais") if inv.has_method("obter_anotacoes_pessoais") else []
+	if notas.is_empty():
+		_pagina_nota_idx = 0
+		if is_instance_valid(lbl_num_pag_dir):
+			lbl_num_pag_dir.text = "Nova Página" if _escrevendo_nota else "0 notas"
+		if is_instance_valid(lbl_titulo_nota):
+			lbl_titulo_nota.text = "Página em Branco"
+		if is_instance_valid(lbl_data_nota):
+			lbl_data_nota.text = ""
+		if is_instance_valid(rich_texto_nota):
+			rich_texto_nota.text = "Esta página do seu caderno ainda está em branco.\n\nClique em 'Escrever Página' abaixo para anotar suas descobertas e reflexões sobre o Ceará!"
+		if is_instance_valid(btn_pag_nota_ant):
+			btn_pag_nota_ant.disabled = true
+		if is_instance_valid(btn_pag_nota_prox):
+			btn_pag_nota_prox.disabled = true
+	else:
+		_pagina_nota_idx = clampi(_pagina_nota_idx, 0, notas.size() - 1)
+		var nota: Dictionary = notas[_pagina_nota_idx] as Dictionary
+		if is_instance_valid(lbl_num_pag_dir):
+			lbl_num_pag_dir.text = "Nova Página" if _escrevendo_nota else ("Nota %d de %d" % [_pagina_nota_idx + 1, notas.size()])
+		if is_instance_valid(lbl_titulo_nota):
+			lbl_titulo_nota.text = str(nota.get("titulo", "Minha Anotação"))
+		if is_instance_valid(lbl_data_nota):
+			lbl_data_nota.text = "Registrado em %s" % str(nota.get("data", ""))
+		if is_instance_valid(rich_texto_nota):
+			rich_texto_nota.text = str(nota.get("texto", ""))
+		if is_instance_valid(btn_pag_nota_ant):
+			btn_pag_nota_ant.disabled = _pagina_nota_idx <= 0
+		if is_instance_valid(btn_pag_nota_prox):
+			btn_pag_nota_prox.disabled = _pagina_nota_idx >= notas.size() - 1
 
 
-func _abrir_editor_nota() -> void:
-	_tocar_sfx(SOM_CONFIRMAR)
-	if is_instance_valid(painel_editor_nota):
-		painel_editor_nota.visible = true
+func _mudar_pagina_historia(delta_pag: int) -> void:
+	var inv: Node = get_node_or_null("/root/InventoryManager")
+	var entradas: Array = inv.call("obter_entradas_diario") if is_instance_valid(inv) and inv.has_method("obter_entradas_diario") else []
+	var novo: int = clampi(_pagina_hist_idx + delta_pag, 0, maxi(0, entradas.size() - 1))
+	if novo != _pagina_hist_idx:
+		_pagina_hist_idx = novo
+		_tocar_sfx(SOM_VIRAR_PAGINA)
+		_atualizar_paginas_caderno()
+
+
+func _mudar_pagina_nota(delta_pag: int) -> void:
+	var inv: Node = get_node_or_null("/root/InventoryManager")
+	var notas: Array = inv.call("obter_anotacoes_pessoais") if is_instance_valid(inv) and inv.has_method("obter_anotacoes_pessoais") else []
+	var novo: int = clampi(_pagina_nota_idx + delta_pag, 0, maxi(0, notas.size() - 1))
+	if novo != _pagina_nota_idx:
+		_pagina_nota_idx = novo
+		_tocar_sfx(SOM_VIRAR_PAGINA)
+		_atualizar_paginas_caderno()
+
+
+func _abrir_escrita_na_pagina() -> void:
+	_escrevendo_nota = true
+	_tocar_sfx(SOM_VIRAR_PAGINA)
+	if is_instance_valid(modo_leitura_nota):
+		modo_leitura_nota.visible = false
+	if is_instance_valid(modo_escrita_nota):
+		modo_escrita_nota.visible = true
+	if is_instance_valid(lbl_num_pag_dir):
+		lbl_num_pag_dir.text = "Escrevendo..."
 	if is_instance_valid(edit_titulo_nota):
 		edit_titulo_nota.text = ""
 		edit_titulo_nota.grab_focus()
@@ -503,10 +576,14 @@ func _abrir_editor_nota() -> void:
 		edit_texto_nota.text = ""
 
 
-func _fechar_editor_nota() -> void:
-	if is_instance_valid(painel_editor_nota):
-		painel_editor_nota.visible = false
-	if _aberta and _aba_diario_ativa and is_instance_valid(btn_nova_anotacao):
+func _fechar_escrita_na_pagina(devolver_foco: bool = true) -> void:
+	_escrevendo_nota = false
+	if is_instance_valid(modo_escrita_nota):
+		modo_escrita_nota.visible = false
+	if is_instance_valid(modo_leitura_nota):
+		modo_leitura_nota.visible = true
+	_atualizar_paginas_caderno()
+	if devolver_foco and _aberta and _caderno_aberto and is_instance_valid(btn_nova_anotacao):
 		btn_nova_anotacao.grab_focus()
 
 
@@ -514,17 +591,18 @@ func _on_salvar_nota_pressed() -> void:
 	var titulo: String = edit_titulo_nota.text if is_instance_valid(edit_titulo_nota) else ""
 	var texto: String = edit_texto_nota.text if is_instance_valid(edit_texto_nota) else ""
 	if texto.strip_edges() == "":
-		_mostrar_status_diario("Escreva uma reflexão antes de salvar!", Color(1.0, 0.65, 0.5, 1.0))
+		_mostrar_status_diario("Escreva algo na página antes de assinar!", Color(1.0, 0.72, 0.52, 1.0))
 		return
 
 	var inv: Node = get_node_or_null("/root/InventoryManager")
 	if is_instance_valid(inv) and inv.has_method("adicionar_anotacao_pessoal"):
 		inv.call("adicionar_anotacao_pessoal", titulo, texto)
+		var notas: Array = inv.call("obter_anotacoes_pessoais") if inv.has_method("obter_anotacoes_pessoais") else []
+		_pagina_nota_idx = maxi(0, notas.size() - 1)
 
 	_tocar_sfx(SOM_CONFIRMAR)
-	_fechar_editor_nota()
-	_atualizar_diario()
-	_mostrar_status_diario("Anotação registrada no Diário Mágico!", Color(0.62, 0.98, 0.65, 1.0))
+	_fechar_escrita_na_pagina(true)
+	_mostrar_status_diario("Página assinada e guardada no Diário Mágico!", Color(0.68, 1.0, 0.7, 1.0))
 
 
 func _mostrar_status_diario(msg: String, cor: Color) -> void:
