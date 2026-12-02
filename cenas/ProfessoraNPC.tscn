@@ -1,8 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://c7m5p2q0w8k4y"]
+[gd_scene format=3 uid="uid://c7m5p2q0w8k4y"]
 
-[ext_resource type="Texture2D" uid="uid://cj7w4x8f2y1q" path="res://assets/Personagens/professora/professora_idle.png" id="1_idle"]
-[ext_resource type="Texture2D" uid="uid://d3a4b5c6d7e8" path="res://assets/Personagens/professora/professora_falar_0.png" id="2_falar0"]
-[ext_resource type="Texture2D" uid="uid://e5f6a7b8c9d0" path="res://assets/Personagens/professora/professora_falar_1.png" id="3_falar1"]
+[ext_resource type="Texture2D" uid="uid://3r2r75gcla5g" path="res://assets/Personagens/professora/professora_idle.png" id="1_idle"]
+[ext_resource type="Texture2D" uid="uid://djbmyqovai2g" path="res://assets/Personagens/professora/professora_falar_0.png" id="2_falar0"]
+[ext_resource type="Texture2D" uid="uid://d2wnola17nyvd" path="res://assets/Personagens/professora/professora_falar_1.png" id="3_falar1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_professora"]
 animations = [{
@@ -13,7 +13,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_falar1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"falar",
 "speed": 4.0
 }, {
@@ -21,7 +21,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("1_idle")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 5.0
 }]
@@ -30,13 +30,13 @@ animations = [{
 radius = 35.0
 height = 200.0
 
-[node name="ProfessoraNPC" type="Node2D"]
+[node name="ProfessoraNPC" type="Node2D" unique_id=921698160]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1542534534]
 collision_layer = 0
 collision_mask = 0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1195823805]
 position = Vector2(0, -145)
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_professora")
@@ -44,7 +44,7 @@ animation = &"idle"
 autoplay = "idle"
 flip_h = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2046210065]
 position = Vector2(0, -145)
 shape = SubResource("CapsuleShape2D_professora")
 disabled = true

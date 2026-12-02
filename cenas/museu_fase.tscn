@@ -1,36 +1,35 @@
 [gd_scene format=3 uid="uid://df7a0k3m5p8q2"]
 
 [ext_resource type="Script" uid="uid://m4ra5rkkd3tt" path="res://scripts/museu_fase.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/cenario_museu/museu_galeria_limpa.png" id="2_bg_museu"]
+[ext_resource type="Texture2D" uid="uid://cjeum50gp372g" path="res://assets/cenario_museu/museu_galeria_limpa.png" id="2_bg_museu"]
 [ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="3_music"]
 [ext_resource type="PackedScene" uid="uid://digetqgrny5b8" path="res://cenas/Personagem_menino.tscn" id="4_player_menino"]
-[ext_resource type="PackedScene" uid="uid://bswhkus2fyogo" path="res://cenas/Personagem_menina.tscn" id="4_player_menina"]
 [ext_resource type="PackedScene" uid="uid://cgdmk0mjnhy40" path="res://options_menu.tscn" id="5_options"]
 [ext_resource type="FontFile" uid="uid://dhvxkpkoqfkpx" path="res://assets/fonts/RevMiniPixel.ttf" id="6_font"]
 [ext_resource type="Script" uid="uid://beumkl1jrtpmh" path="res://scripts/DialogoProfessora.gd" id="7_dialogo"]
 [ext_resource type="PackedScene" uid="uid://c7m5p2q0w8k4y" path="res://cenas/ProfessoraNPC.tscn" id="8_professora"]
 [ext_resource type="Texture2D" uid="uid://bkcv3cy3bwqcv" path="res://assets/manual.jpg" id="9_2pyqi"]
 [ext_resource type="PackedScene" uid="uid://bquadrohist01" path="res://cenas/QuadroHistorico.tscn" id="10_quadro"]
-[ext_resource type="PackedScene" uid="uid://bestudantefig01" path="res://cenas/EstudanteFigurante.tscn" id="11_estudante"]
-[ext_resource type="Texture2D" path="res://assets/quadros/parede_obra_1.png" id="12_tex_dragao"]
-[ext_resource type="Texture2D" path="res://assets/quadros/parede_obra_2.png" id="13_tex_greve"]
-[ext_resource type="Texture2D" path="res://assets/quadros/parede_obra_3.png" id="14_tex_redencao"]
-[ext_resource type="Texture2D" path="res://assets/quadros/parede_obra_4.png" id="15_tex_alforria"]
-[ext_resource type="Texture2D" path="res://assets/quadros/hd_obra_1.png" id="16_hd_obra1"]
-[ext_resource type="Texture2D" path="res://assets/quadros/hd_obra_2.png" id="17_hd_obra2"]
-[ext_resource type="Texture2D" path="res://assets/quadros/hd_obra_3.png" id="18_hd_obra3"]
-[ext_resource type="Texture2D" path="res://assets/quadros/hd_obra_4.png" id="19_hd_obra4"]
-[ext_resource type="Texture2D" path="res://assets/quadros/parede_cariri.png" id="20_tex_cariri"]
-[ext_resource type="Texture2D" path="res://assets/quadros/hd_cariri.png" id="21_hd_cariri"]
-[ext_resource type="Texture2D" path="res://assets/quadros/parede_patu.png" id="22_tex_patu"]
-[ext_resource type="Texture2D" path="res://assets/quadros/hd_patu.png" id="23_hd_patu"]
-[ext_resource type="PackedScene" uid="uid://bexpositormini01" path="res://cenas/ExpositorMinigame.tscn" id="24_expositor"]
-[ext_resource type="Texture2D" path="res://assets/expositor_minigame/pedestal_iracema.png" id="25_pedestal_iracema"]
-[ext_resource type="Texture2D" path="res://assets/expositor_minigame/hd_iracema_livro.png" id="26_hd_iracema_livro"]
-[ext_resource type="Texture2D" path="res://assets/expositor_minigame/vitrine_quixada.png" id="27_vitrine_quixada"]
-[ext_resource type="Texture2D" path="res://assets/expositor_minigame/hd_quixada_monolitos.png" id="28_hd_quixada"]
-[ext_resource type="Texture2D" path="res://assets/ui_mochila/diario_magico.png" id="29_diario_icone"]
-[ext_resource type="AudioStream" path="res://audios/sounds/ambiente_pessoas.mp3" id="16_amb_pessoas"]
+[ext_resource type="PackedScene" uid="uid://mkcbi7yxxq4s" path="res://cenas/EstudanteFigurante.tscn" id="11_estudante"]
+[ext_resource type="Texture2D" uid="uid://dl8lblmv8sml3" path="res://assets/quadros/parede_obra_1.png" id="12_tex_dragao"]
+[ext_resource type="Texture2D" uid="uid://3hl0xi5ghfua" path="res://assets/quadros/parede_obra_2.png" id="13_tex_greve"]
+[ext_resource type="Texture2D" uid="uid://8awivt2mqgox" path="res://assets/quadros/parede_obra_3.png" id="14_tex_redencao"]
+[ext_resource type="Texture2D" uid="uid://du06b6lomgnvg" path="res://assets/quadros/parede_obra_4.png" id="15_tex_alforria"]
+[ext_resource type="AudioStream" uid="uid://crs7pcsbsf0u3" path="res://audios/sounds/ambiente_pessoas.mp3" id="16_amb_pessoas"]
+[ext_resource type="Texture2D" uid="uid://dq4mwo4mm6ka7" path="res://assets/quadros/hd_obra_1.png" id="16_hd_obra1"]
+[ext_resource type="Texture2D" uid="uid://cesn5f8fuf04a" path="res://assets/quadros/hd_obra_2.png" id="17_hd_obra2"]
+[ext_resource type="Texture2D" uid="uid://dtac71l214rb1" path="res://assets/quadros/hd_obra_3.png" id="18_hd_obra3"]
+[ext_resource type="Texture2D" uid="uid://cgyhdormlrq0s" path="res://assets/quadros/hd_obra_4.png" id="19_hd_obra4"]
+[ext_resource type="Texture2D" uid="uid://cw57ydy6numnn" path="res://assets/quadros/parede_cariri.png" id="20_tex_cariri"]
+[ext_resource type="Texture2D" uid="uid://6a2jlokg76no" path="res://assets/quadros/hd_cariri.png" id="21_hd_cariri"]
+[ext_resource type="Texture2D" uid="uid://conep1fbbibi8" path="res://assets/quadros/parede_patu.png" id="22_tex_patu"]
+[ext_resource type="Texture2D" uid="uid://dmxh2wl7otvp0" path="res://assets/quadros/hd_patu.png" id="23_hd_patu"]
+[ext_resource type="PackedScene" uid="uid://l0ikh3kyndwu" path="res://cenas/ExpositorMinigame.tscn" id="24_expositor"]
+[ext_resource type="Texture2D" uid="uid://cqyieomd1gm5t" path="res://assets/expositor_minigame/pedestal_iracema.png" id="25_pedestal_iracema"]
+[ext_resource type="Texture2D" uid="uid://c8f3r11i8af6p" path="res://assets/expositor_minigame/hd_iracema_livro.png" id="26_hd_iracema_livro"]
+[ext_resource type="Texture2D" uid="uid://dugpwhr5buptn" path="res://assets/expositor_minigame/vitrine_quixada.png" id="27_vitrine_quixada"]
+[ext_resource type="Texture2D" uid="uid://bgbqc6sjrlpqu" path="res://assets/expositor_minigame/hd_quixada_monolitos.png" id="28_hd_quixada"]
+[ext_resource type="Texture2D" uid="uid://c577t60qi2bh6" path="res://assets/ui_mochila/diario_magico.png" id="29_diario_icone"]
 
 [sub_resource type="Environment" id="Environment_museu_real"]
 background_mode = 3
@@ -109,7 +108,7 @@ content_margin_left = 24.0
 content_margin_top = 20.0
 content_margin_right = 24.0
 content_margin_bottom = 20.0
-bg_color = Color(0.10, 0.07, 0.05, 0.96)
+bg_color = Color(0.1, 0.07, 0.05, 0.96)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -122,22 +121,6 @@ corner_radius_bottom_left = 12
 shadow_color = Color(0, 0, 0, 0.75)
 shadow_size = 12
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_fechar"]
-content_margin_left = 18.0
-content_margin_top = 8.0
-content_margin_right = 18.0
-content_margin_bottom = 8.0
-bg_color = Color(0.22, 0.15, 0.10, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.85, 0.70, 0.40, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_portal"]
 content_margin_left = 18.0
 content_margin_top = 8.0
@@ -149,6 +132,22 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.95, 0.85, 0.45, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_fechar"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.22, 0.15, 0.1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.85, 0.7, 0.4, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -169,7 +168,7 @@ position = Vector2(1376, 384)
 scale = Vector2(1, 0.5)
 texture = ExtResource("2_bg_museu")
 
-[node name="FundoMuseuAlaLeste" type="Sprite2D" parent="."]
+[node name="FundoMuseuAlaLeste" type="Sprite2D" parent="." unique_id=1191309657]
 texture_filter = 1
 position = Vector2(4128, 384)
 scale = Vector2(1, 0.5)
@@ -197,6 +196,7 @@ color_ramp = SubResource("Gradient_poeira_sala")
 position = Vector2(2750, 590)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ChaoColisao" unique_id=697652069]
+visibility_layer = 9
 shape = SubResource("RectangleShape2D_chao")
 
 [node name="ParedeEsquerda" type="StaticBody2D" parent="." unique_id=397674048]
@@ -211,20 +211,19 @@ position = Vector2(5510, 300)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParedeDireita" unique_id=560451379]
 shape = SubResource("RectangleShape2D_parede")
 
-[node name="AreaProfessora" type="Area2D" parent="."]
+[node name="AreaProfessora" type="Area2D" parent="." unique_id=1148841028]
 position = Vector2(980, 490)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaProfessora"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaProfessora" unique_id=2066074143]
 shape = SubResource("RectangleShape2D_portal_area")
 
-[node name="QuadrosDeExposicao" type="Node2D" parent="."]
+[node name="QuadrosDeExposicao" type="Node2D" parent="." unique_id=2075438189]
 
-[node name="Quadro1_DragaoDoMar" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+[node name="Quadro1_DragaoDoMar" parent="QuadrosDeExposicao" unique_id=1812446955 instance=ExtResource("10_quadro")]
 position = Vector2(1314, 422)
 id_obra = "jangadeiros"
 titulo_obra = "Dragão do Mar (Francisco José do Nascimento)"
 autor_obra = "Retrato Histórico do Ceará"
-ano_obra = "Fortaleza • 1881–1884"
 descricao_obra = "Líder jangadeiro e herói abolicionista cearense. Comandou a histórica paralisação do porto de Fortaleza em 1881, recusando-se a embarcar pessoas escravizadas e abrindo caminho para o Ceará se tornar a Terra da Luz."
 textura_quadro = ExtResource("12_tex_dragao")
 textura_hd = ExtResource("16_hd_obra1")
@@ -234,7 +233,7 @@ ordem_portal = 1
 id_fase_portal = "fase_1"
 cena_destino_portal = "res://cenas/fase_1.tscn"
 
-[node name="Quadro2_GreveJangadeiros" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+[node name="Quadro2_GreveJangadeiros" parent="QuadrosDeExposicao" unique_id=1369314867 instance=ExtResource("10_quadro")]
 position = Vector2(1860, 412)
 id_obra = "greve_jangadeiros"
 titulo_obra = "A Greve dos Jangadeiros (1881)"
@@ -245,7 +244,7 @@ textura_quadro = ExtResource("13_tex_greve")
 textura_hd = ExtResource("17_hd_obra2")
 escala_sprite = Vector2(0.28, 0.28)
 
-[node name="Quadro3_Redencao" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+[node name="Quadro3_Redencao" parent="QuadrosDeExposicao" unique_id=1727752293 instance=ExtResource("10_quadro")]
 position = Vector2(2560, 412)
 id_obra = "redencao_1884"
 titulo_obra = "Redenção e a Abolição (1884)"
@@ -256,7 +255,7 @@ textura_quadro = ExtResource("14_tex_redencao")
 textura_hd = ExtResource("18_hd_obra3")
 escala_sprite = Vector2(0.29, 0.29)
 
-[node name="Quadro4_CartaAlforria" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+[node name="Quadro4_CartaAlforria" parent="QuadrosDeExposicao" unique_id=758704550 instance=ExtResource("10_quadro")]
 position = Vector2(2944, 412)
 id_obra = "carta_alforria"
 titulo_obra = "Carta de Alforria (1884)"
@@ -267,7 +266,7 @@ textura_quadro = ExtResource("15_tex_alforria")
 textura_hd = ExtResource("19_hd_obra4")
 escala_sprite = Vector2(0.29, 0.29)
 
-[node name="Quadro5_CaririLampiao" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+[node name="Quadro5_CaririLampiao" parent="QuadrosDeExposicao" unique_id=282610889 instance=ExtResource("10_quadro")]
 position = Vector2(3644, 412)
 id_obra = "cariri_lampiao"
 titulo_obra = "Lampião e as Joias do Cariri (1924–1926)"
@@ -282,7 +281,7 @@ ordem_portal = 2
 id_fase_portal = "fase_2_cariri"
 cena_destino_portal = "res://cenas/fase_2_cariri.tscn"
 
-[node name="Quadro6_SegredoPatu" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
+[node name="Quadro6_SegredoPatu" parent="QuadrosDeExposicao" unique_id=450915694 instance=ExtResource("10_quadro")]
 position = Vector2(4190, 422)
 id_obra = "seca_patu_1932"
 titulo_obra = "O Segredo do Patu (1932)"
@@ -297,24 +296,20 @@ ordem_portal = 3
 id_fase_portal = "fase_3_patu"
 cena_destino_portal = "res://cenas/fase_3_patu.tscn"
 
-[node name="ExpositoresMinigame" type="Node2D" parent="."]
+[node name="ExpositoresMinigame" type="Node2D" parent="." unique_id=1890932390]
 
-[node name="Pedestal_Iracema" parent="ExpositoresMinigame" instance=ExtResource("24_expositor")]
+[node name="Pedestal_Iracema" parent="ExpositoresMinigame" unique_id=106123517 instance=ExtResource("24_expositor")]
 position = Vector2(4790, 504)
-id_obra = "iracema"
 titulo_obra = "Livro Raro: A Lenda de Iracema"
 autor_obra = "Edição Iluminada • José de Alencar"
-ano_obra = "Mini-game Literário • Side Quest"
 descricao_obra = "Uma edição rara do clássico 'Iracema', de José de Alencar, repousando sobre um pedestal de veludo. Suas páginas guardam o segredo da bebida sagrada da Jurema e um desafio interativo sobre as raízes indígenas do Ceará."
 textura_expositor = ExtResource("25_pedestal_iracema")
 textura_hd = ExtResource("26_hd_iracema_livro")
-id_fase_minigame = "fase_4_iracema"
-cena_destino_minigame = "res://cenas/fase_4_iracema.tscn"
 texto_prompt = "[ E ] Abrir Livro de Iracema (Puzzle)"
 rotulo_badge = "PUZZLE LITERÁRIO"
 cor_luz_ativa = Color(0.55, 0.96, 0.68, 1)
 
-[node name="Vitrine_Quixada" parent="ExpositoresMinigame" instance=ExtResource("24_expositor")]
+[node name="Vitrine_Quixada" parent="ExpositoresMinigame" unique_id=1094277398 instance=ExtResource("24_expositor")]
 position = Vector2(5160, 504)
 id_obra = "quixada_luzes"
 titulo_obra = "Vitrine dos Monólitos: Luzes de Quixadá"
@@ -329,41 +324,44 @@ texto_prompt = "[ E ] Examinar Vitrine de Quixadá (Puzzle)"
 rotulo_badge = "PUZZLE DAS LUZES"
 cor_luz_ativa = Color(0.56, 0.86, 1, 1)
 
-[node name="EstudantesFigurantes" type="Node2D" parent="."]
+[node name="PlayerMuseu" parent="." unique_id=1715880864 instance=ExtResource("4_player_menino")]
+visible = false
+modulate = Color(1, 1, 1, 0)
+z_index = 5
+position = Vector2(380, 520)
 
-[node name="Estudante1" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(680, 520)
+[node name="EstudantesFigurantes" type="Node2D" parent="." unique_id=1390018971]
+
+[node name="Estudante1" parent="EstudantesFigurantes" unique_id=1634966050 instance=ExtResource("11_estudante")]
+position = Vector2(1405, 514)
 limite_min_x = 420.0
 limite_max_x = 1100.0
 sexo_npc = "feminina"
 estilo_cabelo_npc = "ondulado"
 falas_personalizadas = PackedStringArray("Aff, sem sinal de Wi-Fi aqui...", "Que horas vai ser o lanche?", "Olha, a prof Sofia tá chamando atenção!", "Aquele retrato do Dragão do Mar é incrível!")
 
-[node name="Estudante2" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
+[node name="Estudante2" parent="EstudantesFigurantes" unique_id=1299032155 instance=ExtResource("11_estudante")]
 position = Vector2(1680, 520)
 limite_min_x = 1220.0
 limite_max_x = 2050.0
-sexo_npc = "masculino"
 estilo_cabelo_npc = "crespo_curto"
 falas_personalizadas = PackedStringArray("Gente, o quadro do Dragão do Mar tá brilhando?!", "Olha quantas jangadas no porto!", "Vou anotar isso pro trabalho de História!")
 
-[node name="Estudante3" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
+[node name="Estudante3" parent="EstudantesFigurantes" unique_id=1971698263 instance=ExtResource("11_estudante")]
 position = Vector2(2580, 520)
 limite_min_x = 2280.0
 limite_max_x = 3150.0
 sexo_npc = "feminina"
-estilo_cabelo_npc = "curto"
 falas_personalizadas = PackedStringArray("1884! O Ceará aboliu 4 anos antes da Lei Áurea!", "Essa Carta de Alforria me deu arrepio...", "Deixa eu tirar uma foto dessa obra!")
 
-[node name="Estudante4" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
+[node name="Estudante4" parent="EstudantesFigurantes" unique_id=1761288447 instance=ExtResource("11_estudante")]
 position = Vector2(3580, 520)
 limite_min_x = 3350.0
 limite_max_x = 3980.0
-sexo_npc = "masculino"
 estilo_cabelo_npc = "longo"
 falas_personalizadas = PackedStringArray("Olha o quadro do Cariri e da Chapada!", "Minha bateria tá em 12%...", "Eu já ouvi meu avô contar histórias de Lampião!")
 
-[node name="Estudante5" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
+[node name="Estudante5" parent="EstudantesFigurantes" unique_id=798498427 instance=ExtResource("11_estudante")]
 position = Vector2(4280, 520)
 limite_min_x = 4020.0
 limite_max_x = 4620.0
@@ -371,19 +369,12 @@ sexo_npc = "feminina"
 estilo_cabelo_npc = "crespo_grande"
 falas_personalizadas = PackedStringArray("Nossa, eu não conhecia a história do Campo do Patu...", "Esse corredor é gigante, tô cansada já!", "Pessoal, esperem por mim!")
 
-[node name="Estudante6" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
+[node name="Estudante6" parent="EstudantesFigurantes" unique_id=610170746 instance=ExtResource("11_estudante")]
 position = Vector2(4960, 520)
 limite_min_x = 4720.0
 limite_max_x = 5320.0
-sexo_npc = "masculino"
 estilo_cabelo_npc = "ondulado"
 falas_personalizadas = PackedStringArray("Olha o livro raro de Iracema nesse pedestal!", "Uau! As luzinhas dentro da vitrine de Quixadá tão se mexendo?!", "Essas estações interativas no fim da galeria são muito legais!")
-
-[node name="PlayerMuseu" parent="." unique_id=1715880864 instance=ExtResource("4_player_menino")]
-visible = false
-modulate = Color(1, 1, 1, 0)
-z_index = 5
-position = Vector2(380, 520)
 
 [node name="MusicaMuseu" type="AudioStreamPlayer2D" parent="." unique_id=2020998885]
 position = Vector2(2750, 384)
@@ -391,7 +382,7 @@ stream = ExtResource("3_music")
 autoplay = true
 bus = &"musica"
 
-[node name="AmbientePessoasMuseu" type="AudioStreamPlayer2D" parent="."]
+[node name="AmbientePessoasMuseu" type="AudioStreamPlayer2D" parent="." unique_id=771979026]
 position = Vector2(2750, 384)
 stream = ExtResource("16_amb_pessoas")
 volume_db = -6.0
@@ -466,7 +457,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxFlat_dica_bg")
 text = "[ E ] Falar com Professora Sofia"
 
-[node name="LabelAvisoMuseu" type="Label" parent="CanvasLayerHUD"]
+[node name="LabelAvisoMuseu" type="Label" parent="CanvasLayerHUD" unique_id=1850674757]
 visible = false
 anchors_preset = 5
 anchor_left = 0.5
@@ -485,7 +476,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="PainelDiscursoFinal" type="PanelContainer" parent="CanvasLayerHUD"]
+[node name="PainelDiscursoFinal" type="PanelContainer" parent="CanvasLayerHUD" unique_id=691947145]
 visible = false
 anchors_preset = 12
 anchor_top = 1.0
@@ -499,18 +490,18 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_dialogo_bg")
 
-[node name="MarginFinal" type="MarginContainer" parent="CanvasLayerHUD/PainelDiscursoFinal"]
+[node name="MarginFinal" type="MarginContainer" parent="CanvasLayerHUD/PainelDiscursoFinal" unique_id=1097433982]
 layout_mode = 2
 theme_override_constants/margin_left = 14
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 14
 theme_override_constants/margin_bottom = 8
 
-[node name="HBoxFinal" type="HBoxContainer" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal"]
+[node name="HBoxFinal" type="HBoxContainer" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal" unique_id=1670020225]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="IconeDiarioDiscurso" type="TextureRect" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal"]
+[node name="IconeDiarioDiscurso" type="TextureRect" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal" unique_id=767605037]
 visible = false
 texture_filter = 1
 custom_minimum_size = Vector2(72, 72)
@@ -520,19 +511,19 @@ texture = ExtResource("29_diario_icone")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="VBoxFinal" type="VBoxContainer" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal"]
+[node name="VBoxFinal" type="VBoxContainer" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal" unique_id=1003847262]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="LabelFalanteFinal" type="Label" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal/VBoxFinal"]
+[node name="LabelFalanteFinal" type="Label" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal/VBoxFinal" unique_id=1367711190]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.46, 1)
 theme_override_fonts/font = ExtResource("6_font")
 theme_override_font_sizes/font_size = 18
 text = "Bento (segurando o Diário)"
 
-[node name="RichTextDiscursoFinal" type="RichTextLabel" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal/VBoxFinal"]
+[node name="RichTextDiscursoFinal" type="RichTextLabel" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal/VBoxFinal" unique_id=973968585]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0.97, 0.95, 0.88, 1)
@@ -541,7 +532,7 @@ theme_override_font_sizes/normal_font_size = 17
 scroll_active = false
 autowrap_mode = 2
 
-[node name="LabelAvancarFinal" type="Label" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal/VBoxFinal"]
+[node name="LabelAvancarFinal" type="Label" parent="CanvasLayerHUD/PainelDiscursoFinal/MarginFinal/HBoxFinal/VBoxFinal" unique_id=1558038835]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84, 0.42, 1)
 theme_override_fonts/font = ExtResource("6_font")
@@ -563,7 +554,7 @@ color = Color(0.04, 0.03, 0.05, 1)
 [node name="options_menu" parent="CanvasLayerHUD" unique_id=500623810 instance=ExtResource("5_options")]
 visible = false
 
-[node name="ModalQuadroHistorico" type="Control" parent="CanvasLayerHUD"]
+[node name="ModalQuadroHistorico" type="Control" parent="CanvasLayerHUD" unique_id=1640646535]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -572,7 +563,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ModalBackdrop" type="ColorRect" parent="CanvasLayerHUD/ModalQuadroHistorico"]
+[node name="ModalBackdrop" type="ColorRect" parent="CanvasLayerHUD/ModalQuadroHistorico" unique_id=1228127887]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -581,7 +572,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.7)
 
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayerHUD/ModalQuadroHistorico"]
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayerHUD/ModalQuadroHistorico" unique_id=1532791290]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -589,50 +580,50 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PainelQuadro" type="PanelContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer"]
+[node name="PainelQuadro" type="PanelContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer" unique_id=476893512]
 custom_minimum_size = Vector2(860, 480)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_modal_quadro")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro" unique_id=1580006955]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="ContainerVisualObra" type="VBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer"]
+[node name="ContainerVisualObra" type="VBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer" unique_id=989119589]
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 alignment = 1
 
-[node name="ModalTexturaObra" type="TextureRect" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerVisualObra"]
+[node name="ModalTexturaObra" type="TextureRect" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerVisualObra" unique_id=1476210723]
 custom_minimum_size = Vector2(340, 260)
 layout_mode = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ContainerInfoObra" type="VBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer"]
+[node name="ContainerInfoObra" type="VBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer" unique_id=84262417]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="ModalTituloObra" type="Label" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
+[node name="ModalTituloObra" type="Label" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra" unique_id=1925688715]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.50, 1)
+theme_override_colors/font_color = Color(1, 0.88, 0.5, 1)
 theme_override_fonts/font = ExtResource("6_font")
 theme_override_font_sizes/font_size = 21
 text = "Dragão do Mar"
 autowrap_mode = 2
 
-[node name="ModalAutorObra" type="Label" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
+[node name="ModalAutorObra" type="Label" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra" unique_id=274996733]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.85, 0.75, 0.60, 1)
+theme_override_colors/font_color = Color(0.85, 0.75, 0.6, 1)
 theme_override_fonts/font = ExtResource("6_font")
 theme_override_font_sizes/font_size = 14
 text = "Fortaleza • 1881–1884"
 
-[node name="HSeparator" type="HSeparator" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
+[node name="HSeparator" type="HSeparator" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra" unique_id=142343572]
 layout_mode = 2
 
-[node name="ModalDescricaoObra" type="RichTextLabel" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
+[node name="ModalDescricaoObra" type="RichTextLabel" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra" unique_id=1029264431]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/default_color = Color(0.94, 0.92, 0.86, 1)
@@ -640,12 +631,12 @@ theme_override_fonts/normal_font = ExtResource("6_font")
 theme_override_font_sizes/normal_font_size = 16
 text = "Descrição histórica da obra em destaque."
 
-[node name="HBoxBotoes" type="HBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra"]
+[node name="HBoxBotoes" type="HBoxContainer" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra" unique_id=296957426]
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 2
 
-[node name="ModalBotaoEntrarPortal" type="Button" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra/HBoxBotoes"]
+[node name="ModalBotaoEntrarPortal" type="Button" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra/HBoxBotoes" unique_id=742785191]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 1, 0.88, 1)
@@ -654,9 +645,9 @@ theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_portal")
 text = "[ E ] Entrar no Quadro"
 
-[node name="ModalBotaoFechar" type="Button" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra/HBoxBotoes"]
+[node name="ModalBotaoFechar" type="Button" parent="CanvasLayerHUD/ModalQuadroHistorico/CenterContainer/PainelQuadro/HBoxContainer/ContainerInfoObra/HBoxBotoes" unique_id=698254223]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.70, 1)
+theme_override_colors/font_color = Color(1, 0.92, 0.7, 1)
 theme_override_fonts/font = ExtResource("6_font")
 theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn_fechar")
