@@ -781,14 +781,18 @@ func _on_interativo_acionado(item: InterativoTopDown) -> void:
 			_recursos_entregues = true
 			if is_instance_valid(portal_retorno):
 				portal_retorno.desbloquear_portal()
-			_tocar_som_fase(SOM_VITORIA, 1.0)
+			if is_instance_valid(_sfx_fase) and SOM_VITORIA != null:
+				_sfx_fase.stream = SOM_VITORIA
+				_sfx_fase.play()
 			_atualizar_hud()
 			mostrar_aviso("★ Recursos entregues! Siga pelos trilhos do trem ao sul (leste) para sair [ E ]!", 6.0)
 
 
 func _verificar_conclusao_objetivos() -> void:
 	if _objetivos_concluidos >= total_objetivos and not _recursos_entregues:
-		_tocar_som_fase(SOM_VITORIA, 1.05)
+		if is_instance_valid(_sfx_fase) and SOM_VITORIA != null:
+			_sfx_fase.stream = SOM_VITORIA
+			_sfx_fase.play()
 		_atualizar_hud()
 		mostrar_aviso("★ Você reuniu Água, Remédios e Comida! Volte pela brecha da cerca e entregue aos retirantes [ E ]!", 5.5)
 
