@@ -799,13 +799,13 @@ func _verificar_conclusao_objetivos() -> void:
 
 func _atualizar_hud() -> void:
 	super._atualizar_hud()
-	if not is_instance_valid(hud_objetivo):
+	if not is_instance_valid(label_objetivo):
 		return
 	if _objetivos_concluidos >= total_objetivos:
 		if _recursos_entregues:
-			hud_objetivo.text = "Saída revelada! Siga pelos trilhos do trem ao sul [ E ]"
+			label_objetivo.text = "Saída revelada! Siga pelos trilhos do trem ao sul [ E ]"
 		else:
-			hud_objetivo.text = "Volte ao campo e entregue os recursos aos retirantes [ E ] (%d/%d)" % [_objetivos_concluidos, total_objetivos]
+			label_objetivo.text = "Volte ao campo e entregue os recursos aos retirantes [ E ] (%d/%d)" % [_objetivos_concluidos, total_objetivos]
 
 
 func _checar_colisoes_continuas() -> void:
