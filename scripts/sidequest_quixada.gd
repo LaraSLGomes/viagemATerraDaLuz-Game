@@ -454,21 +454,22 @@ func _fechar_configuracoes() -> void:
 func _configurar_atos_et_quixada() -> void:
 	var base_qx: String = "res://assets/sidequest_quixada/novos/"
 
-	# --- ATO 1: Monólito + ET coletando cristais no início da trilha ---
+	# --- ATO 1: Monólito (atrás do jogador) + ET maior coletando cristais no início da trilha ---
 	var monolito := Sprite2D.new()
 	monolito.name = "MonolitoDescoberta"
 	monolito.texture = load(base_qx + "monolito_quixada.png") as Texture2D
 	monolito.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	monolito.position = Vector2(540, 440)
-	monolito.z_index = 1
+	monolito.position = Vector2(540, 425)
+	monolito.z_index = -1
 	add_child(monolito)
 
 	_sprite_et = Sprite2D.new()
 	_sprite_et.name = "ETDescoberta"
 	_sprite_et.texture = load(base_qx + "et_coletando.png") as Texture2D
 	_sprite_et.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_sprite_et.position = Vector2(465, 488)
-	_sprite_et.z_index = 3
+	_sprite_et.scale = Vector2(1.45, 1.45)
+	_sprite_et.position = Vector2(465, 482)
+	_sprite_et.z_index = 1
 	add_child(_sprite_et)
 
 	var area_et := Area2D.new()
@@ -503,27 +504,30 @@ func _configurar_atos_et_quixada() -> void:
 						sp_f.texture = tex_p
 				idx += 1
 
-	# Atualizar visual dos OVNIs para o novo sprite da nave
+	# Atualizar visual dos OVNIs e afastar o último OVNI da zona segura da bancada do rádio
 	var container_ovnis: Node = find_child("OvnisPatrulha", true, false)
 	var tex_nave: Texture2D = load(base_qx + "nave_ovni_nova.png") as Texture2D
-	if is_instance_valid(container_ovnis) and tex_nave != null:
+	if is_instance_valid(container_ovnis):
 		for o: Node in container_ovnis.get_children():
-			var sp_o: Sprite2D = o.find_child("Sprite2D", true, false) as Sprite2D
-			if is_instance_valid(sp_o):
-				sp_o.texture = tex_nave
+			if o is Node2D and (o as Node2D).position.x > 2450.0:
+				(o as Node2D).position.x = 2400.0
+			if tex_nave != null:
+				var sp_o: Sprite2D = o.find_child("Sprite2D", true, false) as Sprite2D
+				if is_instance_valid(sp_o):
+					sp_o.texture = tex_nave
 
-	# --- Bancada / Rádio Antigo no final da trilha ([ E ] Usar Comunicador) ---
+	# --- Bancada / Rádio Antigo em área segura no final da trilha ([ E ] Usar Comunicador) ---
 	var bancada := Sprite2D.new()
 	bancada.name = "BancadaComunicador"
 	bancada.texture = load(base_qx + "comunicador_bancada.png") as Texture2D
 	bancada.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	bancada.position = Vector2(2960, 488)
-	bancada.z_index = 2
+	bancada.position = Vector2(3090, 488)
+	bancada.z_index = -1
 	add_child(bancada)
 
 	var area_com := Area2D.new()
 	area_com.name = "AreaComunicador"
-	area_com.position = Vector2(2960, 488)
+	area_com.position = Vector2(3090, 488)
 	var col_com := CollisionShape2D.new()
 	var rect_com := RectangleShape2D.new()
 	rect_com.size = Vector2(140, 140)
@@ -716,11 +720,22 @@ func _construir_ui_radio() -> void:
 	_label_status_radio.add_theme_color_override("font_color", Color(0.92, 0.96, 1.0, 1.0))
 	vbox.add_child(_label_status_radio)
 
-	# Encaixes vazios no painel do rádio
+	# Painel visual do Rádio Antigo + 3 Encaixes destacados
+	var radio_box := HBoxContainer.new()
+	radio_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	radio_box.add_theme_constant_override("separation", 16)
+	vbox.add_child(radio_box)
+
+	var img_radio := TextureRect.new()
+	img_radio.texture = load(base_qx + "comunicador_bancada.png") as Texture2D
+	img_radio.custom_minimum_size = Vector2(110, 86)
+	img_radio.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	radio_box.add_child(img_radio)
+
 	var row_slots := HBoxContainer.new()
 	row_slots.alignment = BoxContainer.ALIGNMENT_CENTER
-	row_slots.add_theme_constant_override("separation", 18)
-	vbox.add_child(row_slots)
+	row_slots.add_theme_constant_override("separation", 12)
+	radio_box.add_child(row_slots)
 
 	var pecas_def: Array[Dictionary] = [
 		{"id": "cristal", "nome": "Cristal", "tex": base_qx + "peca_cristal.png"},
@@ -730,15 +745,27 @@ func _construir_ui_radio() -> void:
 	_slots_radio.clear()
 	for d: Dictionary in pecas_def:
 		var sl := PanelContainer.new()
-		sl.custom_minimum_size = Vector2(140, 56)
+		sl.custom_minimum_size = Vector2(128, 66)
+		var sb_sl := StyleBoxFlat.new()
+		sb_sl.bg_color = Color(0.05, 0.12, 0.18, 0.92)
+		sb_sl.border_width_left = 2
+		sb_sl.border_width_top = 2
+		sb_sl.border_width_right = 2
+		sb_sl.border_width_bottom = 2
+		sb_sl.border_color = Color(0.35, 0.85, 0.98, 0.95)
+		sb_sl.corner_radius_top_left = 6
+		sb_sl.corner_radius_top_right = 6
+		sb_sl.corner_radius_bottom_right = 6
+		sb_sl.corner_radius_bottom_left = 6
+		sl.add_theme_stylebox_override("panel", sb_sl)
 		var lb := Label.new()
 		lb.name = "Lbl"
-		lb.text = "ENCAIXE:\n" + String(d["nome"])
+		lb.text = "SOLTE AQUI:\n" + String(d["nome"])
 		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		lb.add_theme_font_override("font", FONTE_QX)
 		lb.add_theme_font_size_override("font_size", 9)
-		lb.add_theme_color_override("font_color", Color(0.6, 0.85, 0.95, 0.9))
+		lb.add_theme_color_override("font_color", Color(0.65, 0.95, 1.0, 0.95))
 		sl.add_child(lb)
 		row_slots.add_child(sl)
 		_slots_radio[String(d["id"])] = sl
