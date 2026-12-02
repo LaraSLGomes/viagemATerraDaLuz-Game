@@ -454,30 +454,19 @@ func _fechar_configuracoes() -> void:
 func _configurar_atos_et_quixada() -> void:
 	var base_qx: String = "res://assets/sidequest_quixada/novos/"
 
-	# --- ATO 1: Cristais ao redor da pedra inicial + ET observando os cristais ---
-	var tex_cristal: Texture2D = load(base_qx + "peca_cristal.png") as Texture2D
-	if tex_cristal != null:
-		for pos_c: Vector2 in [Vector2(475, 535), Vector2(510, 542), Vector2(540, 530)]:
-			var cr := Sprite2D.new()
-			cr.texture = tex_cristal
-			cr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			cr.scale = Vector2(0.55, 0.55)
-			cr.position = pos_c
-			cr.z_index = 0
-			add_child(cr)
-
+	# --- ATO 1: ET maior (já tem cristais no próprio sprite) no início da trilha ---
 	_sprite_et = Sprite2D.new()
 	_sprite_et.name = "ETDescoberta"
 	_sprite_et.texture = load(base_qx + "et_coletando.png") as Texture2D
 	_sprite_et.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	_sprite_et.scale = Vector2(1.45, 1.45)
-	_sprite_et.position = Vector2(430, 515)
+	_sprite_et.scale = Vector2(1.85, 1.85)
+	_sprite_et.position = Vector2(455, 508)
 	_sprite_et.z_index = 1
 	add_child(_sprite_et)
 
 	var area_et := Area2D.new()
 	area_et.name = "AreaGatilhoET"
-	area_et.position = Vector2(430, 515)
+	area_et.position = Vector2(455, 508)
 	var col_et := CollisionShape2D.new()
 	var rect_et := RectangleShape2D.new()
 	rect_et.size = Vector2(210, 180)
@@ -516,18 +505,18 @@ func _configurar_atos_et_quixada() -> void:
 			if is_instance_valid(sp_o):
 				sp_o.texture = tex_nave
 
-	# --- Bancada / Rádio Antigo apoiado no chão e atrás do personagem ([ E ] Usar Comunicador) ---
+	# --- Bancada / Rádio Antigo apoiado exatamente sobre a linha do chão e atrás do jogador ---
 	var bancada := Sprite2D.new()
 	bancada.name = "BancadaComunicador"
 	bancada.texture = load(base_qx + "comunicador_bancada.png") as Texture2D
 	bancada.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	bancada.position = Vector2(2920, 540)
+	bancada.position = Vector2(2920, 514)
 	bancada.z_index = -1
 	add_child(bancada)
 
 	var area_com := Area2D.new()
 	area_com.name = "AreaComunicador"
-	area_com.position = Vector2(2920, 540)
+	area_com.position = Vector2(2920, 514)
 	var col_com := CollisionShape2D.new()
 	var rect_com := RectangleShape2D.new()
 	rect_com.size = Vector2(140, 140)
@@ -760,10 +749,10 @@ func _construir_ui_radio() -> void:
 	radio_stage.add_child(slot_esq)
 	_slots_radio["cristal"] = slot_esq
 
-	# Buraco 2 (Direita): Válvula + Fio de Cobre juntos (ajustado ao quadrado do rádio)
+	# Buraco 2 (Direita): Válvula + Fio de Cobre juntos (levemente retangular como o buraco do rádio)
 	var slot_dir := PanelContainer.new()
 	slot_dir.position = Vector2(128, 66)
-	slot_dir.size = Vector2(44, 40)
+	slot_dir.size = Vector2(54, 40)
 	slot_dir.add_theme_stylebox_override("panel", sb_sl.duplicate())
 	var lb2 := Label.new()
 	lb2.name = "Lbl"
