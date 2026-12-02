@@ -11,7 +11,7 @@ extends FaseTopDownBase
 ## 5. Holofotes Giratórios nos Casarões + 3º Guarda Patrulheiro vigiando o pátio sul.
 
 const CENA_PATRULHA: PackedScene = preload("res://cenas/PatrulhaTopDown.tscn")
-const TEX_GUARDA: Texture2D = preload("res://assets/fase2_cariri_novos/npc_policial_01.png")
+const TEX_GUARDA: Texture2D = preload("res://assets/fase3_patu/novos/policial_lanterna.png")
 const FONTE_HUD: FontFile = preload("res://assets/fonts/RevMiniPixel.ttf")
 const SOM_ALERTA_PATU: AudioStream = preload("res://audios/npcs/npc_alerta.ogg")
 
@@ -93,6 +93,7 @@ func _ready() -> void:
 	add_child(_sfx_perigo)
 
 	_garantir_limites_mapa_e_chao()
+	_enriquecer_ambiente_fase3()
 	_ajustar_guardas_e_criar_reforco()
 	_configurar_arame_farpado()
 	_configurar_zonas_de_sombra()
@@ -170,6 +171,80 @@ func _garantir_limites_mapa_e_chao() -> void:
 
 	if is_instance_valid(player):
 		player.configurar_limites_camera(0, 0, 2200, 1400)
+
+
+func _enriquecer_ambiente_fase3() -> void:
+	var mundo: Node = find_child("MundoYSort", true, false)
+	var chao: Node = find_child("Chao", true, false)
+	if not is_instance_valid(mundo):
+		return
+
+	var base_path: String = "res://assets/fase3_patu/novos/"
+
+	# Itens no chão (z_index baixo dentro de Chao) — esteiras e cerca arrombada no buraquinho
+	if is_instance_valid(chao):
+		var chao_props: Array[Dictionary] = [
+			{"tex": "esteira_palha.png", "pos": Vector2(215, 955), "z": 2},
+			{"tex": "esteira_palha.png", "pos": Vector2(360, 1025), "z": 2},
+			{"tex": "rede_dobrada.png", "pos": Vector2(495, 955), "z": 2},
+			{"tex": "cerca_arame_quebrada.png", "pos": Vector2(420, 751), "z": 3},
+		]
+		for p: Dictionary in chao_props:
+			var t: Texture2D = load(base_path + String(p["tex"])) as Texture2D
+			if t != null:
+				var sp := Sprite2D.new()
+				sp.texture = t
+				sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				sp.position = p["pos"]
+				sp.z_index = int(p["z"])
+				chao.add_child(sp)
+
+	# Props e estruturas com Y-Sort em MundoYSort
+	var mundo_props: Array[Dictionary] = [
+		# Paredes de taipa/madeira no fundo do galpão
+		{"tex": "parede_galpao_taipa.png", "pos": Vector2(160, 810)},
+		{"tex": "parede_galpao_janela.png", "pos": Vector2(335, 810)},
+		{"tex": "parede_galpao_porta.png", "pos": Vector2(545, 810)},
+		# Itens do abrigo improvisado dentro do galpão
+		{"tex": "malas_velhas.png", "pos": Vector2(180, 1055)},
+		{"tex": "panelas_barro.png", "pos": Vector2(310, 1075)},
+		{"tex": "moringas_barro.png", "pos": Vector2(455, 1080)},
+		{"tex": "balde_madeira.png", "pos": Vector2(560, 995)},
+		# Torres de vigia dos policiais perto dos holofotes
+		{"tex": "torre_vigia.png", "pos": Vector2(920, 310)},
+		{"tex": "torre_vigia.png", "pos": Vector2(1560, 310)},
+		# Placas da Estação Senador Pompeu e do Campo 1932
+		{"tex": "placa_campo_1932.png", "pos": Vector2(720, 685)},
+		{"tex": "placa_estacao.png", "pos": Vector2(1745, 1140)},
+		# Poço seco e barris no pátio
+		{"tex": "poco_seco.png", "pos": Vector2(1015, 875)},
+		{"tex": "barril_madeira.png", "pos": Vector2(955, 895)},
+		{"tex": "sacos_mantimentos.png", "pos": Vector2(1740, 440)},
+		# Vegetação de seca e pedras espalhadas pelo pátio
+		{"tex": "arvore_seca.png", "pos": Vector2(215, 420)},
+		{"tex": "arvore_seca.png", "pos": Vector2(1985, 620)},
+		{"tex": "arvore_seca.png", "pos": Vector2(1205, 1015)},
+		{"tex": "mandacaru_seco.png", "pos": Vector2(860, 465)},
+		{"tex": "mandacaru_seco.png", "pos": Vector2(1690, 890)},
+		{"tex": "arbusto_seco.png", "pos": Vector2(390, 510)},
+		{"tex": "arbusto_seco.png", "pos": Vector2(1135, 635)},
+		{"tex": "arbusto_seco.png", "pos": Vector2(1520, 1045)},
+		{"tex": "capim_seco.png", "pos": Vector2(745, 960)},
+		{"tex": "capim_seco.png", "pos": Vector2(1380, 825)},
+		{"tex": "capim_seco.png", "pos": Vector2(1890, 965)},
+		{"tex": "pedras_seca.png", "pos": Vector2(290, 645)},
+		{"tex": "pedras_seca.png", "pos": Vector2(1435, 480)},
+		{"tex": "pedras_seca.png", "pos": Vector2(1920, 815)},
+	]
+	for p: Dictionary in mundo_props:
+		var t: Texture2D = load(base_path + String(p["tex"])) as Texture2D
+		if t != null:
+			var sp := Sprite2D.new()
+			sp.texture = t
+			sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			sp.position = p["pos"]
+			sp.offset = Vector2(0, -t.get_height() * 0.45)
+			mundo.add_child(sp)
 
 
 # ==============================================================================

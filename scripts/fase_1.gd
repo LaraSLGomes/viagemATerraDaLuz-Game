@@ -35,7 +35,36 @@ func _ready() -> void:
 	super._ready()
 
 	_definir_visibilidade_desafios(false)
+	_enriquecer_ambiente_fase1()
 	_iniciar_abertura_beira_mar()
+
+
+func _enriquecer_ambiente_fase1() -> void:
+	var mundo: Node = find_child("MundoYSort", true, false)
+	if not is_instance_valid(mundo):
+		return
+	var base_path: String = "res://assets/fase3_patu/novos/"
+	var props: Array[Dictionary] = [
+		{"tex": "sacos_mantimentos.png", "pos": Vector2(460, 720)},
+		{"tex": "cesta_comida.png", "pos": Vector2(530, 745)},
+		{"tex": "barril_madeira.png", "pos": Vector2(820, 695)},
+		{"tex": "balde_madeira.png", "pos": Vector2(870, 710)},
+		{"tex": "malas_velhas.png", "pos": Vector2(1140, 810)},
+		{"tex": "moringas_barro.png", "pos": Vector2(360, 920)},
+		{"tex": "sacos_mantimentos.png", "pos": Vector2(1480, 700)},
+		{"tex": "barril_madeira.png", "pos": Vector2(1545, 720)},
+		{"tex": "pedras_seca.png", "pos": Vector2(680, 995)},
+		{"tex": "pedras_seca.png", "pos": Vector2(1320, 1020)},
+	]
+	for p: Dictionary in props:
+		var t: Texture2D = load(base_path + String(p["tex"])) as Texture2D
+		if t != null:
+			var sp := Sprite2D.new()
+			sp.texture = t
+			sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			sp.position = p["pos"]
+			sp.offset = Vector2(0, -t.get_height() * 0.45)
+			mundo.add_child(sp)
 
 
 func _iniciar_abertura_beira_mar() -> void:

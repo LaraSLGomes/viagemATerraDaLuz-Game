@@ -34,6 +34,43 @@ func _ready() -> void:
 	])
 	super._ready()
 	_configurar_desafios_fase2()
+	_enriquecer_ambiente_fase2()
+
+
+func _enriquecer_ambiente_fase2() -> void:
+	var mundo: Node = find_child("MundoYSort", true, false)
+	if not is_instance_valid(mundo):
+		return
+	var base_path: String = "res://assets/fase3_patu/novos/"
+	var props: Array[Dictionary] = [
+		# Acampamento dos cangaceiros (perto da fogueira)
+		{"tex": "esteira_palha.png", "pos": Vector2(465, 815)},
+		{"tex": "rede_dobrada.png", "pos": Vector2(610, 775)},
+		{"tex": "panelas_barro.png", "pos": Vector2(545, 835)},
+		{"tex": "moringas_barro.png", "pos": Vector2(415, 760)},
+		{"tex": "malas_velhas.png", "pos": Vector2(665, 840)},
+		# Sertão / Chapada do Araripe
+		{"tex": "poco_seco.png", "pos": Vector2(1020, 790)},
+		{"tex": "arvore_seca.png", "pos": Vector2(310, 420)},
+		{"tex": "arvore_seca.png", "pos": Vector2(1560, 460)},
+		{"tex": "mandacaru_seco.png", "pos": Vector2(880, 520)},
+		{"tex": "mandacaru_seco.png", "pos": Vector2(1740, 880)},
+		{"tex": "arbusto_seco.png", "pos": Vector2(740, 960)},
+		{"tex": "arbusto_seco.png", "pos": Vector2(1340, 620)},
+		{"tex": "capim_seco.png", "pos": Vector2(960, 980)},
+		{"tex": "capim_seco.png", "pos": Vector2(1480, 920)},
+		{"tex": "pedras_seca.png", "pos": Vector2(1180, 450)},
+		{"tex": "pedras_seca.png", "pos": Vector2(1820, 640)},
+	]
+	for p: Dictionary in props:
+		var t: Texture2D = load(base_path + String(p["tex"])) as Texture2D
+		if t != null:
+			var sp := Sprite2D.new()
+			sp.texture = t
+			sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			sp.position = p["pos"]
+			sp.offset = Vector2(0, -t.get_height() * 0.45)
+			mundo.add_child(sp)
 
 
 func _process(delta: float) -> void:
