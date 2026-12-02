@@ -129,6 +129,7 @@ func _ready() -> void:
 			var novo_player: Node2D = cena_fem.instantiate() as Node2D
 			novo_player.name = "PlayerMuseu"
 			novo_player.position = pos_inicial
+			novo_player.z_index = 5
 			novo_player.visible = pular_intro_museu
 			novo_player.modulate.a = 1.0 if pular_intro_museu else 0.0
 			add_child(novo_player)
@@ -184,7 +185,7 @@ func _on_guia_intro_fechado() -> void:
 func _executar_retorno_de_quadro(retorno_id: String) -> void:
 	var nome_no: String = str(MAPA_QUADROS_RETORNO.get(retorno_id, "Quadro1_DragaoDoMar"))
 	var quadro_ref: Node2D = find_child(nome_no, true, false) as Node2D
-	var target_pos: Vector2 = quadro_ref.position if is_instance_valid(quadro_ref) else Vector2(1350, 418)
+	var target_pos: Vector2 = quadro_ref.position if is_instance_valid(quadro_ref) else Vector2(1314, 422)
 	var player_node: Node2D = player.get_parent() if is_instance_valid(player) and player.get_parent() is Node2D and player.get_parent() != self else player
 
 	var fade_overlay: ColorRect = find_child("FadeTransicao", true, false) as ColorRect

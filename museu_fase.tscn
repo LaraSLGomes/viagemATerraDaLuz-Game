@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://df7a0k3m5p8q2"]
 
 [ext_resource type="Script" uid="uid://m4ra5rkkd3tt" path="res://scripts/museu_fase.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://bvxb0b08r0wiq" path="res://assets/museuFundo.jpg" id="2_bg_museu"]
+[ext_resource type="Texture2D" path="res://assets/cenario_museu/museu_galeria_limpa.png" id="2_bg_museu"]
 [ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="3_music"]
 [ext_resource type="PackedScene" uid="uid://digetqgrny5b8" path="res://cenas/Personagem_menino.tscn" id="4_player_menino"]
 [ext_resource type="PackedScene" uid="uid://bswhkus2fyogo" path="res://cenas/Personagem_menina.tscn" id="4_player_menina"]
@@ -220,7 +220,7 @@ shape = SubResource("RectangleShape2D_portal_area")
 [node name="QuadrosDeExposicao" type="Node2D" parent="."]
 
 [node name="Quadro1_DragaoDoMar" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
-position = Vector2(1350, 418)
+position = Vector2(1314, 422)
 id_obra = "jangadeiros"
 titulo_obra = "Dragão do Mar (Francisco José do Nascimento)"
 autor_obra = "Retrato Histórico do Ceará"
@@ -228,14 +228,14 @@ ano_obra = "Fortaleza • 1881–1884"
 descricao_obra = "Líder jangadeiro e herói abolicionista cearense. Comandou a histórica paralisação do porto de Fortaleza em 1881, recusando-se a embarcar pessoas escravizadas e abrindo caminho para o Ceará se tornar a Terra da Luz."
 textura_quadro = ExtResource("12_tex_dragao")
 textura_hd = ExtResource("16_hd_obra1")
-escala_sprite = Vector2(0.32, 0.32)
+escala_sprite = Vector2(0.26, 0.26)
 eh_portal = true
 ordem_portal = 1
 id_fase_portal = "fase_1"
 cena_destino_portal = "res://cenas/fase_1.tscn"
 
 [node name="Quadro2_GreveJangadeiros" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
-position = Vector2(1860, 418)
+position = Vector2(1860, 412)
 id_obra = "greve_jangadeiros"
 titulo_obra = "A Greve dos Jangadeiros (1881)"
 autor_obra = "Cena do Porto de Fortaleza"
@@ -246,7 +246,7 @@ textura_hd = ExtResource("17_hd_obra2")
 escala_sprite = Vector2(0.28, 0.28)
 
 [node name="Quadro3_Redencao" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
-position = Vector2(2520, 418)
+position = Vector2(2560, 412)
 id_obra = "redencao_1884"
 titulo_obra = "Redenção e a Abolição (1884)"
 autor_obra = "Memória da Terra da Luz"
@@ -254,10 +254,10 @@ ano_obra = "25 de Março de 1884"
 descricao_obra = "Em 25 de março de 1884, o Ceará tornou-se a primeira província do Brasil a abolir a escravidão, quatro anos antes da Lei Áurea. A festa nas ruas de Redenção e Fortaleza consagrou o estado como a \"Terra da Luz\"."
 textura_quadro = ExtResource("14_tex_redencao")
 textura_hd = ExtResource("18_hd_obra3")
-escala_sprite = Vector2(0.3, 0.3)
+escala_sprite = Vector2(0.29, 0.29)
 
 [node name="Quadro4_CartaAlforria" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
-position = Vector2(2960, 418)
+position = Vector2(2944, 412)
 id_obra = "carta_alforria"
 titulo_obra = "Carta de Alforria (1884)"
 autor_obra = "Documento Histórico Original"
@@ -265,10 +265,10 @@ ano_obra = "Sociedades Abolicionistas do Ceará"
 descricao_obra = "Documentos históricos que concediam oficialmente a liberdade aos escravizados, compradas ou doadas graças à forte mobilização popular e às sociedades abolicionistas cearenses."
 textura_quadro = ExtResource("15_tex_alforria")
 textura_hd = ExtResource("19_hd_obra4")
-escala_sprite = Vector2(0.32, 0.32)
+escala_sprite = Vector2(0.29, 0.29)
 
 [node name="Quadro5_CaririLampiao" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
-position = Vector2(3620, 418)
+position = Vector2(3644, 412)
 id_obra = "cariri_lampiao"
 titulo_obra = "Lampião e as Joias do Cariri (1924–1926)"
 autor_obra = "Memórias da Chapada do Araripe"
@@ -276,14 +276,14 @@ ano_obra = "Cariri Cearense • 1924–1926"
 descricao_obra = "A densa caatinga, os platôs e as cavernas da Chapada do Araripe serviram de refúgio estratégico para Lampião e o bando de Massilon Leite. Entre trilhas escondidas e vigias na chapada, guardam-se histórias marcantes do sertão."
 textura_quadro = ExtResource("20_tex_cariri")
 textura_hd = ExtResource("21_hd_cariri")
-escala_sprite = Vector2(0.42, 0.42)
+escala_sprite = Vector2(0.48, 0.48)
 eh_portal = true
 ordem_portal = 2
 id_fase_portal = "fase_2_cariri"
 cena_destino_portal = "res://cenas/fase_2_cariri.tscn"
 
 [node name="Quadro6_SegredoPatu" parent="QuadrosDeExposicao" instance=ExtResource("10_quadro")]
-position = Vector2(4120, 418)
+position = Vector2(4190, 422)
 id_obra = "seca_patu_1932"
 titulo_obra = "O Segredo do Patu (1932)"
 autor_obra = "Memória de Senador Pompeu"
@@ -300,7 +300,7 @@ cena_destino_portal = "res://cenas/fase_3_patu.tscn"
 [node name="ExpositoresMinigame" type="Node2D" parent="."]
 
 [node name="Pedestal_Iracema" parent="ExpositoresMinigame" instance=ExtResource("24_expositor")]
-position = Vector2(4640, 504)
+position = Vector2(4790, 504)
 id_obra = "iracema"
 titulo_obra = "Livro Raro: A Lenda de Iracema"
 autor_obra = "Edição Iluminada • José de Alencar"
@@ -315,7 +315,7 @@ rotulo_badge = "PUZZLE LITERÁRIO"
 cor_luz_ativa = Color(0.55, 0.96, 0.68, 1)
 
 [node name="Vitrine_Quixada" parent="ExpositoresMinigame" instance=ExtResource("24_expositor")]
-position = Vector2(5080, 504)
+position = Vector2(5160, 504)
 id_obra = "quixada_luzes"
 titulo_obra = "Vitrine dos Monólitos: Luzes de Quixadá"
 autor_obra = "Maquete Interativa do Sertão Central"
@@ -332,48 +332,48 @@ cor_luz_ativa = Color(0.56, 0.86, 1, 1)
 [node name="EstudantesFigurantes" type="Node2D" parent="."]
 
 [node name="Estudante1" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(760, 520)
+position = Vector2(680, 520)
 limite_min_x = 420.0
-limite_max_x = 1280.0
+limite_max_x = 1100.0
 sexo_npc = "feminina"
 estilo_cabelo_npc = "ondulado"
 falas_personalizadas = PackedStringArray("Aff, sem sinal de Wi-Fi aqui...", "Que horas vai ser o lanche?", "Olha, a prof Sofia tá chamando atenção!", "Aquele retrato do Dragão do Mar é incrível!")
 
 [node name="Estudante2" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(1620, 520)
-limite_min_x = 1200.0
-limite_max_x = 2200.0
+position = Vector2(1680, 520)
+limite_min_x = 1220.0
+limite_max_x = 2050.0
 sexo_npc = "masculino"
 estilo_cabelo_npc = "crespo_curto"
 falas_personalizadas = PackedStringArray("Gente, o quadro do Dragão do Mar tá brilhando?!", "Olha quantas jangadas no porto!", "Vou anotar isso pro trabalho de História!")
 
 [node name="Estudante3" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(2680, 520)
-limite_min_x = 2250.0
-limite_max_x = 3250.0
+position = Vector2(2580, 520)
+limite_min_x = 2280.0
+limite_max_x = 3150.0
 sexo_npc = "feminina"
 estilo_cabelo_npc = "curto"
 falas_personalizadas = PackedStringArray("1884! O Ceará aboliu 4 anos antes da Lei Áurea!", "Essa Carta de Alforria me deu arrepio...", "Deixa eu tirar uma foto dessa obra!")
 
 [node name="Estudante4" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(3480, 520)
-limite_min_x = 3050.0
-limite_max_x = 4050.0
+position = Vector2(3580, 520)
+limite_min_x = 3350.0
+limite_max_x = 3980.0
 sexo_npc = "masculino"
 estilo_cabelo_npc = "longo"
 falas_personalizadas = PackedStringArray("Olha o quadro do Cariri e da Chapada!", "Minha bateria tá em 12%...", "Eu já ouvi meu avô contar histórias de Lampião!")
 
 [node name="Estudante5" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(4320, 520)
-limite_min_x = 3900.0
-limite_max_x = 4850.0
+position = Vector2(4280, 520)
+limite_min_x = 4020.0
+limite_max_x = 4620.0
 sexo_npc = "feminina"
 estilo_cabelo_npc = "crespo_grande"
 falas_personalizadas = PackedStringArray("Nossa, eu não conhecia a história do Campo do Patu...", "Esse corredor é gigante, tô cansada já!", "Pessoal, esperem por mim!")
 
 [node name="Estudante6" parent="EstudantesFigurantes" instance=ExtResource("11_estudante")]
-position = Vector2(4860, 520)
-limite_min_x = 4500.0
+position = Vector2(4960, 520)
+limite_min_x = 4720.0
 limite_max_x = 5320.0
 sexo_npc = "masculino"
 estilo_cabelo_npc = "ondulado"
@@ -382,6 +382,7 @@ falas_personalizadas = PackedStringArray("Olha o livro raro de Iracema nesse ped
 [node name="PlayerMuseu" parent="." unique_id=1715880864 instance=ExtResource("4_player_menino")]
 visible = false
 modulate = Color(1, 1, 1, 0)
+z_index = 5
 position = Vector2(380, 520)
 
 [node name="MusicaMuseu" type="AudioStreamPlayer2D" parent="." unique_id=2020998885]

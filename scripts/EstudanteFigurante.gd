@@ -46,10 +46,19 @@ var _tween_balao: Tween
 var avatar_visual: Node2D = null
 
 
+var _pos_y_fixa: float = 520.0
+
+
 func _ready() -> void:
-	# Corrige o bug de empurrão: figurante não colide com o player (layer 0), apenas respeita chão/paredes
+	# Corrige definitivamente o bug de empurrão: figurante não colide com player nem outros corpos
 	collision_layer = 0
-	collision_mask = 1
+	collision_mask = 0
+	z_index = 1
+	_pos_y_fixa = position.y
+
+	var col_shape: CollisionShape2D = get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if is_instance_valid(col_shape):
+		col_shape.disabled = true
 
 	var cena_avatar: PackedScene = load("res://cenas/AvatarVisual.tscn")
 	if cena_avatar:
@@ -185,7 +194,9 @@ func _physics_process(delta: float) -> void:
 				if avatar_visual.has_method("definir_animacao_andando"):
 					avatar_visual.definir_animacao_andando(false)
 
-	move_and_slide()
+	# Movimento horizontal limpo sem colisão física (impede empurrão pelo jogador)
+	global_position.x = clampf(global_position.x + velocity.x * delta, limite_min_x, limite_max_x)
+	position.y = _pos_y_fixa
 
 
 func iniciar_reuniao_final(alvo_x: float, olhar_para_x: float) -> void:
