@@ -17,8 +17,8 @@ func _ready() -> void:
 	mensagem_alerta_stealth = "A Polícia Volante quase te viu! Use os cactos e rochas da chapada como cobertura."
 	texto_abertura_autor = "Diário Mágico • Cariri, 1924"
 	falas_abertura = PackedStringArray([
-		"O quadro te trouxe aos platôs quentes da Chapada do Araripe, no Cariri cearense!",
-		"Fale com o olheiro perto da fogueira, evite a ronda da Polícia Volante e conclua os 3 objetivos na caatinga."
+		"O quadro te trouxe aos platôs quentes da Chapada do Araripe, no Cariri cearense (1924–1926)!",
+		"Como morador do sertão que conhece a caatinga como ninguém, fale com o olheiro perto da fogueira para guiar o bando, assobiar no mirante e rastrear as munições e joias nas cavernas!"
 	])
 	super._ready()
 

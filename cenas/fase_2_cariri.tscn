@@ -328,8 +328,8 @@ flutuar = false
 cor_brilho = Color(1, 0.82, 0.45, 1)
 energia_luz = 0.5
 autor_dialogo = "Olheiro de Massilon Leite"
-falas_dialogo = PackedStringArray("Psiu! Você conhece bem a Chapada do Araripe, não é? A Polícia Volante está rondando a passagem central!", "Precisamos de três coisas: suba ao Mirante Sul para dar o assobio de pássaro, recupere a Caixa de Munições atrás das rochas e resgate o Baú de Joias na entrada da Caverna!", "Cuidado para não entrar no campo de visão da volante!")
-falas_concluido = PackedStringArray("Trabalho ligeiro, cabra arretado! O bando conseguiu fugir em segurança pela chapada. O portal dourado lá em cima já está aberto para você!")
+falas_dialogo = PackedStringArray("Salve, jovem morador do sertão! Você conhece a caatinga e a Chapada do Araripe como ninguém — precisamos de você como nosso olheiro e guia!", "1) Suba ao Mirante Sul para avistar a aproximação das tropas e dar o assobio imitando pássaro.\n2) Rastreie a Caixa de Munições escondida nas pedras a leste.\n3) Resgate o Baú de Joias na entrada da Caverna da Chapada para garantir a fuga segura de Lampião!")
+falas_concluido = PackedStringArray("Trabalho ligeiro, cabra arretado! Com o seu assobio de aviso e os suprimentos resgatados, o bando conseguiu seguir em segurança pela chapada. O portal dourado lá em cima já está aberto para você!")
 som_interacao = ExtResource("20_fala_sertanejo")
 consumir_ao_interagir = false
 
@@ -344,33 +344,33 @@ offset_visual = Vector2(0, -42)
 flutuar = false
 cor_brilho = Color(1, 0.9, 0.45, 1)
 autor_dialogo = "Mirante da Chapada do Araripe"
-falas_dialogo = PackedStringArray("Você imita o assobio agudo de um pássaro do sertão! Lá de longe, o bando na chapada entende o sinal de alerta sobre a volante.")
+falas_dialogo = PackedStringArray("Do alto do platô, você avista poeira das tropas ao longe e imita o assobio agudo de um pássaro do sertão! O bando na chapada entende o sinal na hora!")
 som_interacao = ExtResource("19_assobio")
 consumir_ao_interagir = false
 
 [node name="Objetivo2_CaixaMunicao" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(1890, 740)
 id_interativo = "caixa_municao"
-nome_exibicao = "Suprimentos Escondidos"
+nome_exibicao = "Munições Escondidas na Caatinga"
 tipo = "objetivo"
-texto_acao = "Coletar Suprimentos"
+texto_acao = "Rastrear Munições"
 textura = ExtResource("14_municao")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(1, 0.84, 0.38, 1)
 autor_dialogo = "Esconderijo nas Pedras"
-falas_dialogo = PackedStringArray("Você encontrou a caixa de suprimentos escondida entre as pedras da caatinga!")
+falas_dialogo = PackedStringArray("Seguindo as trilhas da caatinga, você rastreou a caixa de munições escondida entre as rochas!")
 
 [node name="Objetivo3_BauJoias" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(1540, 295)
 id_interativo = "bau_joias"
 nome_exibicao = "Baú de Joias do Cariri"
 tipo = "objetivo"
-texto_acao = "Resgatar Baú"
+texto_acao = "Resgatar Joias na Caverna"
 textura = ExtResource("13_bau")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(0.55, 0.92, 1, 1)
-autor_dialogo = "Gruta da Chapada do Araripe"
-falas_dialogo = PackedStringArray("Dentro da gruta escondida na chapada, você recuperou o Baú das Joias do Cariri citado nas histórias de 1924–1926!")
+autor_dialogo = "Caverna da Chapada do Araripe"
+falas_dialogo = PackedStringArray("Na entrada da caverna escondida na chapada, você recuperou o Baú das Joias do Cariri citado nas histórias de 1924–1926!")
 
 [node name="PortalRetornoMuseu" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(1980, 355)
@@ -384,18 +384,6 @@ cor_brilho = Color(1, 0.9, 0.45, 1)
 energia_luz = 1.4
 consumir_ao_interagir = false
 bloqueado_inicialmente = true
-
-[node name="PoliciaVolante1" parent="MundoYSort" instance=ExtResource("4_patrulha")]
-position = Vector2(880, 740)
-textura_guarda = ExtResource("17_volante")
-velocidade = 105.0
-pontos_patrulha = PackedVector2Array(0, 0, 520, 0)
-
-[node name="PoliciaVolante2" parent="MundoYSort" instance=ExtResource("4_patrulha")]
-position = Vector2(1540, 480)
-textura_guarda = ExtResource("17_volante")
-velocidade = 95.0
-pontos_patrulha = PackedVector2Array(0, 0, 0, 240)
 
 [node name="PoeiraSertao" type="CPUParticles2D" parent="."]
 position = Vector2(1100, 700)
