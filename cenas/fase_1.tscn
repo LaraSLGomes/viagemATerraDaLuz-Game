@@ -19,13 +19,14 @@
 [ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_carga_porto.png" id="17_carga"]
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/item_ferramenta_nautica.png" id="18_ferramenta"]
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/item_pedras_praia.png" id="19_pedras"]
-[ext_resource type="Texture2D" path="res://assets/ui_mochila/manifesto_1884.png" id="20_manifesto"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/item_comunicado_secreto.png" id="20_manifesto"]
 [ext_resource type="Texture2D" path="res://assets/topdown_shared/portal_retorno.png" id="21_portal"]
 [ext_resource type="AudioStream" uid="uid://72rts4j024f2" path="res://audios/npcs/fala_jangadeiro_1.ogg" id="22_fala_dragao"]
 [ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="23_musica"]
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_trabalhador_2.png" id="24_npc_trab2"]
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_jangadeiro_lider.png" id="25_npc_lider"]
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/item_amarras_barco.png" id="26_amarras"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/barco_traficante.png" id="27_barco_traficante"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_h"]
 size = Vector2(2280, 40)
@@ -205,11 +206,10 @@ position = Vector2(1090, 250)
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("13_jangada")
 
-[node name="JangadaMar3" type="Sprite2D" parent="MundoYSort"]
+[node name="BarcoTraficanteLeste" type="Sprite2D" parent="MundoYSort"]
 texture_filter = 1
-position = Vector2(1940, 270)
-scale = Vector2(0.85, 0.85)
-texture = ExtResource("13_jangada")
+position = Vector2(1855, 225)
+texture = ExtResource("27_barco_traficante")
 
 [node name="Coqueiro1" type="StaticBody2D" parent="MundoYSort"]
 position = Vector2(260, 560)
