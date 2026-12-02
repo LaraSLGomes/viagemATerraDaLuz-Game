@@ -373,6 +373,7 @@ func _verificar_conclusao_objetivos() -> void:
 
 
 func _exibir_festa_praca_1884() -> void:
+	_tocar_sinos_liberdade()
 	iniciar_dialogo(
 		"Festa na Praça • 25 de Março de 1884",
 		[
@@ -381,3 +382,26 @@ func _exibir_festa_praca_1884() -> void:
 			"O Portal Dourado na calçada do porto já está aberto. Aperte [ E ] nele para voltar ao Museu com essa memória viva!"
 		]
 	)
+
+
+func _tocar_sinos_liberdade() -> void:
+	var som_sino: AudioStream = load("res://audios/itens/ala_museu_liberada.ogg") as AudioStream
+	var som_festa: AudioStream = load("res://audios/musica/vitoria_jingle.ogg") as AudioStream
+	var toques: Array[Dictionary] = [
+		{"delay": 0.0, "stream": som_sino, "pitch": 1.0, "vol": -2.0},
+		{"delay": 0.65, "stream": som_sino, "pitch": 1.12, "vol": -2.0},
+		{"delay": 1.3, "stream": som_festa, "pitch": 1.0, "vol": -3.0},
+	]
+	for t: Dictionary in toques:
+		if t["stream"] == null:
+			continue
+		get_tree().create_timer(float(t["delay"])).timeout.connect(func() -> void:
+			var p := AudioStreamPlayer.new()
+			p.bus = &"efeitos"
+			p.stream = t["stream"]
+			p.pitch_scale = float(t["pitch"])
+			p.volume_db = float(t["vol"])
+			add_child(p)
+			p.finished.connect(p.queue_free)
+			p.play()
+		)

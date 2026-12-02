@@ -336,8 +336,7 @@ energy = 1.1
 texture = SubResource("GradientTexture2D_luz")
 texture_scale = 2.1
 
-[node name="MusicaQuixada" type="AudioStreamPlayer2D" parent="."]
-position = Vector2(1700, 384)
+[node name="MusicaQuixada" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("11_musica")
 volume_db = -3.0
 autoplay = true

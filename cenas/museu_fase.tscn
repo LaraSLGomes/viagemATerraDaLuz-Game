@@ -385,8 +385,7 @@ limite_min_x = 4020.0
 limite_max_x = 5320.0
 falas_personalizadas = PackedStringArray("Olha o quadro do Cariri e da Chapada!", "Minha bateria tá em 12%...", "Eu já ouvi meu avô contar histórias de Lampião!")
 
-[node name="MusicaMuseu" type="AudioStreamPlayer2D" parent="." unique_id=2020998885]
-position = Vector2(2750, 384)
+[node name="MusicaMuseu" type="AudioStreamPlayer" parent="." unique_id=2020998885]
 stream = ExtResource("3_music")
 autoplay = true
 bus = &"musica"

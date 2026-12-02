@@ -68,6 +68,15 @@ func _ready() -> void:
 	_sfx_fase.bus = &"efeitos"
 	add_child(_sfx_fase)
 
+	# Garantir que a música ambiente toque continuamente em loop em todas as fases
+	for filho: Node in get_children():
+		if filho is AudioStreamPlayer and filho.name.begins_with("Musica"):
+			var mp: AudioStreamPlayer = filho as AudioStreamPlayer
+			if not mp.finished.is_connected(mp.play):
+				mp.finished.connect(mp.play)
+			if not mp.playing and mp.stream != null:
+				mp.play()
+
 	if is_instance_valid(btn_config):
 		btn_config.pressed.connect(_abrir_configuracoes)
 
