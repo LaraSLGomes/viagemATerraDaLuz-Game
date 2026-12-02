@@ -11,7 +11,7 @@ extends FaseTopDownBase
 ## 5. Holofotes Giratórios nos Casarões + 3º Guarda Patrulheiro vigiando o pátio sul.
 
 const CENA_PATRULHA: PackedScene = preload("res://cenas/PatrulhaTopDown.tscn")
-const TEX_GUARDA: Texture2D = preload("res://assets/fase3_patu/npc_guarda_campo.png")
+const TEX_GUARDA: Texture2D = preload("res://assets/fase2_cariri_novos/npc_policial_01.png")
 const FONTE_HUD: FontFile = preload("res://assets/fonts/RevMiniPixel.ttf")
 const SOM_ALERTA_PATU: AudioStream = preload("res://audios/npcs/npc_alerta.ogg")
 
@@ -21,7 +21,7 @@ const DURACAO_INVENCIVEL: float = 1.6
 # Parâmetros de Sede / Calor da Seca de 1932
 const TAXA_SEDE_PADRAO: float = 1.25       # ~80s sem descanso/cantil até zerar
 const TAXA_SEDE_COM_CANTIL: float = 0.65   # após pegar o Cantil de Água Limpa
-const TAXA_RECUPERAR_SOMBRA: float = 16.0  # recuperação por segundo na sombra dos abrigos
+const TAXA_RECUPERAR_SOMBRA: float = 16.0  # recuperação por segundo na sombra
 const RAIO_SOMBRA_ABRIGO: float = 128.0
 
 # Parâmetros do Trem nos Trilhos (y = 1210..1274)
@@ -39,6 +39,7 @@ var _aviso_sede_enviado: bool = false
 var _invencivel_ate: float = 0.0
 var _derrota_ativa: bool = false
 var _tempo_fase: float = 0.0
+var _recursos_entregues: bool = false
 
 # Estado do trem nos trilhos
 var _estado_trem: String = "espera" # "espera" | "aviso" | "passando"
@@ -81,9 +82,9 @@ func _ready() -> void:
 	mensagem_alerta_stealth = "Um guarda iluminou o caminho! Você perdeu 1 vida — espere a lanterna passar!"
 	texto_abertura_autor = "Diário Mágico • Senador Pompeu, 1932"
 	falas_abertura = PackedStringArray([
-		"Ano de 1932. Você chegou ao Campo do Patu, erguido junto aos casarões ingleses e aos trilhos do trem durante a grande seca.",
-		"Cuidado redobrado aqui! Evite os guardas, os holofotes dos casarões e NÃO encoste nas cercas de arame farpado — você tem 3 vidas!",
-		"O calor da seca também drena sua hidratação: descanse nas sombras dos abrigos e busque o Cantil de Água Limpa. E saia dos trilhos do sul quando o alerta de trem piscar!"
+		"Ano de 1932. Você está dentro do Campo de Concentração do Patu, cercado por arame farpado, guardas e holofotes durante a grande seca.",
+		"Converse com os retirantes [ E ] e escape pela brecha na cerca ao norte para buscar Água Limpa, Remédios e Comida para o pessoal aqui dentro!",
+		"Cuidado redobrado: evite os policiais, os holofotes, o arame farpado e o trem nos trilhos ao sul — você tem 3 vidas e precisa descansar nas sombras!"
 	])
 	super._ready()
 
@@ -295,19 +296,34 @@ func _aplicar_dano_arame(pos_cerca: Vector2) -> void:
 
 func _configurar_zonas_de_sombra() -> void:
 	_pontos_sombra.clear()
-	var mundo: Node = find_child("MundoYSort", true, false)
-	if is_instance_valid(mundo):
-		for nome_abrigo: String in ["Abrigo1", "Abrigo2", "Abrigo3"]:
-			var abr: Node2D = mundo.get_node_or_null(nome_abrigo) as Node2D
-			if is_instance_valid(abr):
-				var centro_sombra: Vector2 = abr.global_position + Vector2(0, 26)
-				_pontos_sombra.append(centro_sombra)
-				_criar_visual_sombra(centro_sombra, RAIO_SOMBRA_ABRIGO, "Sombra do Abrigo")
 
-	# Ponto de descanso sombreado extra no pátio leste para ajudar na rota longa
-	var sombra_leste := Vector2(1500, 885)
-	_pontos_sombra.append(sombra_leste)
-	_criar_visual_sombra(sombra_leste, 105.0, "Sombra Fresca")
+	# Zonas de sombra coerentes com o campo cercado e os casarões de pedra
+	var sombras_mapa: Array[Dictionary] = [
+		{"pos": Vector2(340, 990), "raio": RAIO_SOMBRA_ABRIGO, "legenda": "Sombra do Campo"},
+		{"pos": Vector2(1260, 355), "raio": 115.0, "legenda": "Sombra do Casarão"},
+		{"pos": Vector2(1500, 885), "raio": 105.0, "legenda": "Sombra Fresca"},
+	]
+	for s: Dictionary in sombras_mapa:
+		var pos_s: Vector2 = s["pos"]
+		_pontos_sombra.append(pos_s)
+		_criar_visual_sombra(pos_s, float(s["raio"]), String(s["legenda"]))
+
+	# Marcador discreto na brecha entre as cercas ao norte do campo (entre CercaDivisoria2 e CercaDivisoria3)
+	var chao: Node = find_child("Chao", true, false)
+	var pai: Node = chao if is_instance_valid(chao) else self
+	var marcador_brecha := Label.new()
+	marcador_brecha.text = "BRECHA NA CERCA ↑"
+	marcador_brecha.position = Vector2(398, 722)
+	marcador_brecha.size = Vector2(164, 20)
+	marcador_brecha.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	marcador_brecha.z_index = 3
+	marcador_brecha.add_theme_font_override("font", FONTE_HUD)
+	marcador_brecha.add_theme_font_size_override("font_size", 10)
+	marcador_brecha.add_theme_color_override("font_color", Color(1.0, 0.9, 0.55, 0.85))
+	marcador_brecha.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	marcador_brecha.add_theme_constant_override("shadow_offset_x", 1)
+	marcador_brecha.add_theme_constant_override("shadow_offset_y", 1)
+	pai.add_child(marcador_brecha)
 
 
 func _criar_visual_sombra(pos: Vector2, raio: float, legenda: String) -> void:
@@ -758,6 +774,34 @@ func _on_interativo_acionado(item: InterativoTopDown) -> void:
 			_vidas_atuais = mini(MAX_VIDAS, _vidas_atuais + 1)
 			_atualizar_hud_sobrevivencia()
 			mostrar_aviso("Os remédios restauraram +1 vida! (%d/%d vidas)" % [_vidas_atuais, MAX_VIDAS], 3.6)
+	elif item.id_interativo == "comida_mantimentos":
+		mostrar_aviso("Mantimentos coletados! Levando comida para os retirantes do campo.", 3.6)
+	elif item.id_interativo == "npc_retirante":
+		if _objetivos_concluidos >= total_objetivos and not _recursos_entregues:
+			_recursos_entregues = true
+			if is_instance_valid(portal_retorno):
+				portal_retorno.desbloquear_portal()
+			_tocar_som_fase(SOM_VITORIA, 1.0)
+			_atualizar_hud()
+			mostrar_aviso("★ Recursos entregues! Siga pelos trilhos do trem ao sul (leste) para sair [ E ]!", 6.0)
+
+
+func _verificar_conclusao_objetivos() -> void:
+	if _objetivos_concluidos >= total_objetivos and not _recursos_entregues:
+		_tocar_som_fase(SOM_VITORIA, 1.05)
+		_atualizar_hud()
+		mostrar_aviso("★ Você reuniu Água, Remédios e Comida! Volte pela brecha da cerca e entregue aos retirantes [ E ]!", 5.5)
+
+
+func _atualizar_hud() -> void:
+	super._atualizar_hud()
+	if not is_instance_valid(hud_objetivo):
+		return
+	if _objetivos_concluidos >= total_objetivos:
+		if _recursos_entregues:
+			hud_objetivo.text = "Saída revelada! Siga pelos trilhos do trem ao sul [ E ]"
+		else:
+			hud_objetivo.text = "Volte ao campo e entregue os recursos aos retirantes [ E ] (%d/%d)" % [_objetivos_concluidos, total_objetivos]
 
 
 func _checar_colisoes_continuas() -> void:

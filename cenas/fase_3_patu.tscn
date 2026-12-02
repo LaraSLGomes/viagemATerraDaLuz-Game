@@ -9,12 +9,11 @@
 [ext_resource type="Texture2D" path="res://assets/fase3_patu/tile_trilhos_trem.png" id="7_trilhos"]
 [ext_resource type="Texture2D" path="res://assets/fase3_patu/casarao_ingles_pedra.png" id="8_casarao"]
 [ext_resource type="Texture2D" path="res://assets/fase3_patu/cerca_arame_farpado.png" id="9_cerca"]
-[ext_resource type="Texture2D" path="res://assets/fase3_patu/abrigo_retirantes.png" id="10_abrigo"]
 [ext_resource type="Texture2D" path="res://assets/fase3_patu/cantil_agua_limpa.png" id="11_agua"]
 [ext_resource type="Texture2D" path="res://assets/fase3_patu/caixa_remedios.png" id="12_remedios"]
-[ext_resource type="Texture2D" path="res://assets/fase3_patu/chave_trilhos.png" id="13_chave"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_pilha_sacos.png" id="13_comida"]
 [ext_resource type="Texture2D" path="res://assets/fase3_patu/npc_retirante.png" id="14_retirante"]
-[ext_resource type="Texture2D" path="res://assets/fase3_patu/npc_guarda_campo.png" id="15_guarda"]
+[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/npc_policial_01.png" id="15_guarda"]
 [ext_resource type="Texture2D" path="res://assets/topdown_shared/portal_retorno.png" id="16_portal"]
 [ext_resource type="AudioStream" path="res://audios/npcs/fala_sertanejo_1.ogg" id="17_fala"]
 [ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="18_musica"]
@@ -31,9 +30,6 @@ size = Vector2(210, 92)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cerca"]
 size = Vector2(138, 24)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_abrigo"]
-size = Vector2(114, 52)
 
 [sub_resource type="Gradient" id="Gradient_janela_luz"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -161,42 +157,6 @@ texture = ExtResource("8_casarao")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CasaraoIngles3"]
 position = Vector2(0, -34)
 shape = SubResource("RectangleShape2D_casarao")
-
-[node name="Abrigo1" type="StaticBody2D" parent="MundoYSort"]
-position = Vector2(280, 880)
-
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Abrigo1"]
-texture_filter = 1
-position = Vector2(0, -44)
-texture = ExtResource("10_abrigo")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Abrigo1"]
-position = Vector2(0, -16)
-shape = SubResource("RectangleShape2D_abrigo")
-
-[node name="Abrigo2" type="StaticBody2D" parent="MundoYSort"]
-position = Vector2(490, 910)
-
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Abrigo2"]
-texture_filter = 1
-position = Vector2(0, -44)
-texture = ExtResource("10_abrigo")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Abrigo2"]
-position = Vector2(0, -16)
-shape = SubResource("RectangleShape2D_abrigo")
-
-[node name="Abrigo3" type="StaticBody2D" parent="MundoYSort"]
-position = Vector2(730, 895)
-
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Abrigo3"]
-texture_filter = 1
-position = Vector2(0, -44)
-texture = ExtResource("10_abrigo")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Abrigo3"]
-position = Vector2(0, -16)
-shape = SubResource("RectangleShape2D_abrigo")
 
 [node name="CercaDivisoria1" type="StaticBody2D" parent="MundoYSort"]
 position = Vector2(160, 740)
@@ -329,15 +289,15 @@ position = Vector2(410, 1020)
 id_interativo = "npc_retirante"
 nome_exibicao = "Familiar no Campo do Patu"
 tipo = "npc"
-texto_acao = "Conversar"
+texto_acao = "Falar / Entregar Recursos"
 textura = ExtResource("14_retirante")
 offset_visual = Vector2(0, -40)
 flutuar = false
 cor_brilho = Color(0.95, 0.85, 0.65, 1)
-energia_luz = 0.55
+energia_luz = 0.0
 autor_dialogo = "Retirante de 1932"
-falas_dialogo = PackedStringArray("Falar baixo, meu filho... Mais de 16 mil sertanejos estão cercados aqui nos casarões de pedra de Senador Pompeu.", "Você é pequeno e ágil — passa pelas aberturas da cerca de arame onde os adultos não conseguem.", "Pegue o Cantil de Água Limpa e os Remédios perto dos casarões ingleses, e a Chave do Portão dos Trilhos sem cair na luz das lanternas dos guardas!")
-falas_concluido = PackedStringArray("Deus abençoe sua coragem! Com água, remédios e a chave dos trilhos, nossa gente finalmente poderá seguir rumo à liberdade. Vá até o portal ao lado dos trilhos!")
+falas_dialogo = PackedStringArray("Fala baixo... Estamos presos aqui dentro do Campo de Concentração do Patu, cercados por arame farpado e policiais.", "Há uma brecha na cerca logo ali ao norte! Você consegue escapar por ela sem ser visto.", "Por favor, vá até os casarões de pedra lá fora e traga Água Limpa, Remédios e Comida para o nosso pessoal aqui dentro!")
+falas_concluido = PackedStringArray("Deus abençoe sua coragem! Com essa água, os remédios e a comida, nossa gente aqui dentro vai resistir!", "Escute bem: você vai encontrar a saída pelos trilhos do trem lá no sul, a leste! Cuidado com o trem de carga e siga rumo à liberdade!")
 som_interacao = ExtResource("17_fala")
 consumir_ao_interagir = false
 
@@ -351,7 +311,7 @@ textura = ExtResource("11_agua")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(0.45, 0.85, 1, 1)
 autor_dialogo = "Casarão Inglês Oeste"
-falas_dialogo = PackedStringArray("Você recolheu um cantil de água limpa escondido perto do primeiro casarão de pedra!")
+falas_dialogo = PackedStringArray("Você recolheu Água Limpa estocada perto do casarão oeste! Leve de volta ao campo depois de reunir os 3 recursos.")
 
 [node name="Objetivo2_CaixaRemedios" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(1260, 415)
@@ -363,21 +323,21 @@ textura = ExtResource("12_remedios")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(1, 0.55, 0.55, 1)
 autor_dialogo = "Depósito dos Casarões Ingleses"
-falas_dialogo = PackedStringArray("Você encontrou a caixa de remédios para ajudar as pessoas doentes no Campo do Patu!")
+falas_dialogo = PackedStringArray("Você encontrou a Caixa de Remédios para cuidar dos retirantes doentes dentro do Campo do Patu!")
 
-[node name="Objetivo3_ChaveTrilhos" parent="MundoYSort" instance=ExtResource("3_interativo")]
+[node name="Objetivo3_ComidaMantimentos" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(1820, 430)
-id_interativo = "chave_trilhos"
-nome_exibicao = "Chave do Portão dos Trilhos"
+id_interativo = "comida_mantimentos"
+nome_exibicao = "Sacos de Comida e Mantimentos"
 tipo = "objetivo"
-texto_acao = "Pegar Chave"
-textura = ExtResource("13_chave")
+texto_acao = "Pegar Comida"
+textura = ExtResource("13_comida")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(1, 0.88, 0.38, 1)
-autor_dialogo = "Posto dos Guardas"
-titulo_documento = "Registro do Campo do Patu • Senador Pompeu, 1932"
-texto_documento = "\"Ordem do Posto Ferroviário — Seca de 1932:\n\nManter o portão dos trilhos trancado até a troca de turno dos guardas. Água e remédios permanecem estocados nos casarões ingleses de pedra.\"\n\n(Com esta chave em mãos, agora os retirantes podem abrir passagem pelos trilhos de ferro rumo à liberdade!)"
-falas_dialogo = PackedStringArray("Com a chave do portão em mãos, agora os retirantes podem escapar seguindo pelos trilhos de ferro!")
+autor_dialogo = "Armazém dos Policiais • 1932"
+titulo_documento = "Registro de Mantimentos • Campo do Patu, 1932"
+texto_documento = "\"Ordem do Posto de Senador Pompeu — Seca de 1932:\n\nManter a água, os remédios e os sacos de comida trancados nos casarões ingleses fora da cerca.\"\n\n(Você recolheu os mantimentos! Agora volte pela brecha da cerca e entregue tudo aos retirantes dentro do campo!)"
+falas_dialogo = PackedStringArray("Você conseguiu comida e mantimentos para o pessoal dentro do campo!")
 
 [node name="PortalRetornoMuseu" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(1980, 1215)
