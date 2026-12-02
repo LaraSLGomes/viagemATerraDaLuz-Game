@@ -44,33 +44,46 @@ func _enriquecer_ambiente_fase1() -> void:
 	if not is_instance_valid(mundo):
 		return
 
-	# Jangadas pequenas boiando no mar (estritamente na água azul, com animação suave de ondas)
+	# Deixar apenas 1 jangada estática como referência no cais (ocultar a redundante)
+	var j2: Node2D = mundo.get_node_or_null("JangadaMar2") as Node2D
+	if is_instance_valid(j2):
+		j2.visible = false
+
+	# Reduzir escala da pilha de caixas no trapiche para não engolir o jogador
+	var caixas: Node2D = mundo.get_node_or_null("CaixotesNorte1") as Node2D
+	if is_instance_valid(caixas):
+		var sp_cx: Sprite2D = caixas.get_node_or_null("Sprite2D") as Sprite2D
+		if is_instance_valid(sp_cx):
+			sp_cx.scale = Vector2(0.55, 0.55)
+
+	# Jangadas em movimento maiores (0.55) estritamente na área da água (nunca sobre ponte/areia)
 	var tex_jangada: Texture2D = load("res://assets/fase1_processed/jangada_costeira_mar.png") as Texture2D
 	if tex_jangada != null:
-		var pos_jangadas: Array[Vector2] = [
-			Vector2(290, 210),
-			Vector2(980, 195),
-			Vector2(1680, 220),
+		var rotas_mar: Array[Dictionary] = [
+			{"ini": Vector2(180, 150), "fim": Vector2(410, 150), "dur": 5.5},
+			{"ini": Vector2(1660, 165), "fim": Vector2(1940, 165), "dur": 6.2},
 		]
-		for idx: int in range(pos_jangadas.size()):
+		for rm: Dictionary in rotas_mar:
 			var j := Sprite2D.new()
 			j.texture = tex_jangada
 			j.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			j.scale = Vector2(0.32, 0.32)
-			j.position = pos_jangadas[idx]
+			j.scale = Vector2(0.55, 0.55)
+			j.position = rm["ini"]
 			mundo.add_child(j)
 			var tw: Tween = create_tween().set_loops()
-			var dur: float = 1.6 + float(idx) * 0.25
-			tw.tween_property(j, "position:y", pos_jangadas[idx].y + 5.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-			tw.tween_property(j, "position:y", pos_jangadas[idx].y - 5.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tw.tween_property(j, "position:x", (rm["fim"] as Vector2).x, float(rm["dur"])).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tw.tween_property(j, "position:x", (rm["ini"] as Vector2).x, float(rm["dur"])).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			var tw_y: Tween = create_tween().set_loops()
+			tw_y.tween_property(j, "position:y", (rm["ini"] as Vector2).y + 5.0, 1.5).set_trans(Tween.TRANS_SINE)
+			tw_y.tween_property(j, "position:y", (rm["ini"] as Vector2).y - 5.0, 1.5).set_trans(Tween.TRANS_SINE)
 
 	# Props portuários proporcionais ao tamanho do personagem
 	var props: Array[Dictionary] = [
-		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(480, 680), "scale": Vector2(0.55, 0.55)},
-		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(1020, 680), "scale": Vector2(0.55, 0.55)},
-		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(1560, 680), "scale": Vector2(0.55, 0.55)},
-		{"tex": "res://assets/fase1_clean/prop_poste_amarra.png", "pos": Vector2(760, 665), "scale": Vector2(0.55, 0.55)},
-		{"tex": "res://assets/fase1_clean/prop_poste_amarra.png", "pos": Vector2(1340, 665), "scale": Vector2(0.55, 0.55)},
+		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(480, 680), "scale": Vector2(0.5, 0.5)},
+		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(1020, 680), "scale": Vector2(0.5, 0.5)},
+		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(1560, 680), "scale": Vector2(0.5, 0.5)},
+		{"tex": "res://assets/fase1_clean/prop_poste_amarra.png", "pos": Vector2(760, 665), "scale": Vector2(0.5, 0.5)},
+		{"tex": "res://assets/fase1_clean/prop_poste_amarra.png", "pos": Vector2(1340, 665), "scale": Vector2(0.5, 0.5)},
 		{"tex": "res://assets/fase3_patu/novos/sacos_mantimentos.png", "pos": Vector2(540, 735)},
 		{"tex": "res://assets/fase3_patu/novos/barril_madeira.png", "pos": Vector2(820, 710)},
 		{"tex": "res://assets/fase3_patu/novos/balde_madeira.png", "pos": Vector2(865, 722)},

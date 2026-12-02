@@ -86,23 +86,44 @@ func _enriquecer_ambiente_fase2() -> void:
 				tr.z_index = 1
 				chao.add_child(tr)
 
-	# Props do acampamento, vegetação rica e mais morros da Chapada do Araripe
-	var base_novos: String = "res://assets/fase3_patu/novos/"
+	# Reposicionar acampamento de Lampião mais para a esquerda, escondido na mata/serra
+	var npc_lamp: Node2D = mundo.get_node_or_null("NPCLampiao") as Node2D
+	if is_instance_valid(npc_lamp):
+		npc_lamp.position = Vector2(215, 625)
+	var npc_olh: Node2D = mundo.get_node_or_null("NPCOlheiroCangaceiro") as Node2D
+	if is_instance_valid(npc_olh):
+		npc_olh.position = Vector2(335, 645)
+	var npc_ac: Node2D = mundo.get_node_or_null("NPCCangaceiroAcampamento") as Node2D
+	if is_instance_valid(npc_ac):
+		npc_ac.position = Vector2(285, 565)
+	var fogueira: Node2D = mundo.get_node_or_null("FogueiraAcampamento") as Node2D
+	if is_instance_valid(fogueira):
+		fogueira.position = Vector2(265, 610)
+		var sp_fog: Sprite2D = fogueira.get_node_or_null("Sprite2D") as Sprite2D
+		if is_instance_valid(sp_fog):
+			sp_fog.scale = Vector2(1.35, 1.35)
+
+	# Inverter posições: primeiro Balas (sul/centro), depois Mirante/Penhasco (leste/alto antes da caverna)
+	var obj_mirante: Node2D = mundo.get_node_or_null("Objetivo1_MiranteAssobio") as Node2D
+	var obj_municao: Node2D = mundo.get_node_or_null("Objetivo2_CaixaMunicao") as Node2D
+	if is_instance_valid(obj_mirante) and is_instance_valid(obj_municao):
+		var pos_m: Vector2 = obj_mirante.position
+		obj_mirante.position = obj_municao.position
+		obj_municao.position = pos_m
+
+	# Apenas assets autênticos da Chapada/Sertão (sem flores rosas, rede, panelas ou malas)
 	var camp_props: Array[Dictionary] = [
-		{"tex": base_novos + "esteira_palha.png", "pos": Vector2(465, 815)},
-		{"tex": base_novos + "rede_dobrada.png", "pos": Vector2(610, 775)},
-		{"tex": base_novos + "panelas_barro.png", "pos": Vector2(545, 835)},
-		{"tex": base_novos + "moringas_barro.png", "pos": Vector2(415, 760)},
-		{"tex": base_novos + "malas_velhas.png", "pos": Vector2(665, 840)},
+		# Formação rochosa elevada (Mirante/Penhasco) na nova posição do Mirante
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(1820, 680), "scale": Vector2(1.6, 1.4)},
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(1940, 710), "scale": Vector2(1.5, 1.35)},
 		# Morros e paredões rochosos da Chapada do Araripe
-		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(180, 190), "scale": Vector2(1.5, 1.35)},
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(150, 190), "scale": Vector2(1.5, 1.35)},
 		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(490, 160), "scale": Vector2(1.6, 1.4)},
 		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(1050, 150), "scale": Vector2(1.65, 1.45)},
 		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(1860, 210), "scale": Vector2(1.7, 1.5)},
-		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(2040, 520), "scale": Vector2(1.5, 1.35)},
 		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(220, 1240), "scale": Vector2(1.55, 1.4)},
 		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(1740, 1220), "scale": Vector2(1.6, 1.4)},
-		# Vegetação rica e verde da Chapada do Araripe
+		# Vegetação da Chapada/Caatinga (árvores e cactos)
 		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(220, 260)},
 		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(920, 220)},
 		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(1890, 360)},
@@ -112,31 +133,16 @@ func _enriquecer_ambiente_fase2() -> void:
 		{"tex": "res://assets/fase4_iracema/palmeira_carnauba.png", "pos": Vector2(1280, 520)},
 		{"tex": "res://assets/fase4_iracema/palmeira_carnauba.png", "pos": Vector2(1980, 720)},
 		{"tex": "res://assets/fase4_iracema/palmeira_carnauba.png", "pos": Vector2(880, 1180)},
-		{"tex": "res://assets/fase4_iracema/flor_jurema.png", "pos": Vector2(340, 580)},
-		{"tex": "res://assets/fase4_iracema/flor_jurema.png", "pos": Vector2(1020, 760)},
-		{"tex": "res://assets/fase4_iracema/flor_jurema.png", "pos": Vector2(1680, 620)},
-		{"tex": "res://assets/fase2_cariri_novos/veg_01.png", "pos": Vector2(480, 440)},
-		{"tex": "res://assets/fase2_cariri_novos/veg_02.png", "pos": Vector2(1180, 390)},
-		{"tex": "res://assets/fase2_cariri_novos/veg_03.png", "pos": Vector2(1440, 840)},
-		{"tex": "res://assets/fase2_cariri_novos/veg_04.png", "pos": Vector2(740, 960)},
-		{"tex": "res://assets/fase2_cariri_novos/veg_05.png", "pos": Vector2(1320, 1120)},
-		{"tex": "res://assets/fase2_cariri_novos/veg_06.png", "pos": Vector2(260, 960)},
-		{"tex": "res://assets/fase2_cariri_novos/veg_07.png", "pos": Vector2(840, 360)},
-		{"tex": "res://assets/fase2_cariri_novos/veg_08.png", "pos": Vector2(1640, 440)},
-		{"tex": "res://assets/fase2_cariri_novos/veg_09.png", "pos": Vector2(560, 1020)},
-		{"tex": "res://assets/fase2_cariri_novos/veg_10.png", "pos": Vector2(1180, 980)},
-		# Mata fechada e montes escondendo a trupe de Lampião no início da fase
-		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(160, 520)},
-		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(280, 480)},
-		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(590, 470)},
-		{"tex": "res://assets/fase4_iracema/palmeira_carnauba.png", "pos": Vector2(150, 740)},
-		{"tex": "res://assets/fase4_iracema/palmeira_carnauba.png", "pos": Vector2(690, 620)},
-		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(140, 620), "scale": Vector2(1.3, 1.2)},
-		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(680, 520), "scale": Vector2(1.25, 1.15)},
-		# Trupe de Lampião escondida na mata do acampamento (escala proporcional ao jogador!)
-		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_02.png", "pos": Vector2(315, 595), "scale": Vector2(0.18, 0.18)},
-		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_03.png", "pos": Vector2(465, 575), "scale": Vector2(0.18, 0.18)},
-		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_04.png", "pos": Vector2(595, 710), "scale": Vector2(0.18, 0.18)},
+		# Mata fechada e pedras escondendo a trupe de Lampião à esquerda
+		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(120, 510)},
+		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(240, 470)},
+		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(420, 490)},
+		{"tex": "res://assets/fase4_iracema/palmeira_carnauba.png", "pos": Vector2(110, 730)},
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(105, 620), "scale": Vector2(1.3, 1.2)},
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(440, 560), "scale": Vector2(1.2, 1.1)},
+		# Trupe de Lampião escondida na mata do acampamento (escala proporcional)
+		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_02.png", "pos": Vector2(175, 585), "scale": Vector2(0.18, 0.18)},
+		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_03.png", "pos": Vector2(365, 585), "scale": Vector2(0.18, 0.18)},
 	]
 	for p: Dictionary in camp_props:
 		var t: Texture2D = load(String(p["tex"])) as Texture2D

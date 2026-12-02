@@ -216,6 +216,35 @@ func _enriquecer_ambiente_fase3() -> void:
 				sp.z_index = int(p["z"])
 				chao.add_child(sp)
 
+	# Ocultar caixotes/barris que estavam formando a lateral do galpão (substituídos pelas paredes reais)
+	for nome_antigo: String in ["GalpaoBarricadaLeste1", "GalpaoBarricadaLeste2", "GalpaoBarricadaLeste3", "GalpaoBarricadaLeste4", "GalpaoCaixotesCanto", "GalpaoBarrisCanto"]:
+		var no_ant: Node2D = mundo.get_node_or_null(nome_antigo) as Node2D
+		if is_instance_valid(no_ant):
+			no_ant.visible = false
+
+	# Mover os 3 recursos coletáveis para perto das torres de vigia e guardas (furtividade real!)
+	var obj_agua: Node2D = mundo.get_node_or_null("Objetivo1_AguaLimpa") as Node2D
+	if is_instance_valid(obj_agua):
+		obj_agua.position = Vector2(920, 445)
+	var obj_rem: Node2D = mundo.get_node_or_null("Objetivo2_CaixaRemedios") as Node2D
+	if is_instance_valid(obj_rem):
+		obj_rem.position = Vector2(1380, 480)
+	var obj_com: Node2D = mundo.get_node_or_null("Objetivo3_ComidaMantimentos") as Node2D
+	if is_instance_valid(obj_com):
+		obj_com.position = Vector2(1610, 445)
+
+	# Paredes modulares de taipa/tijolo ao redor do Galpão (deixando apenas o buraquinho no norte!)
+	var tex_taipa: Texture2D = load(base_path + "parede_galpao_taipa.png") as Texture2D
+	if tex_taipa != null:
+		var paredes_topo: Array[Vector2] = [Vector2(155, 765), Vector2(290, 765), Vector2(550, 765)]
+		for pt: Vector2 in paredes_topo:
+			var sp_p := Sprite2D.new()
+			sp_p.texture = tex_taipa
+			sp_p.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			sp_p.scale = Vector2(0.82, 0.52)
+			sp_p.position = pt
+			mundo.add_child(sp_p)
+
 	# Props e estruturas com Y-Sort em MundoYSort (organizados por zona narrativa)
 	var mundo_props: Array[Dictionary] = [
 		# Mais retirantes agrupados dentro do galpão (total ~11 pessoas abrigadas)
