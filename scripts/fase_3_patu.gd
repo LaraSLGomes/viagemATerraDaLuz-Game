@@ -308,18 +308,18 @@ func _configurar_zonas_de_sombra() -> void:
 		_pontos_sombra.append(pos_s)
 		_criar_visual_sombra(pos_s, float(s["raio"]), String(s["legenda"]))
 
-	# Marcador discreto na brecha entre as cercas ao norte do campo (entre CercaDivisoria2 e CercaDivisoria3)
+	# Marcador discreto no buraquinho entre as cercas ao norte do galpão
 	var chao: Node = find_child("Chao", true, false)
 	var pai: Node = chao if is_instance_valid(chao) else self
 	var marcador_brecha := Label.new()
-	marcador_brecha.text = "BRECHA NA CERCA ↑"
-	marcador_brecha.position = Vector2(398, 722)
-	marcador_brecha.size = Vector2(164, 20)
+	marcador_brecha.text = "BURAQUINHO NA CERCA ↑"
+	marcador_brecha.position = Vector2(332, 756)
+	marcador_brecha.size = Vector2(176, 20)
 	marcador_brecha.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	marcador_brecha.z_index = 3
 	marcador_brecha.add_theme_font_override("font", FONTE_HUD)
 	marcador_brecha.add_theme_font_size_override("font_size", 10)
-	marcador_brecha.add_theme_color_override("font_color", Color(1.0, 0.9, 0.55, 0.85))
+	marcador_brecha.add_theme_color_override("font_color", Color(1.0, 0.9, 0.55, 0.88))
 	marcador_brecha.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	marcador_brecha.add_theme_constant_override("shadow_offset_x", 1)
 	marcador_brecha.add_theme_constant_override("shadow_offset_y", 1)

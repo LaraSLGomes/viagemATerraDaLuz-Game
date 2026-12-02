@@ -18,6 +18,13 @@
 [ext_resource type="AudioStream" path="res://audios/npcs/fala_sertanejo_1.ogg" id="17_fala"]
 [ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="18_musica"]
 [ext_resource type="Texture2D" path="res://assets/fase3_patu/npc_retirante_2.png" id="19_retirante2"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/tile_tabuas_cais.png" id="20_piso_galpao"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_caixotes_empilhados.png" id="21_caixotes"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_barris_pilha.png" id="22_barris"]
+[ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_caixote_simples.png" id="23_caixote"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_trabalhador_1.png" id="24_trab1"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_trabalhador_2.png" id="25_trab2"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_jangadeiro_lider.png" id="26_lider"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_h"]
 size = Vector2(2280, 40)
@@ -30,6 +37,9 @@ size = Vector2(210, 92)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cerca"]
 size = Vector2(138, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_prop"]
+size = Vector2(68, 72)
 
 [sub_resource type="Gradient" id="Gradient_janela_luz"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -64,6 +74,17 @@ offset_right = 2264.0
 offset_bottom = 1464.0
 mouse_filter = 2
 texture = ExtResource("6_terra")
+stretch_mode = 1
+
+[node name="ChaoGalpaoRetirantes" type="TextureRect" parent="Chao"]
+modulate = Color(0.76, 0.7, 0.64, 1)
+texture_filter = 1
+offset_left = 70.0
+offset_top = 775.0
+offset_right = 635.0
+offset_bottom = 1135.0
+mouse_filter = 2
+texture = ExtResource("20_piso_galpao")
 stretch_mode = 1
 
 [node name="TrilhosFerroSul" type="TextureRect" parent="Chao"]
@@ -159,7 +180,7 @@ position = Vector2(0, -34)
 shape = SubResource("RectangleShape2D_casarao")
 
 [node name="CercaDivisoria1" type="StaticBody2D" parent="MundoYSort"]
-position = Vector2(160, 740)
+position = Vector2(145, 775)
 
 [node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaDivisoria1"]
 texture_filter = 1
@@ -171,7 +192,7 @@ position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cerca")
 
 [node name="CercaDivisoria2" type="StaticBody2D" parent="MundoYSort"]
-position = Vector2(310, 740)
+position = Vector2(290, 775)
 
 [node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaDivisoria2"]
 texture_filter = 1
@@ -183,7 +204,7 @@ position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cerca")
 
 [node name="CercaDivisoria3" type="StaticBody2D" parent="MundoYSort"]
-position = Vector2(650, 740)
+position = Vector2(550, 775)
 
 [node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaDivisoria3"]
 texture_filter = 1
@@ -243,7 +264,7 @@ position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cerca")
 
 [node name="CercaTrilhos1" type="StaticBody2D" parent="MundoYSort"]
-position = Vector2(360, 1140)
+position = Vector2(145, 1140)
 
 [node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaTrilhos1"]
 texture_filter = 1
@@ -253,6 +274,98 @@ texture = ExtResource("9_cerca")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaTrilhos1"]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cerca")
+
+[node name="CercaGalpaoSul2" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(290, 1140)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaGalpaoSul2"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaGalpaoSul2"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="CercaGalpaoSul3" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(435, 1140)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaGalpaoSul3"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaGalpaoSul3"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="CercaGalpaoSul4" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(580, 1140)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CercaGalpaoSul4"]
+texture_filter = 1
+position = Vector2(0, -24)
+texture = ExtResource("9_cerca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaGalpaoSul4"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_cerca")
+
+[node name="GalpaoBarricadaLeste1" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(635, 845)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/GalpaoBarricadaLeste1"]
+texture_filter = 1
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("21_caixotes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/GalpaoBarricadaLeste1"]
+shape = SubResource("RectangleShape2D_prop")
+
+[node name="GalpaoBarricadaLeste2" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(635, 935)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/GalpaoBarricadaLeste2"]
+texture_filter = 1
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("22_barris")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/GalpaoBarricadaLeste2"]
+shape = SubResource("RectangleShape2D_prop")
+
+[node name="GalpaoBarricadaLeste3" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(635, 1025)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/GalpaoBarricadaLeste3"]
+texture_filter = 1
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("21_caixotes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/GalpaoBarricadaLeste3"]
+shape = SubResource("RectangleShape2D_prop")
+
+[node name="GalpaoBarricadaLeste4" type="StaticBody2D" parent="MundoYSort"]
+position = Vector2(635, 1095)
+
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/GalpaoBarricadaLeste4"]
+texture_filter = 1
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("23_caixote")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/GalpaoBarricadaLeste4"]
+shape = SubResource("RectangleShape2D_prop")
+
+[node name="GalpaoCaixotesCanto" type="Sprite2D" parent="MundoYSort"]
+texture_filter = 1
+position = Vector2(115, 855)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("21_caixotes")
+
+[node name="GalpaoBarrisCanto" type="Sprite2D" parent="MundoYSort"]
+texture_filter = 1
+position = Vector2(115, 1065)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("22_barris")
 
 [node name="CercaTrilhos2" type="StaticBody2D" parent="MundoYSort"]
 position = Vector2(880, 1140)
@@ -280,14 +393,36 @@ shape = SubResource("RectangleShape2D_cerca")
 
 [node name="NPCRetiranteMae" type="Sprite2D" parent="MundoYSort"]
 texture_filter = 1
-position = Vector2(360, 1045)
+position = Vector2(345, 985)
 texture = ExtResource("19_retirante2")
 flip_h = true
+
+[node name="NPCRetiranteTrabalhador1" type="Sprite2D" parent="MundoYSort"]
+texture_filter = 1
+position = Vector2(205, 905)
+texture = ExtResource("24_trab1")
+
+[node name="NPCRetiranteTrabalhador2" type="Sprite2D" parent="MundoYSort"]
+texture_filter = 1
+position = Vector2(250, 935)
+texture = ExtResource("25_trab2")
+flip_h = true
+
+[node name="NPCRetiranteLider" type="Sprite2D" parent="MundoYSort"]
+texture_filter = 1
+position = Vector2(495, 1020)
+texture = ExtResource("26_lider")
+flip_h = true
+
+[node name="NPCRetiranteVigia" type="Sprite2D" parent="MundoYSort"]
+texture_filter = 1
+position = Vector2(530, 915)
+texture = ExtResource("19_retirante2")
 
 [node name="NPCRetirante" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(410, 1020)
 id_interativo = "npc_retirante"
-nome_exibicao = "Familiar no Campo do Patu"
+nome_exibicao = "Familiar no Galpão do Patu"
 tipo = "npc"
 texto_acao = "Falar / Entregar Recursos"
 textura = ExtResource("14_retirante")
@@ -296,8 +431,8 @@ flutuar = false
 cor_brilho = Color(0.95, 0.85, 0.65, 1)
 energia_luz = 0.0
 autor_dialogo = "Retirante de 1932"
-falas_dialogo = PackedStringArray("Fala baixo... Estamos presos aqui dentro do Campo de Concentração do Patu, cercados por arame farpado e policiais.", "Há uma brecha na cerca logo ali ao norte! Você consegue escapar por ela sem ser visto.", "Por favor, vá até os casarões de pedra lá fora e traga Água Limpa, Remédios e Comida para o nosso pessoal aqui dentro!")
-falas_concluido = PackedStringArray("Deus abençoe sua coragem! Com essa água, os remédios e a comida, nossa gente aqui dentro vai resistir!", "Escute bem: você vai encontrar a saída pelos trilhos do trem lá no sul, a leste! Cuidado com o trem de carga e siga rumo à liberdade!")
+falas_dialogo = PackedStringArray("Fala baixo... Estamos presos aqui dentro deste galpão cercado no Campo do Patu, vigiados por policiais.", "Tem um buraquinho na cerca logo ali ao norte! Você consegue passar por ele sem encostar no arame farpado.", "Por favor, vá até os casarões lá fora e traga Água Limpa, Remédios e Comida para todos nós aqui dentro!")
+falas_concluido = PackedStringArray("Deus abençoe sua coragem! Com essa água, os remédios e a comida, toda a nossa gente aqui no galpão vai resistir!", "Escute bem: você vai encontrar a saída pelos trilhos do trem lá no sul, a leste! Cuidado com o trem de carga e siga rumo à liberdade!")
 som_interacao = ExtResource("17_fala")
 consumir_ao_interagir = false
 
