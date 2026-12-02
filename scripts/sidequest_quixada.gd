@@ -454,27 +454,30 @@ func _fechar_configuracoes() -> void:
 func _configurar_atos_et_quixada() -> void:
 	var base_qx: String = "res://assets/sidequest_quixada/novos/"
 
-	# --- ATO 1: Monólito em espaço livre + ET à frente dele olhando os cristais ---
-	var monolito := Sprite2D.new()
-	monolito.name = "MonolitoDescoberta"
-	monolito.texture = load(base_qx + "monolito_quixada.png") as Texture2D
-	monolito.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	monolito.position = Vector2(510, 442)
-	monolito.z_index = 0
-	add_child(monolito)
+	# --- ATO 1: Cristais ao redor da pedra inicial + ET observando os cristais ---
+	var tex_cristal: Texture2D = load(base_qx + "peca_cristal.png") as Texture2D
+	if tex_cristal != null:
+		for pos_c: Vector2 in [Vector2(475, 535), Vector2(510, 542), Vector2(540, 530)]:
+			var cr := Sprite2D.new()
+			cr.texture = tex_cristal
+			cr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			cr.scale = Vector2(0.55, 0.55)
+			cr.position = pos_c
+			cr.z_index = 0
+			add_child(cr)
 
 	_sprite_et = Sprite2D.new()
 	_sprite_et.name = "ETDescoberta"
 	_sprite_et.texture = load(base_qx + "et_coletando.png") as Texture2D
 	_sprite_et.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_sprite_et.scale = Vector2(1.45, 1.45)
-	_sprite_et.position = Vector2(435, 492)
-	_sprite_et.z_index = 2
+	_sprite_et.position = Vector2(430, 515)
+	_sprite_et.z_index = 1
 	add_child(_sprite_et)
 
 	var area_et := Area2D.new()
 	area_et.name = "AreaGatilhoET"
-	area_et.position = Vector2(435, 492)
+	area_et.position = Vector2(430, 515)
 	var col_et := CollisionShape2D.new()
 	var rect_et := RectangleShape2D.new()
 	rect_et.size = Vector2(210, 180)
@@ -513,18 +516,18 @@ func _configurar_atos_et_quixada() -> void:
 			if is_instance_valid(sp_o):
 				sp_o.texture = tex_nave
 
-	# --- Bancada / Rádio Antigo com folga antes do Portal ([ E ] Usar Comunicador) ---
+	# --- Bancada / Rádio Antigo apoiado no chão e atrás do personagem ([ E ] Usar Comunicador) ---
 	var bancada := Sprite2D.new()
 	bancada.name = "BancadaComunicador"
 	bancada.texture = load(base_qx + "comunicador_bancada.png") as Texture2D
 	bancada.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	bancada.position = Vector2(2920, 488)
-	bancada.z_index = 0
+	bancada.position = Vector2(2920, 540)
+	bancada.z_index = -1
 	add_child(bancada)
 
 	var area_com := Area2D.new()
 	area_com.name = "AreaComunicador"
-	area_com.position = Vector2(2920, 488)
+	area_com.position = Vector2(2920, 540)
 	var col_com := CollisionShape2D.new()
 	var rect_com := RectangleShape2D.new()
 	rect_com.size = Vector2(140, 140)
@@ -733,12 +736,12 @@ func _construir_ui_radio() -> void:
 	radio_stage.add_child(img_radio)
 
 	_slots_radio.clear()
-	# Buraco 1 (Esquerda): somente o Cristal Brilhante
+	# Buraco 1 (Esquerda): somente o Cristal Brilhante (ajustado ao quadrado do rádio)
 	var slot_esq := PanelContainer.new()
-	slot_esq.position = Vector2(68, 52)
-	slot_esq.size = Vector2(66, 56)
+	slot_esq.position = Vector2(78, 66)
+	slot_esq.size = Vector2(44, 40)
 	var sb_sl := StyleBoxFlat.new()
-	sb_sl.bg_color = Color(0.05, 0.16, 0.22, 0.55)
+	sb_sl.bg_color = Color(0.05, 0.16, 0.22, 0.48)
 	sb_sl.border_width_left = 2
 	sb_sl.border_width_top = 2
 	sb_sl.border_width_right = 2
@@ -751,24 +754,24 @@ func _construir_ui_radio() -> void:
 	lb1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lb1.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lb1.add_theme_font_override("font", FONTE_QX)
-	lb1.add_theme_font_size_override("font_size", 8)
+	lb1.add_theme_font_size_override("font_size", 7)
 	lb1.add_theme_color_override("font_color", Color(0.75, 0.98, 1.0, 1.0))
 	slot_esq.add_child(lb1)
 	radio_stage.add_child(slot_esq)
 	_slots_radio["cristal"] = slot_esq
 
-	# Buraco 2 (Direita): Válvula + Fio de Cobre juntos!
+	# Buraco 2 (Direita): Válvula + Fio de Cobre juntos (ajustado ao quadrado do rádio)
 	var slot_dir := PanelContainer.new()
-	slot_dir.position = Vector2(142, 52)
-	slot_dir.size = Vector2(72, 56)
+	slot_dir.position = Vector2(128, 66)
+	slot_dir.size = Vector2(44, 40)
 	slot_dir.add_theme_stylebox_override("panel", sb_sl.duplicate())
 	var lb2 := Label.new()
 	lb2.name = "Lbl"
-	lb2.text = "VÁLVULA\n+ FIO"
+	lb2.text = "VÁLV.\n+ FIO"
 	lb2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lb2.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lb2.add_theme_font_override("font", FONTE_QX)
-	lb2.add_theme_font_size_override("font_size", 8)
+	lb2.add_theme_font_size_override("font_size", 7)
 	lb2.add_theme_color_override("font_color", Color(1.0, 0.92, 0.6, 1.0))
 	slot_dir.add_child(lb2)
 	radio_stage.add_child(slot_dir)
