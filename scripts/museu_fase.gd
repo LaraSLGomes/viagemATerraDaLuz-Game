@@ -215,18 +215,24 @@ func _executar_retorno_de_quadro(retorno_id: String) -> void:
 	sfx.play()
 	sfx.finished.connect(sfx.queue_free)
 
-	# Se todos os quadros-portais foram concluídos, dispara automaticamente o Evento Final!
+	# Se todos os 3 quadros principais foram concluídos:
 	if _todos_quadros_portais_concluidos():
-		_bloquear_player(true)
-		get_tree().create_timer(0.85).timeout.connect(_iniciar_evento_final)
-		return
+		if _todos_minigames_concluidos():
+			# Concluiu tudo (3 quadros + 2 mini-games): dispara o Evento Final automaticamente!
+			_bloquear_player(true)
+			get_tree().create_timer(0.85).timeout.connect(_iniciar_evento_final)
+			return
+		else:
+			# Ainda há mini-games disponíveis: deixa o jogador livre para jogar ou encerrar com a Professora Sofia!
+			_mostrar_aviso_museu("★ Todos os 3 quadros principais concluídos! Você ainda pode jogar o Livro de Iracema e a Vitrine de Quixadá na ala leste, ou falar com a Professora Sofia [ E ] para encerrar a excursão!", 7.5)
+			return
 
 	# Reavalia os portais e anuncia o próximo quadro desbloqueado
 	var proximo_portal: QuadroHistorico = _obter_portal_ativo_atual()
 	if is_instance_valid(proximo_portal):
 		_mostrar_aviso_museu("Obra concluída! Novo quadro iluminado na galeria: %s!" % proximo_portal.titulo_obra, 5.5)
 	else:
-		_mostrar_aviso_museu("Todas as obras da galeria foram concluídas! Fale com a Professora Sofia [ E ]!", 6.0)
+		_mostrar_aviso_museu("Todas as obras da galeria foram concluídas! Fale com a Professora Sofia [ E ] para encerrar a excursão!", 6.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -641,6 +647,23 @@ func _todos_quadros_portais_concluidos() -> bool:
 				if not concluidas.has(q.id_fase_portal):
 					return false
 	return total_portais > 0
+
+
+func _todos_minigames_concluidos() -> bool:
+	var g: Node = get_node_or_null("/root/Global")
+	if not is_instance_valid(g):
+		return false
+	var fc: Variant = g.get("fases_concluidas")
+	if not (fc is Array):
+		return false
+	var concluidas: Array = fc as Array
+	var total_mini: int = 0
+	for no_exp in get_tree().get_nodes_in_group("expositores_minigame"):
+		total_mini += 1
+		var id_mini: String = str(no_exp.get("id_fase_minigame"))
+		if not concluidas.has(id_mini):
+			return false
+	return total_mini > 0
 
 
 func _iniciar_evento_final() -> void:
