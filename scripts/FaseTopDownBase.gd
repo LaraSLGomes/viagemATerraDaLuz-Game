@@ -16,6 +16,9 @@ const SOM_PORTAL: AudioStream = preload("res://audios/personagem/portal_quadro.o
 @export var mensagem_alerta_stealth: String = "Você foi avistado! Esconda-se atrás das rochas e tente passar sem ser visto."
 @export var texto_abertura_autor: String = "Diário Mágico"
 @export var falas_abertura: PackedStringArray = PackedStringArray()
+@export var usar_sistema_vidas_padrao: bool = true
+
+const FONTE_HUD_BASE: FontFile = preload("res://assets/fonts/RevMiniPixel.ttf")
 
 var _objetivos_concluidos: int = 0
 var _dialogo_ativo: bool = false
@@ -27,6 +30,16 @@ var _tween_texto: Tween
 var _em_transicao: bool = false
 var _documento_aberto: bool = false
 var _sfx_fase: AudioStreamPlayer
+
+var _max_vidas_base: int = 3
+var _vidas_base: int = 3
+var _derrota_base_ativa: bool = false
+var _layer_vidas_base: CanvasLayer
+var _label_vidas_base: Label
+var _pips_vidas_base: Array[Panel] = []
+var _painel_derrota_base: Control
+var _label_titulo_derrota_base: Label
+var _label_motivo_derrota_base: Label
 
 @onready var player: PlayerTopDown = find_child("PlayerTopDown", true, false) as PlayerTopDown
 @onready var options_menu: Control = find_child("options_menu", true, false) as Control
@@ -104,6 +117,8 @@ func _ready() -> void:
 			pat.jogador_detectado.connect(_on_jogador_detectado)
 
 	_atualizar_hud()
+	if usar_sistema_vidas_padrao:
+		_criar_hud_vidas_padrao()
 
 	# Fade-in cinematográfico
 	if is_instance_valid(fade_rect):
@@ -132,6 +147,14 @@ func _eh_tecla_interagir(event: InputEvent) -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _derrota_base_ativa:
+		if event is InputEventKey and event.is_pressed() and not event.is_echo():
+			var k: InputEventKey = event as InputEventKey
+			if k.keycode == KEY_R or k.physical_keycode == KEY_R or event.is_action_pressed("ui_accept"):
+				_em_transicao = true
+				get_tree().reload_current_scene()
+				get_viewport().set_input_as_handled()
+		return
 	if _em_transicao:
 		return
 
@@ -256,8 +279,16 @@ func _verificar_conclusao_objetivos() -> void:
 
 
 func _on_jogador_detectado(_patrulha: PatrulhaTopDown) -> void:
-	if _em_transicao or _dialogo_ativo:
+	if _em_transicao or _dialogo_ativo or _derrota_base_ativa:
 		return
+	if usar_sistema_vidas_padrao:
+		perder_vida_base(
+			mensagem_alerta_stealth,
+			"CAPTURADO!",
+			mensagem_alerta_stealth
+		)
+		if _derrota_base_ativa:
+			return
 	if is_instance_valid(player):
 		player.aplicar_tremor_camera(6.0, 0.3)
 		player.bloqueado = true
@@ -265,10 +296,12 @@ func _on_jogador_detectado(_patrulha: PatrulhaTopDown) -> void:
 		tw.tween_property(player, "modulate", Color(1.0, 0.45, 0.45, 1.0), 0.15)
 		tw.tween_property(player, "modulate", Color.WHITE, 0.2)
 		tw.tween_callback(func() -> void:
-			player.global_position = ponto_seguro_stealth
-			player.bloqueado = false
+			if not _derrota_base_ativa and is_instance_valid(player):
+				player.global_position = ponto_seguro_stealth
+				player.bloqueado = false
 		)
-	mostrar_aviso(mensagem_alerta_stealth, 3.6)
+	if not usar_sistema_vidas_padrao:
+		mostrar_aviso(mensagem_alerta_stealth, 3.6)
 
 
 func _atualizar_hud() -> void:
@@ -503,5 +536,181 @@ func _abrir_configuracoes() -> void:
 func _fechar_configuracoes() -> void:
 	if is_instance_valid(options_menu):
 		options_menu.visible = false
-		if is_instance_valid(player) and not _dialogo_ativo:
+		if is_instance_valid(player) and not _dialogo_ativo and not _derrota_base_ativa:
 			player.bloqueado = false
+
+
+# ==============================================================================
+# SISTEMA PADRÃO DE 3 VIDAS E GAME OVER (TODAS AS FASES TOP-DOWN)
+# ==============================================================================
+
+func _criar_hud_vidas_padrao() -> void:
+	_layer_vidas_base = CanvasLayer.new()
+	_layer_vidas_base.layer = 16
+	add_child(_layer_vidas_base)
+
+	var painel := PanelContainer.new()
+	painel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	painel.offset_left = -210.0
+	painel.offset_top = 74.0
+	painel.offset_right = -18.0
+	painel.offset_bottom = 114.0
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.11, 0.08, 0.06, 0.88)
+	sb.border_width_left = 2
+	sb.border_width_top = 2
+	sb.border_width_right = 2
+	sb.border_width_bottom = 2
+	sb.border_color = Color(0.84, 0.67, 0.36, 0.9)
+	sb.corner_radius_top_left = 7
+	sb.corner_radius_top_right = 7
+	sb.corner_radius_bottom_right = 7
+	sb.corner_radius_bottom_left = 7
+	sb.content_margin_left = 10.0
+	sb.content_margin_right = 10.0
+	sb.content_margin_top = 6.0
+	sb.content_margin_bottom = 6.0
+	painel.add_theme_stylebox_override("panel", sb)
+	_layer_vidas_base.add_child(painel)
+
+	var hbox := HBoxContainer.new()
+	hbox.add_theme_constant_override("separation", 6)
+	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	painel.add_child(hbox)
+
+	_label_vidas_base = Label.new()
+	_label_vidas_base.text = "VIDAS: 3/3"
+	_label_vidas_base.add_theme_font_override("font", FONTE_HUD_BASE)
+	_label_vidas_base.add_theme_font_size_override("font_size", 11)
+	_label_vidas_base.add_theme_color_override("font_color", Color(1.0, 0.93, 0.78, 1.0))
+	hbox.add_child(_label_vidas_base)
+
+	_pips_vidas_base.clear()
+	for i: int in range(_max_vidas_base):
+		var pip := Panel.new()
+		pip.custom_minimum_size = Vector2(14, 14)
+		hbox.add_child(pip)
+		_pips_vidas_base.append(pip)
+
+	# Painel de Derrota (Game Over)
+	_painel_derrota_base = ColorRect.new()
+	_painel_derrota_base.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_painel_derrota_base.color = Color(0.06, 0.03, 0.03, 0.84)
+	_painel_derrota_base.visible = false
+	_layer_vidas_base.add_child(_painel_derrota_base)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_painel_derrota_base.add_child(center)
+
+	var card := PanelContainer.new()
+	card.custom_minimum_size = Vector2(460, 230)
+	var sb_card := sb.duplicate() as StyleBoxFlat
+	sb_card.border_color = Color(0.92, 0.35, 0.28, 0.95)
+	sb_card.content_margin_left = 22.0
+	sb_card.content_margin_right = 22.0
+	sb_card.content_margin_top = 18.0
+	sb_card.content_margin_bottom = 18.0
+	card.add_theme_stylebox_override("panel", sb_card)
+	center.add_child(card)
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 12)
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	card.add_child(vbox)
+
+	_label_titulo_derrota_base = Label.new()
+	_label_titulo_derrota_base.text = "VOCÊ FOI DERROTADO!"
+	_label_titulo_derrota_base.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label_titulo_derrota_base.add_theme_font_override("font", FONTE_HUD_BASE)
+	_label_titulo_derrota_base.add_theme_font_size_override("font_size", 18)
+	_label_titulo_derrota_base.add_theme_color_override("font_color", Color(1.0, 0.42, 0.34, 1.0))
+	vbox.add_child(_label_titulo_derrota_base)
+
+	_label_motivo_derrota_base = Label.new()
+	_label_motivo_derrota_base.text = "Suas vidas acabaram! Tente novamente."
+	_label_motivo_derrota_base.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label_motivo_derrota_base.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_label_motivo_derrota_base.add_theme_font_override("font", FONTE_HUD_BASE)
+	_label_motivo_derrota_base.add_theme_font_size_override("font_size", 11)
+	_label_motivo_derrota_base.add_theme_color_override("font_color", Color(0.95, 0.9, 0.82, 1.0))
+	vbox.add_child(_label_motivo_derrota_base)
+
+	var botoes := HBoxContainer.new()
+	botoes.alignment = BoxContainer.ALIGNMENT_CENTER
+	botoes.add_theme_constant_override("separation", 14)
+	vbox.add_child(botoes)
+
+	var btn_retry := Button.new()
+	btn_retry.text = "Tentar Novamente [R]"
+	btn_retry.add_theme_font_override("font", FONTE_HUD_BASE)
+	btn_retry.add_theme_font_size_override("font_size", 11)
+	btn_retry.pressed.connect(func() -> void:
+		_em_transicao = true
+		get_tree().reload_current_scene()
+	)
+	botoes.add_child(btn_retry)
+
+	var btn_museu := Button.new()
+	btn_museu.text = "Voltar ao Museu"
+	btn_museu.add_theme_font_override("font", FONTE_HUD_BASE)
+	btn_museu.add_theme_font_size_override("font_size", 11)
+	btn_museu.pressed.connect(func() -> void:
+		_em_transicao = true
+		get_tree().change_scene_to_file(CENA_MUSEU)
+	)
+	botoes.add_child(btn_museu)
+
+	_atualizar_hud_vidas_base()
+
+
+func _atualizar_hud_vidas_base() -> void:
+	if is_instance_valid(_label_vidas_base):
+		_label_vidas_base.text = "VIDAS: %d/%d" % [_vidas_base, _max_vidas_base]
+	for i: int in range(_pips_vidas_base.size()):
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(0.92, 0.25, 0.22, 1.0) if i < _vidas_base else Color(0.24, 0.16, 0.15, 0.75)
+		sb.border_width_left = 1
+		sb.border_width_top = 1
+		sb.border_width_right = 1
+		sb.border_width_bottom = 1
+		sb.border_color = Color(1.0, 0.85, 0.55, 0.85)
+		sb.corner_radius_top_left = 3
+		sb.corner_radius_top_right = 3
+		sb.corner_radius_bottom_right = 3
+		sb.corner_radius_bottom_left = 3
+		_pips_vidas_base[i].add_theme_stylebox_override("panel", sb)
+
+
+func perder_vida_base(motivo_aviso: String, titulo_derrota: String = "VOCÊ FOI DERROTADO!", motivo_derrota: String = "Suas vidas acabaram! Tente novamente com cuidado.") -> void:
+	if not usar_sistema_vidas_padrao or _derrota_base_ativa or _em_transicao:
+		return
+	_vidas_base = maxi(0, _vidas_base - 1)
+	_atualizar_hud_vidas_base()
+	if _vidas_base <= 0:
+		_acionar_derrota_base(titulo_derrota, motivo_derrota)
+	else:
+		mostrar_aviso("%s (Vidas: %d/%d)" % [motivo_aviso, _vidas_base, _max_vidas_base], 3.4)
+
+
+func restaurar_vidas_base() -> void:
+	_vidas_base = _max_vidas_base
+	_atualizar_hud_vidas_base()
+
+
+func _acionar_derrota_base(titulo: String, motivo: String) -> void:
+	if _derrota_base_ativa or _em_transicao:
+		return
+	_derrota_base_ativa = true
+	if is_instance_valid(player):
+		player.bloqueado = true
+		player.modulate = Color(1.0, 0.4, 0.4, 1.0)
+	if is_instance_valid(_label_titulo_derrota_base):
+		_label_titulo_derrota_base.text = titulo
+	if is_instance_valid(_label_motivo_derrota_base):
+		_label_motivo_derrota_base.text = motivo
+	if is_instance_valid(_painel_derrota_base):
+		_painel_derrota_base.visible = true
+		_painel_derrota_base.modulate.a = 0.0
+		var tw: Tween = create_tween()
+		tw.tween_property(_painel_derrota_base, "modulate:a", 1.0, 0.3)

@@ -86,6 +86,7 @@ func _ready() -> void:
 		"Converse com os retirantes [ E ] e escape pela brecha na cerca ao norte para buscar Água Limpa, Remédios e Comida para o pessoal aqui dentro!",
 		"Cuidado redobrado: evite os policiais, os holofotes, o arame farpado e o trem nos trilhos ao sul — você tem 3 vidas e precisa descansar nas sombras!"
 	])
+	usar_sistema_vidas_padrao = false
 	super._ready()
 
 	_sfx_perigo = AudioStreamPlayer.new()
