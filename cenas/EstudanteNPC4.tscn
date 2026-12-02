@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://ceqlea4yip51n"]
+
+[ext_resource type="Script" uid="uid://5h1vjdd2buen" path="res://scripts/EstudanteFigurante.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dcxm3tptf0we5" path="res://assets/Museu Sprites/npc_4/idle_0.png" id="2_idle0"]
+[ext_resource type="Texture2D" uid="uid://cxg048b76r6f8" path="res://assets/Museu Sprites/npc_4/idle_1.png" id="3_idle1"]
+[ext_resource type="Texture2D" uid="uid://dcdrcles02ljx" path="res://assets/Museu Sprites/npc_4/idle_2.png" id="4_idle2"]
+[ext_resource type="Texture2D" uid="uid://tp8gcq58n1vh" path="res://assets/Museu Sprites/npc_4/andando_1.png" id="6_walk1"]
+[ext_resource type="Texture2D" uid="uid://8xgas1owaqk3" path="res://assets/Museu Sprites/npc_4/andando_2.png" id="7_walk2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_npc4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_walk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_walk2")
+}],
+"loop": 1,
+"name": &"andando",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_idle1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_idle2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_npc4"]
+radius = 24.0
+height = 140.0
+
+[node name="EstudanteNPC4" type="CharacterBody2D" unique_id=105257968]
+z_index = 6
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1237676673]
+position = Vector2(0, -48)
+scale = Vector2(0.32, 0.32)
+sprite_frames = SubResource("SpriteFrames_npc4")
+animation = &"andando"
+autoplay = "idle"
+frame_progress = 0.5071749
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=462530974]
+position = Vector2(0, -48)
+shape = SubResource("CapsuleShape2D_npc4")
+disabled = true

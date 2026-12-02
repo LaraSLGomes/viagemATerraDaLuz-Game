@@ -10,7 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://c7m5p2q0w8k4y" path="res://cenas/ProfessoraNPC.tscn" id="8_professora"]
 [ext_resource type="Texture2D" uid="uid://bkcv3cy3bwqcv" path="res://assets/manual.jpg" id="9_2pyqi"]
 [ext_resource type="PackedScene" uid="uid://bquadrohist01" path="res://cenas/QuadroHistorico.tscn" id="10_quadro"]
-[ext_resource type="PackedScene" uid="uid://mkcbi7yxxq4s" path="res://cenas/EstudanteFigurante.tscn" id="11_estudante"]
+[ext_resource type="PackedScene" path="res://cenas/EstudanteNPC1.tscn" id="11_estudante1"]
+[ext_resource type="PackedScene" path="res://cenas/EstudanteNPC2.tscn" id="11_estudante2"]
+[ext_resource type="PackedScene" path="res://cenas/EstudanteNPC3.tscn" id="11_estudante3"]
+[ext_resource type="PackedScene" path="res://cenas/EstudanteNPC4.tscn" id="11_estudante4"]
 [ext_resource type="Texture2D" uid="uid://dl8lblmv8sml3" path="res://assets/quadros/parede_obra_1.png" id="12_tex_dragao"]
 [ext_resource type="Texture2D" uid="uid://3hl0xi5ghfua" path="res://assets/quadros/parede_obra_2.png" id="13_tex_greve"]
 [ext_resource type="Texture2D" uid="uid://8awivt2mqgox" path="res://assets/quadros/parede_obra_3.png" id="14_tex_redencao"]
@@ -353,54 +356,34 @@ cor_luz_ativa = Color(0.56, 0.86, 1, 1)
 [node name="PlayerMuseu" parent="." unique_id=1715880864 instance=ExtResource("4_player_menino")]
 visible = false
 modulate = Color(1, 1, 1, 0)
-z_index = 5
+z_index = 2
 position = Vector2(380, 520)
 
 [node name="EstudantesFigurantes" type="Node2D" parent="." unique_id=1390018971]
 
-[node name="Estudante1" parent="EstudantesFigurantes" unique_id=1634966050 instance=ExtResource("11_estudante")]
+[node name="Estudante1" parent="EstudantesFigurantes" unique_id=1634966050 instance=ExtResource("11_estudante1")]
 position = Vector2(1405, 514)
 limite_min_x = 420.0
-limite_max_x = 1100.0
-sexo_npc = "feminina"
-estilo_cabelo_npc = "ondulado"
+limite_max_x = 1400.0
 falas_personalizadas = PackedStringArray("Aff, sem sinal de Wi-Fi aqui...", "Que horas vai ser o lanche?", "Olha, a prof Sofia tá chamando atenção!", "Aquele retrato do Dragão do Mar é incrível!")
 
-[node name="Estudante2" parent="EstudantesFigurantes" unique_id=1299032155 instance=ExtResource("11_estudante")]
-position = Vector2(1680, 520)
-limite_min_x = 1220.0
-limite_max_x = 2050.0
-estilo_cabelo_npc = "crespo_curto"
+[node name="Estudante2" parent="EstudantesFigurantes" unique_id=1299032155 instance=ExtResource("11_estudante2")]
+position = Vector2(1880, 520)
+limite_min_x = 1500.0
+limite_max_x = 2600.0
 falas_personalizadas = PackedStringArray("Gente, o quadro do Dragão do Mar tá brilhando?!", "Olha quantas jangadas no porto!", "Vou anotar isso pro trabalho de História!")
 
-[node name="Estudante3" parent="EstudantesFigurantes" unique_id=1971698263 instance=ExtResource("11_estudante")]
-position = Vector2(2580, 520)
-limite_min_x = 2280.0
-limite_max_x = 3150.0
-sexo_npc = "feminina"
+[node name="Estudante3" parent="EstudantesFigurantes" unique_id=1971698263 instance=ExtResource("11_estudante3")]
+position = Vector2(3080, 520)
+limite_min_x = 2700.0
+limite_max_x = 3980.0
 falas_personalizadas = PackedStringArray("1884! O Ceará aboliu 4 anos antes da Lei Áurea!", "Essa Carta de Alforria me deu arrepio...", "Deixa eu tirar uma foto dessa obra!")
 
-[node name="Estudante4" parent="EstudantesFigurantes" unique_id=1761288447 instance=ExtResource("11_estudante")]
-position = Vector2(3580, 520)
-limite_min_x = 3350.0
-limite_max_x = 3980.0
-estilo_cabelo_npc = "longo"
-falas_personalizadas = PackedStringArray("Olha o quadro do Cariri e da Chapada!", "Minha bateria tá em 12%...", "Eu já ouvi meu avô contar histórias de Lampião!")
-
-[node name="Estudante5" parent="EstudantesFigurantes" unique_id=798498427 instance=ExtResource("11_estudante")]
-position = Vector2(4280, 520)
+[node name="Estudante4" parent="EstudantesFigurantes" unique_id=1761288447 instance=ExtResource("11_estudante4")]
+position = Vector2(4480, 520)
 limite_min_x = 4020.0
-limite_max_x = 4620.0
-sexo_npc = "feminina"
-estilo_cabelo_npc = "crespo_grande"
-falas_personalizadas = PackedStringArray("Nossa, eu não conhecia a história do Campo do Patu...", "Esse corredor é gigante, tô cansada já!", "Pessoal, esperem por mim!")
-
-[node name="Estudante6" parent="EstudantesFigurantes" unique_id=610170746 instance=ExtResource("11_estudante")]
-position = Vector2(4960, 520)
-limite_min_x = 4720.0
 limite_max_x = 5320.0
-estilo_cabelo_npc = "ondulado"
-falas_personalizadas = PackedStringArray("Olha o livro raro de Iracema nesse pedestal!", "Uau! As luzinhas dentro da vitrine de Quixadá tão se mexendo?!", "Essas estações interativas no fim da galeria são muito legais!")
+falas_personalizadas = PackedStringArray("Olha o quadro do Cariri e da Chapada!", "Minha bateria tá em 12%...", "Eu já ouvi meu avô contar histórias de Lampião!")
 
 [node name="MusicaMuseu" type="AudioStreamPlayer2D" parent="." unique_id=2020998885]
 position = Vector2(2750, 384)

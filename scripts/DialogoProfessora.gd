@@ -85,17 +85,20 @@ func _ready() -> void:
 			painel_guia.visible = false
 		if is_instance_valid(professora_root):
 			professora_root.global_position = posicao_professora_quadro
+			professora_root.scale = Vector2(0.55, 0.55)
 			professora_root.modulate.a = 1.0
 		if is_instance_valid(player_root):
 			player_root.visible = true
 			player_root.modulate.a = 1.0
+		_definir_visibilidade_npcs(true)
 		_definir_bloqueio_jogador(false)
 		return
 
 	# 1. Bloqueia o jogador
 	_definir_bloqueio_jogador(true)
 
-	# 2. Mantém o jogador invisível enquanto a professora faz a introdução para a turma
+	# 2. Mantém o jogador e os NPCs invisíveis enquanto a professora faz a introdução para a turma
+	_definir_visibilidade_npcs(false)
 	if is_instance_valid(player_root):
 		player_root.visible = false
 		player_root.modulate.a = 0.0
@@ -191,14 +194,16 @@ func _concluir_dialogo() -> void:
 func _ao_concluir_fade_out_inicial() -> void:
 	painel_dialogo.visible = false
 
-	# 2. Reposiciona a professora no cantinho perto dos quadros
+	# 2. Reposiciona a professora no cantinho perto dos quadros e reduz o tamanho dela
 	if is_instance_valid(professora_root):
 		professora_root.global_position = posicao_professora_quadro
+		professora_root.scale = Vector2(0.55, 0.55)
 		# Fade-in suave da professora em sua nova posição
 		var tween_prof: Tween = create_tween()
 		tween_prof.tween_property(professora_root, "modulate:a", 1.0, 0.5)
 
-	# 3. Coloca o personagem na tela com fade-in
+	# 3. Coloca o personagem e os NPCs na tela com fade-in
+	_definir_visibilidade_npcs(true, true)
 	if not is_instance_valid(player_root) or not player_root.is_inside_tree():
 		player_root = get_parent().find_child("PlayerMuseu", true, false) as Node2D
 
@@ -248,6 +253,19 @@ func _on_fechar_guia_pressed() -> void:
 	else:
 		_definir_bloqueio_jogador(false)
 		guia_fechado.emit()
+
+
+func _definir_visibilidade_npcs(visivel: bool, com_fade: bool = false) -> void:
+	var container_npcs: Node2D = get_parent().find_child("EstudantesFigurantes", true, false) as Node2D
+	if not is_instance_valid(container_npcs):
+		return
+	container_npcs.visible = visivel
+	if visivel and com_fade:
+		container_npcs.modulate.a = 0.0
+		var tween_npcs: Tween = create_tween()
+		tween_npcs.tween_property(container_npcs, "modulate:a", 1.0, 0.5)
+	elif visivel:
+		container_npcs.modulate.a = 1.0
 
 
 func _definir_bloqueio_jogador(bloquear: bool) -> void:

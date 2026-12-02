@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://dk5x2adq5cnfn"]
+
+[ext_resource type="Script" uid="uid://5h1vjdd2buen" path="res://scripts/EstudanteFigurante.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bjsct22qhy7b0" path="res://assets/Museu Sprites/npc_2/idle_0.png" id="2_idle0"]
+[ext_resource type="Texture2D" uid="uid://dflxsmwxkpdde" path="res://assets/Museu Sprites/npc_2/idle_1.png" id="3_idle1"]
+[ext_resource type="Texture2D" uid="uid://bbvolgdvj1hp8" path="res://assets/Museu Sprites/npc_2/idle_2.png" id="4_idle2"]
+[ext_resource type="Texture2D" uid="uid://b82nunwgh032j" path="res://assets/Museu Sprites/npc_2/andando_1.png" id="6_walk1"]
+[ext_resource type="Texture2D" uid="uid://c0yqm7opmbjnh" path="res://assets/Museu Sprites/npc_2/andando_2.png" id="7_walk2"]
+[ext_resource type="Texture2D" uid="uid://b8plvxq6h42tv" path="res://assets/Museu Sprites/npc_2/andando_3.png" id="8_walk3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_npc2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_walk2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_walk3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_walk1")
+}],
+"loop": 1,
+"name": &"andando",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_idle0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_idle1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_idle2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_npc2"]
+radius = 24.0
+height = 140.0
+
+[node name="EstudanteNPC2" type="CharacterBody2D" unique_id=416089875]
+z_index = 6
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1241346471]
+position = Vector2(0, -48)
+scale = Vector2(0.32, 0.32)
+sprite_frames = SubResource("SpriteFrames_npc2")
+animation = &"andando"
+autoplay = "idle"
+frame_progress = 0.86220855
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=706296998]
+position = Vector2(0, -48)
+shape = SubResource("CapsuleShape2D_npc2")
+disabled = true
