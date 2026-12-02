@@ -8,20 +8,22 @@ var _tempo_brilho: float = 0.0
 var _pocao_pronta: bool = false
 var _minigame_aberto: bool = false
 
-# Estado do minigame de preparar a Poção de Jurema
+# Estado do minigame de preparar a Poção de Jurema (Arrastar + Girar Mouse)
 var _layer_pocao: CanvasLayer
 var _painel_pocao: Control
+var _cuia_panel: PanelContainer
 var _liquido_cuia: ColorRect
+var _colher_visual: Label
 var _label_status_pocao: Label
 var _barra_preparo: ProgressBar
-var _btn_flor: Button
-var _btn_mel: Button
-var _btn_agua: Button
-var _btn_mexer: Button
-var _ing_flor: bool = false
-var _ing_mel: bool = false
-var _ing_agua: bool = false
-var _mexidas: int = 0
+var _cards_ing: Dictionary = {} # String -> Control
+var _ing_adicionados: Dictionary = {"flor": false, "mel": false, "agua": false}
+var _arrastando_id: String = ""
+var _icone_arrastando: TextureRect
+var _mexendo_mouse: bool = false
+var _ultimo_angulo_mouse: float = 0.0
+var _angulo_acumulado: float = 0.0
+const ANGULO_PARA_CONCLUIR: float = TAU * 2.5 # ~2.5 voltas completas com o mouse
 
 
 func _ready() -> void:
@@ -43,6 +45,25 @@ func _process(delta: float) -> void:
 	if is_instance_valid(luz_clareira):
 		_tempo_brilho += delta
 		luz_clareira.energy = 1.15 + sin(_tempo_brilho * 2.2) * 0.18
+
+
+func _input(event: InputEvent) -> void:
+	if not _minigame_aberto or _pocao_pronta:
+		return
+
+	if event is InputEventMouseButton:
+		var mb: InputEventMouseButton = event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_LEFT:
+			if mb.pressed:
+				_ao_pressionar_mouse_pocao(mb.position)
+			else:
+				_ao_soltar_mouse_pocao(mb.position)
+	elif event is InputEventMouseMotion:
+		var mm: InputEventMouseMotion = event as InputEventMouseMotion
+		if _arrastando_id != "" and is_instance_valid(_icone_arrastando):
+			_icone_arrastando.global_position = mm.position - _icone_arrastando.size * 0.5
+		elif _mexendo_mouse and _todos_ingredientes_na_cuia():
+			_processar_giro_mouse(mm.position)
 
 
 func _on_interativo_acionado(item: InterativoTopDown) -> void:
@@ -77,25 +98,33 @@ func _atualizar_hud() -> void:
 
 
 # ==============================================================================
-# MINIGAME INTERATIVO: PREPARAR A POÇÃO DE JUREMA COM IRACEMA
+# MINIGAME INTERATIVO: ARRASTAR INGREDIENTES + GIRAR O MOUSE NA CUIA
 # ==============================================================================
+
+func _todos_ingredientes_na_cuia() -> bool:
+	return bool(_ing_adicionados["flor"]) and bool(_ing_adicionados["mel"]) and bool(_ing_adicionados["agua"])
+
 
 func _abrir_minigame_pocao() -> void:
 	if _minigame_aberto:
 		return
 	_minigame_aberto = true
-	_ing_flor = false
-	_ing_mel = false
-	_ing_agua = false
-	_mexidas = 0
+	_ing_adicionados = {"flor": false, "mel": false, "agua": false}
+	_arrastando_id = ""
+	_mexendo_mouse = false
+	_angulo_acumulado = 0.0
 	if is_instance_valid(player):
 		player.bloqueado = true
 
 	if not is_instance_valid(_layer_pocao):
 		_construir_ui_pocao()
 
+	for k: String in _cards_ing.keys():
+		var c: Control = _cards_ing[k] as Control
+		if is_instance_valid(c):
+			c.modulate = Color.WHITE
 	_painel_pocao.visible = true
-	_atualizar_ui_pocao("Adicione os 3 ingredientes na cuia com Iracema!")
+	_atualizar_ui_pocao("Arraste os 3 ingredientes até a Cuia da Jurema!")
 
 
 func _construir_ui_pocao() -> void:
@@ -113,7 +142,7 @@ func _construir_ui_pocao() -> void:
 	_painel_pocao.add_child(center)
 
 	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(560, 390)
+	card.custom_minimum_size = Vector2(580, 410)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.11, 0.14, 0.11, 0.96)
 	sb.border_width_left = 3
@@ -133,7 +162,7 @@ func _construir_ui_pocao() -> void:
 	center.add_child(card)
 
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 12)
+	vbox.add_theme_constant_override("separation", 14)
 	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	card.add_child(vbox)
 
@@ -145,40 +174,48 @@ func _construir_ui_pocao() -> void:
 	titulo.add_theme_color_override("font_color", Color(1.0, 0.9, 0.55, 1.0))
 	vbox.add_child(titulo)
 
-	# Cena visual: Iracema + Cuia da Poção no centro
+	# Cena visual: Iracema + Cuia/Caldeirão no centro
 	var cena_box := HBoxContainer.new()
 	cena_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	cena_box.add_theme_constant_override("separation", 24)
+	cena_box.add_theme_constant_override("separation", 28)
 	vbox.add_child(cena_box)
 
 	var tex_iracema := TextureRect.new()
 	tex_iracema.texture = load("res://assets/fase4_iracema/npc_iracema.png") as Texture2D
-	tex_iracema.custom_minimum_size = Vector2(72, 84)
+	tex_iracema.custom_minimum_size = Vector2(78, 92)
 	tex_iracema.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	cena_box.add_child(tex_iracema)
 
-	# Cuia sagrada com líquido que muda de cor
-	var cuia_panel := PanelContainer.new()
-	cuia_panel.custom_minimum_size = Vector2(140, 88)
+	_cuia_panel = PanelContainer.new()
+	_cuia_panel.custom_minimum_size = Vector2(180, 110)
 	var sb_cuia := StyleBoxFlat.new()
 	sb_cuia.bg_color = Color(0.24, 0.14, 0.08, 1.0)
-	sb_cuia.border_width_left = 3
-	sb_cuia.border_width_top = 3
-	sb_cuia.border_width_right = 3
-	sb_cuia.border_width_bottom = 3
-	sb_cuia.border_color = Color(0.55, 0.36, 0.2, 1.0)
-	sb_cuia.corner_radius_bottom_left = 26
-	sb_cuia.corner_radius_bottom_right = 26
+	sb_cuia.border_width_left = 4
+	sb_cuia.border_width_top = 4
+	sb_cuia.border_width_right = 4
+	sb_cuia.border_width_bottom = 4
+	sb_cuia.border_color = Color(0.62, 0.42, 0.22, 1.0)
+	sb_cuia.corner_radius_bottom_left = 34
+	sb_cuia.corner_radius_bottom_right = 34
 	sb_cuia.content_margin_left = 10.0
 	sb_cuia.content_margin_right = 10.0
 	sb_cuia.content_margin_top = 12.0
 	sb_cuia.content_margin_bottom = 12.0
-	cuia_panel.add_theme_stylebox_override("panel", sb_cuia)
-	cena_box.add_child(cuia_panel)
+	_cuia_panel.add_theme_stylebox_override("panel", sb_cuia)
+	cena_box.add_child(_cuia_panel)
 
 	_liquido_cuia = ColorRect.new()
 	_liquido_cuia.color = Color(0.16, 0.14, 0.16, 0.7)
-	cuia_panel.add_child(_liquido_cuia)
+	_cuia_panel.add_child(_liquido_cuia)
+
+	_colher_visual = Label.new()
+	_colher_visual.text = "SOLTE AQUI"
+	_colher_visual.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_colher_visual.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_colher_visual.add_theme_font_override("font", FONTE_HUD_BASE)
+	_colher_visual.add_theme_font_size_override("font_size", 10)
+	_colher_visual.add_theme_color_override("font_color", Color(1.0, 0.96, 0.8, 0.9))
+	_cuia_panel.add_child(_colher_visual)
 
 	_label_status_pocao = Label.new()
 	_label_status_pocao.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -192,71 +229,150 @@ func _construir_ui_pocao() -> void:
 	_barra_preparo.min_value = 0.0
 	_barra_preparo.max_value = 100.0
 	_barra_preparo.value = 0.0
-	_barra_preparo.custom_minimum_size = Vector2(440, 18)
+	_barra_preparo.custom_minimum_size = Vector2(460, 18)
 	_barra_preparo.show_percentage = false
 	vbox.add_child(_barra_preparo)
 
-	# Botões dos 3 ingredientes
-	var botoes_ing := HBoxContainer.new()
-	botoes_ing.alignment = BoxContainer.ALIGNMENT_CENTER
-	botoes_ing.add_theme_constant_override("separation", 10)
-	vbox.add_child(botoes_ing)
+	# Bandeja com os 3 ingredientes arrastáveis
+	var bandeja := HBoxContainer.new()
+	bandeja.alignment = BoxContainer.ALIGNMENT_CENTER
+	bandeja.add_theme_constant_override("separation", 16)
+	vbox.add_child(bandeja)
 
-	_btn_flor = _criar_botao_ingrediente("Flor da Jurema", "res://assets/fase4_iracema/flor_jurema.png", func() -> void:
-		_ing_flor = true
-		_btn_flor.disabled = true
-		_tocar_sfx_pocao(1.05)
-		_atualizar_ui_pocao("Flor da Jurema adicionada! O aroma toma conta da clareira...")
-	)
-	botoes_ing.add_child(_btn_flor)
+	_cards_ing.clear()
+	var itens_def: Array[Dictionary] = [
+		{"id": "flor", "nome": "Flor da Jurema", "tex": "res://assets/fase4_iracema/flor_jurema.png"},
+		{"id": "mel", "nome": "Mel Silvestre", "tex": "res://assets/fase4_iracema/mel_silvestre.png"},
+		{"id": "agua", "nome": "Água Sagrada", "tex": "res://assets/fase4_iracema/agua_sagrada.png"},
+	]
+	for d: Dictionary in itens_def:
+		var slot := PanelContainer.new()
+		slot.custom_minimum_size = Vector2(148, 86)
+		var sb_slot := StyleBoxFlat.new()
+		sb_slot.bg_color = Color(0.16, 0.2, 0.16, 0.95)
+		sb_slot.border_width_left = 2
+		sb_slot.border_width_top = 2
+		sb_slot.border_width_right = 2
+		sb_slot.border_width_bottom = 2
+		sb_slot.border_color = Color(0.75, 0.65, 0.35, 0.85)
+		sb_slot.corner_radius_top_left = 6
+		sb_slot.corner_radius_top_right = 6
+		sb_slot.corner_radius_bottom_right = 6
+		sb_slot.corner_radius_bottom_left = 6
+		slot.add_theme_stylebox_override("panel", sb_slot)
 
-	_btn_mel = _criar_botao_ingrediente("Mel Silvestre", "res://assets/fase4_iracema/mel_silvestre.png", func() -> void:
-		_ing_mel = true
-		_btn_mel.disabled = true
+		var vb := VBoxContainer.new()
+		vb.alignment = BoxContainer.ALIGNMENT_CENTER
+		slot.add_child(vb)
+
+		var ic := TextureRect.new()
+		ic.texture = load(String(d["tex"])) as Texture2D
+		ic.custom_minimum_size = Vector2(44, 44)
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		vb.add_child(ic)
+
+		var lb := Label.new()
+		lb.text = String(d["nome"])
+		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lb.add_theme_font_override("font", FONTE_HUD_BASE)
+		lb.add_theme_font_size_override("font_size", 9)
+		lb.add_theme_color_override("font_color", Color(1.0, 0.95, 0.8, 1.0))
+		lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		vb.add_child(lb)
+
+		slot.set_meta("tex_path", String(d["tex"]))
+		bandeja.add_child(slot)
+		_cards_ing[String(d["id"])] = slot
+
+	# Ícone flutuante que segue o mouse durante o arraste
+	_icone_arrastando = TextureRect.new()
+	_icone_arrastando.custom_minimum_size = Vector2(56, 56)
+	_icone_arrastando.size = Vector2(56, 56)
+	_icone_arrastando.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_icone_arrastando.visible = false
+	_icone_arrastando.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_layer_pocao.add_child(_icone_arrastando)
+
+
+func _ao_pressionar_mouse_pocao(pos: Vector2) -> void:
+	# 1. Se ainda faltam ingredientes, verifica se clicou em algum card para arrastar
+	if not _todos_ingredientes_na_cuia():
+		for id_ing: String in _cards_ing.keys():
+			if bool(_ing_adicionados[id_ing]):
+				continue
+			var slot: Control = _cards_ing[id_ing] as Control
+			if is_instance_valid(slot) and slot.get_global_rect().has_point(pos):
+				_arrastando_id = id_ing
+				_icone_arrastando.texture = load(String(slot.get_meta("tex_path"))) as Texture2D
+				_icone_arrastando.global_position = pos - _icone_arrastando.size * 0.5
+				_icone_arrastando.visible = true
+				_tocar_sfx_pocao(0.95)
+				return
+	else:
+		# 2. Todos os 3 ingredientes já estão na cuia -> começar a girar o mouse sobre a cuia!
+		if is_instance_valid(_cuia_panel) and _cuia_panel.get_global_rect().grow(30.0).has_point(pos):
+			_mexendo_mouse = true
+			var centro: Vector2 = _cuia_panel.get_global_rect().get_center()
+			_ultimo_angulo_mouse = (pos - centro).angle()
+
+
+func _ao_soltar_mouse_pocao(pos: Vector2) -> void:
+	_mexendo_mouse = false
+	if _arrastando_id == "":
+		return
+	var id_solto: String = _arrastando_id
+	_arrastando_id = ""
+	if is_instance_valid(_icone_arrastando):
+		_icone_arrastando.visible = false
+
+	if is_instance_valid(_cuia_panel) and _cuia_panel.get_global_rect().grow(24.0).has_point(pos):
+		_ing_adicionados[id_solto] = true
+		var slot: Control = _cards_ing.get(id_solto) as Control
+		if is_instance_valid(slot):
+			slot.modulate = Color(0.45, 0.45, 0.45, 0.5)
 		_tocar_sfx_pocao(1.15)
-		_atualizar_ui_pocao("Mel Silvestre dourado misturado na cuia!")
-	)
-	botoes_ing.add_child(_btn_mel)
-
-	_btn_agua = _criar_botao_ingrediente("Água Sagrada", "res://assets/fase4_iracema/agua_sagrada.png", func() -> void:
-		_ing_agua = true
-		_btn_agua.disabled = true
-		_tocar_sfx_pocao(1.22)
-		_atualizar_ui_pocao("Água Sagrada da Lagoa despejada!")
-	)
-	botoes_ing.add_child(_btn_agua)
-
-	# Botão de mexer a poção
-	_btn_mexer = Button.new()
-	_btn_mexer.text = "Mexer a Poção! (0/3)"
-	_btn_mexer.disabled = true
-	_btn_mexer.custom_minimum_size = Vector2(240, 38)
-	_btn_mexer.add_theme_font_override("font", FONTE_HUD_BASE)
-	_btn_mexer.add_theme_font_size_override("font_size", 12)
-	_btn_mexer.pressed.connect(_ao_mexer_pocao)
-	vbox.add_child(_btn_mexer)
+		if _todos_ingredientes_na_cuia():
+			_atualizar_ui_pocao("Todos os ingredientes na cuia! Segure o mouse sobre a cuia e GIRE em círculos para mexer!")
+		else:
+			_atualizar_ui_pocao("Ingrediente adicionado! Arraste os próximos até a cuia!")
 
 
-func _criar_botao_ingrediente(texto: String, icone_path: String, acao: Callable) -> Button:
-	var btn := Button.new()
-	btn.text = texto
-	btn.icon = load(icone_path) as Texture2D
-	btn.expand_icon = true
-	btn.custom_minimum_size = Vector2(155, 44)
-	btn.add_theme_font_override("font", FONTE_HUD_BASE)
-	btn.add_theme_font_size_override("font_size", 10)
-	btn.pressed.connect(acao)
-	return btn
+func _processar_giro_mouse(pos: Vector2) -> void:
+	if not is_instance_valid(_cuia_panel):
+		return
+	var centro: Vector2 = _cuia_panel.get_global_rect().get_center()
+	if pos.distance_to(centro) < 8.0:
+		return
+	var ang: float = (pos - centro).angle()
+	var delta_ang: float = absf(angle_difference(_ultimo_angulo_mouse, ang))
+	_ultimo_angulo_mouse = ang
+	if delta_ang > 0.01 and delta_ang < 1.2:
+		_angulo_acumulado += delta_ang
+		var pct_giro: float = clampf(_angulo_acumulado / ANGULO_PARA_CONCLUIR, 0.0, 1.0)
+		_atualizar_ui_pocao("Girando a poção... %d%%" % int(pct_giro * 100.0))
+		if pct_giro >= 1.0:
+			_mexendo_mouse = false
+			_atualizar_ui_pocao("★ Poção Sagrada da Jurema pronta! ★")
+			_concluir_minigame_pocao()
 
 
 func _atualizar_ui_pocao(msg: String) -> void:
 	if is_instance_valid(_label_status_pocao):
 		_label_status_pocao.text = msg
-	var qtd: int = int(_ing_flor) + int(_ing_mel) + int(_ing_agua)
+	var qtd: int = int(bool(_ing_adicionados["flor"])) + int(bool(_ing_adicionados["mel"])) + int(bool(_ing_adicionados["agua"]))
+	var pct_giro: float = clampf(_angulo_acumulado / ANGULO_PARA_CONCLUIR, 0.0, 1.0)
 	if is_instance_valid(_barra_preparo):
-		_barra_preparo.value = float(qtd) * 20.0 + float(_mexidas) * 13.34
+		_barra_preparo.value = float(qtd) * 20.0 + pct_giro * 40.0
+	if is_instance_valid(_colher_visual):
+		if _pocao_pronta or pct_giro >= 1.0:
+			_colher_visual.text = "★ PRONTA! ★"
+		elif qtd == 3:
+			_colher_visual.text = "GIRE O MOUSE\nAQUI! (%d%%)" % int(pct_giro * 100.0)
+		else:
+			_colher_visual.text = "SOLTE AQUI\n(%d/3)" % qtd
 	if is_instance_valid(_liquido_cuia):
-		if _mexidas >= 3:
+		if pct_giro >= 1.0:
 			_liquido_cuia.color = Color(0.45, 1.0, 0.72, 1.0)
 		elif qtd == 3:
 			_liquido_cuia.color = Color(0.35, 0.88, 0.65, 0.95)
@@ -266,21 +382,6 @@ func _atualizar_ui_pocao(msg: String) -> void:
 			_liquido_cuia.color = Color(0.28, 0.72, 0.36, 0.85)
 		else:
 			_liquido_cuia.color = Color(0.16, 0.14, 0.16, 0.7)
-	if is_instance_valid(_btn_mexer):
-		_btn_mexer.disabled = (qtd < 3) or (_mexidas >= 3)
-		_btn_mexer.text = "Mexer a Poção! (%d/3)" % _mexidas
-		if qtd == 3 and _mexidas == 0 and is_instance_valid(_label_status_pocao):
-			_label_status_pocao.text = "Todos os ingredientes estão na cuia! Agora clique em Mexer a Poção 3 vezes!"
-
-
-func _ao_mexer_pocao() -> void:
-	_mexidas += 1
-	_tocar_sfx_pocao(1.0 + float(_mexidas) * 0.12)
-	if _mexidas < 3:
-		_atualizar_ui_pocao("Mexendo a Poção de Jurema... (%d/3)" % _mexidas)
-	else:
-		_atualizar_ui_pocao("★ Poção Sagrada da Jurema pronta! ★")
-		_concluir_minigame_pocao()
 
 
 func _concluir_minigame_pocao() -> void:
