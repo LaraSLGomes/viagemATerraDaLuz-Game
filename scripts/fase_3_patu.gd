@@ -200,17 +200,19 @@ func _enriquecer_ambiente_fase3() -> void:
 				sp.z_index = int(p["z"])
 				chao.add_child(sp)
 
-	# Props e estruturas com Y-Sort em MundoYSort
+	# Props e estruturas com Y-Sort em MundoYSort (organizados por zona narrativa)
 	var mundo_props: Array[Dictionary] = [
-		# Paredes de taipa/madeira no fundo do galpão
-		{"tex": "parede_galpao_taipa.png", "pos": Vector2(160, 810)},
-		{"tex": "parede_galpao_janela.png", "pos": Vector2(335, 810)},
-		{"tex": "parede_galpao_porta.png", "pos": Vector2(545, 810)},
-		# Itens do abrigo improvisado dentro do galpão
-		{"tex": "malas_velhas.png", "pos": Vector2(180, 1055)},
-		{"tex": "panelas_barro.png", "pos": Vector2(310, 1075)},
-		{"tex": "moringas_barro.png", "pos": Vector2(455, 1080)},
-		{"tex": "balde_madeira.png", "pos": Vector2(560, 995)},
+		# Mais retirantes agrupados dentro do galpão (total ~11 pessoas abrigadas)
+		{"tex": "retirante_mulher.png", "pos": Vector2(175, 975)},
+		{"tex": "retirante_crianca.png", "pos": Vector2(230, 1020)},
+		{"tex": "retirante_idoso.png", "pos": Vector2(300, 885)},
+		{"tex": "retirante_homem.png", "pos": Vector2(455, 920)},
+		{"tex": "retirante_crianca.png", "pos": Vector2(545, 985)},
+		# Itens do abrigo improvisado dentro do galpão (alinhados nos cantos)
+		{"tex": "malas_velhas.png", "pos": Vector2(165, 1080)},
+		{"tex": "panelas_barro.png", "pos": Vector2(310, 1085)},
+		{"tex": "moringas_barro.png", "pos": Vector2(465, 1085)},
+		{"tex": "balde_madeira.png", "pos": Vector2(565, 1065)},
 		# Torres de vigia dos policiais perto dos holofotes
 		{"tex": "torre_vigia.png", "pos": Vector2(920, 310)},
 		{"tex": "torre_vigia.png", "pos": Vector2(1560, 310)},
@@ -221,21 +223,16 @@ func _enriquecer_ambiente_fase3() -> void:
 		{"tex": "poco_seco.png", "pos": Vector2(1015, 875)},
 		{"tex": "barril_madeira.png", "pos": Vector2(955, 895)},
 		{"tex": "sacos_mantimentos.png", "pos": Vector2(1740, 440)},
-		# Vegetação de seca e pedras espalhadas pelo pátio
-		{"tex": "arvore_seca.png", "pos": Vector2(215, 420)},
-		{"tex": "arvore_seca.png", "pos": Vector2(1985, 620)},
-		{"tex": "arvore_seca.png", "pos": Vector2(1205, 1015)},
+		# Vegetação de seca e pedras nas bordas (sem atrapalhar o caminho)
+		{"tex": "arvore_seca.png", "pos": Vector2(190, 420)},
+		{"tex": "arvore_seca.png", "pos": Vector2(2020, 620)},
 		{"tex": "mandacaru_seco.png", "pos": Vector2(860, 465)},
 		{"tex": "mandacaru_seco.png", "pos": Vector2(1690, 890)},
-		{"tex": "arbusto_seco.png", "pos": Vector2(390, 510)},
 		{"tex": "arbusto_seco.png", "pos": Vector2(1135, 635)},
-		{"tex": "arbusto_seco.png", "pos": Vector2(1520, 1045)},
 		{"tex": "capim_seco.png", "pos": Vector2(745, 960)},
-		{"tex": "capim_seco.png", "pos": Vector2(1380, 825)},
 		{"tex": "capim_seco.png", "pos": Vector2(1890, 965)},
-		{"tex": "pedras_seca.png", "pos": Vector2(290, 645)},
+		{"tex": "pedras_seca.png", "pos": Vector2(260, 630)},
 		{"tex": "pedras_seca.png", "pos": Vector2(1435, 480)},
-		{"tex": "pedras_seca.png", "pos": Vector2(1920, 815)},
 	]
 	for p: Dictionary in mundo_props:
 		var t: Texture2D = load(base_path + String(p["tex"])) as Texture2D
@@ -246,6 +243,38 @@ func _enriquecer_ambiente_fase3() -> void:
 			sp.position = p["pos"]
 			sp.offset = Vector2(0, -t.get_height() * 0.45)
 			mundo.add_child(sp)
+
+	# Mais cercas de arame farpado organizadas pelo campo (viram cercas cortantes automaticamente)
+	var tex_cerca: Texture2D = load(base_path + "cerca_arame_nova.png") as Texture2D
+	if tex_cerca != null:
+		var cercas_extras: Array[Vector2] = [
+			Vector2(1780, 740),
+			Vector2(1930, 740),
+			Vector2(2080, 740),
+			Vector2(1030, 1140),
+			Vector2(1180, 1140),
+			Vector2(1570, 1140),
+			Vector2(920, 510),
+			Vector2(1560, 510),
+		]
+		var idx: int = 1
+		for cp: Vector2 in cercas_extras:
+			var sb_c := StaticBody2D.new()
+			sb_c.name = "CercaExtra%d" % idx
+			sb_c.position = cp
+			var sp_c := Sprite2D.new()
+			sp_c.texture = tex_cerca
+			sp_c.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			sp_c.position = Vector2(0, -24)
+			sb_c.add_child(sp_c)
+			var col_c := CollisionShape2D.new()
+			var rect_c := RectangleShape2D.new()
+			rect_c.size = Vector2(138, 24)
+			col_c.shape = rect_c
+			col_c.position = Vector2(0, -8)
+			sb_c.add_child(col_c)
+			mundo.add_child(sb_c)
+			idx += 1
 
 
 # ==============================================================================

@@ -125,6 +125,18 @@ func _enriquecer_ambiente_fase2() -> void:
 		{"tex": "res://assets/fase2_cariri_novos/veg_08.png", "pos": Vector2(1640, 440)},
 		{"tex": "res://assets/fase2_cariri_novos/veg_09.png", "pos": Vector2(560, 1020)},
 		{"tex": "res://assets/fase2_cariri_novos/veg_10.png", "pos": Vector2(1180, 980)},
+		# Mata fechada e montes escondendo a trupe de Lampião no início da fase
+		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(160, 520)},
+		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(280, 480)},
+		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(590, 470)},
+		{"tex": "res://assets/fase4_iracema/palmeira_carnauba.png", "pos": Vector2(150, 740)},
+		{"tex": "res://assets/fase4_iracema/palmeira_carnauba.png", "pos": Vector2(690, 620)},
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(140, 620), "scale": Vector2(1.3, 1.2)},
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(680, 520), "scale": Vector2(1.25, 1.15)},
+		# Trupe de Lampião escondida na mata do acampamento
+		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_02.png", "pos": Vector2(315, 595)},
+		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_03.png", "pos": Vector2(465, 575)},
+		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_04.png", "pos": Vector2(595, 710)},
 	]
 	for p: Dictionary in camp_props:
 		var t: Texture2D = load(String(p["tex"])) as Texture2D
@@ -137,6 +149,11 @@ func _enriquecer_ambiente_fase2() -> void:
 				sp.scale = p["scale"]
 			sp.offset = Vector2(0, -t.get_height() * 0.45)
 			mundo.add_child(sp)
+
+	# Remover excesso de policiais na Fase 2 (o bando está escondido mata a fundo)
+	for pat: Node in get_tree().get_nodes_in_group("patrulha_topdown"):
+		if is_instance_valid(pat):
+			pat.queue_free()
 
 
 func _process(delta: float) -> void:
@@ -459,18 +476,41 @@ func _configurar_caverna_das_joias() -> void:
 	mundo.add_child(npc_lanterna)
 	npc_lanterna.interagido.connect(_on_interativo_acionado)
 
-	# 4. Entrada da Caverna (na Chapada) e Saída da Caverna (lá dentro, com sprite de luz)
+	# Pedras sólidas da Caverna que barram o caminho e organizam o percurso interno
+	var tex_pedra_cav: Texture2D = load(base_cav + "bloco_pedra_caverna.png") as Texture2D
+	if tex_pedra_cav != null:
+		var pedras_solidas: Array[Vector2] = [
+			Vector2(3310, 415),
+			Vector2(3310, 520),
+			Vector2(3690, 445),
+			Vector2(3690, 530),
+		]
+		for ps: Vector2 in pedras_solidas:
+			var sb_p := StaticBody2D.new()
+			sb_p.position = ps
+			var sp_p := Sprite2D.new()
+			sp_p.texture = tex_pedra_cav
+			sp_p.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			sb_p.add_child(sp_p)
+			var col_p := CollisionShape2D.new()
+			var rect_p := RectangleShape2D.new()
+			rect_p.size = Vector2(66, 62)
+			col_p.shape = rect_p
+			sb_p.add_child(col_p)
+			mundo.add_child(sb_p)
+
+	# 4. Entrada da Caverna (sem portal gigante — direto na boca da caverna!) e Saída com luz
 	var entrada_cav: InterativoTopDown = CENA_INTERATIVO_F2.instantiate() as InterativoTopDown
 	entrada_cav.name = "EntradaCavernaJoias"
-	entrada_cav.position = Vector2(1540, 275)
+	entrada_cav.position = Vector2(1540, 260)
 	entrada_cav.id_interativo = "entrar_caverna_joias"
-	entrada_cav.nome_exibicao = "Entrada da Caverna das Joias"
+	entrada_cav.nome_exibicao = "Caverna das Joias"
 	entrada_cav.tipo = "npc"
 	entrada_cav.texto_acao = "Entrar na Caverna"
-	entrada_cav.textura = load("res://assets/topdown_shared/portal_retorno.png") as Texture2D
-	entrada_cav.offset_visual = Vector2(0, -24)
-	entrada_cav.cor_brilho = Color(1.0, 0.82, 0.42, 1.0)
-	entrada_cav.energia_luz = 0.7
+	entrada_cav.textura = null
+	entrada_cav.flutuar = false
+	entrada_cav.energia_luz = 0.0
+	entrada_cav.sem_brilho = true
 	entrada_cav.consumir_ao_interagir = false
 	mundo.add_child(entrada_cav)
 	entrada_cav.interagido.connect(_on_interativo_acionado)

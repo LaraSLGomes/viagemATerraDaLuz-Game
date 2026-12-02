@@ -43,21 +43,27 @@ func _enriquecer_ambiente_fase1() -> void:
 	var mundo: Node = find_child("MundoYSort", true, false)
 	if not is_instance_valid(mundo):
 		return
-	var base_path: String = "res://assets/fase3_patu/novos/"
 	var props: Array[Dictionary] = [
-		{"tex": "sacos_mantimentos.png", "pos": Vector2(460, 720)},
-		{"tex": "cesta_comida.png", "pos": Vector2(530, 745)},
-		{"tex": "barril_madeira.png", "pos": Vector2(820, 695)},
-		{"tex": "balde_madeira.png", "pos": Vector2(870, 710)},
-		{"tex": "malas_velhas.png", "pos": Vector2(1140, 810)},
-		{"tex": "moringas_barro.png", "pos": Vector2(360, 920)},
-		{"tex": "sacos_mantimentos.png", "pos": Vector2(1480, 700)},
-		{"tex": "barril_madeira.png", "pos": Vector2(1545, 720)},
-		{"tex": "pedras_seca.png", "pos": Vector2(680, 995)},
-		{"tex": "pedras_seca.png", "pos": Vector2(1320, 1020)},
+		# Jangadas no mar e na faixa de areia
+		{"tex": "res://assets/fase1_processed/jangada_costeira_mar.png", "pos": Vector2(420, 315)},
+		{"tex": "res://assets/fase1_processed/jangada_costeira_mar.png", "pos": Vector2(1180, 300)},
+		{"tex": "res://assets/fase1_processed/jangada_costeira_areia.png", "pos": Vector2(680, 520)},
+		# Postes de lanterna, postes de amarra, cercas de corda e barricadas do cais
+		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(480, 680)},
+		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(1020, 680)},
+		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(1560, 680)},
+		{"tex": "res://assets/fase1_clean/prop_poste_amarra.png", "pos": Vector2(760, 665)},
+		{"tex": "res://assets/fase1_clean/prop_poste_amarra.png", "pos": Vector2(1340, 665)},
+		{"tex": "res://assets/fase1_clean/prop_cerca_corda.png", "pos": Vector2(880, 745)},
+		{"tex": "res://assets/fase1_processed/porto_barricada_cais.png", "pos": Vector2(1460, 720)},
+		# Carga portuária (sacos de café, barris e baldes)
+		{"tex": "res://assets/fase3_patu/novos/sacos_mantimentos.png", "pos": Vector2(540, 735)},
+		{"tex": "res://assets/fase3_patu/novos/barril_madeira.png", "pos": Vector2(820, 710)},
+		{"tex": "res://assets/fase3_patu/novos/balde_madeira.png", "pos": Vector2(865, 722)},
+		{"tex": "res://assets/fase3_patu/novos/sacos_mantimentos.png", "pos": Vector2(1510, 705)},
 	]
 	for p: Dictionary in props:
-		var t: Texture2D = load(base_path + String(p["tex"])) as Texture2D
+		var t: Texture2D = load(String(p["tex"])) as Texture2D
 		if t != null:
 			var sp := Sprite2D.new()
 			sp.texture = t
@@ -374,6 +380,7 @@ func _verificar_conclusao_objetivos() -> void:
 
 func _exibir_festa_praca_1884() -> void:
 	_tocar_sinos_liberdade()
+	_reunir_povo_comemorando()
 	iniciar_dialogo(
 		"Festa na Praça • 25 de Março de 1884",
 		[
@@ -382,6 +389,36 @@ func _exibir_festa_praca_1884() -> void:
 			"O Portal Dourado na calçada do porto já está aberto. Aperte [ E ] nele para voltar ao Museu com essa memória viva!"
 		]
 	)
+
+
+func _reunir_povo_comemorando() -> void:
+	var mundo: Node = find_child("MundoYSort", true, false)
+	if not is_instance_valid(mundo) or not is_instance_valid(player):
+		return
+	var centro: Vector2 = player.global_position
+	var festa_npcs: Array[Dictionary] = [
+		{"tex": "res://assets/fase1_topdown/npc_dragao_do_mar.png", "off": Vector2(-95, -25), "fala": "O Ceará é livre! Viva a Terra da Luz!", "delay": 0.4},
+		{"tex": "res://assets/fase1_topdown/npc_jangadeiro_lider.png", "off": Vector2(95, -25), "fala": "Nunca mais escravidão no nosso porto!", "delay": 1.6},
+		{"tex": "res://assets/fase1_topdown/npc_trabalhador_1.png", "off": Vector2(-75, 65), "fala": "25 de Março de 1884! Que dia histórico!", "delay": 2.8},
+		{"tex": "res://assets/fase1_topdown/npc_trabalhador_2.png", "off": Vector2(75, 65), "fala": "Obrigado, viajante! Você ajudou a libertar nossa gente!", "delay": 4.0},
+	]
+	for fn: Dictionary in festa_npcs:
+		var t: Texture2D = load(String(fn["tex"])) as Texture2D
+		if t == null:
+			continue
+		var sp := Sprite2D.new()
+		sp.texture = t
+		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sp.position = centro + fn["off"]
+		sp.flip_h = (fn["off"] as Vector2).x > 0.0
+		sp.modulate.a = 0.0
+		mundo.add_child(sp)
+		var tw: Tween = create_tween()
+		tw.tween_property(sp, "modulate:a", 1.0, 0.5)
+		get_tree().create_timer(float(fn["delay"])).timeout.connect(func() -> void:
+			if is_instance_valid(sp):
+				_mostrar_balao_sobre(sp, String(fn["fala"]), 3.2)
+		)
 
 
 func _tocar_sinos_liberdade() -> void:
