@@ -6,6 +6,7 @@ const LIMITE_Y_SUPERIOR: float = 430.0
 const LIMITE_Y_INFERIOR: float = 610.0
 
 var bloqueado: bool = false
+var _ultima_direcao: Vector2 = Vector2.DOWN
 
 @onready var animated_sprite: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 @onready var poeira_passos: CPUParticles2D = get_node_or_null("PoeiraPassos") as CPUParticles2D
@@ -25,6 +26,8 @@ func _ready() -> void:
 		add_child(avatar_visual)
 		if avatar_visual.has_method("carregar_do_global"):
 			avatar_visual.carregar_do_global()
+		if avatar_visual.has_method("tocar_animacao"):
+			avatar_visual.tocar_animacao("idle_front")
 
 		if is_instance_valid(animated_sprite):
 			animated_sprite.visible = false
@@ -58,13 +61,10 @@ func _physics_process(_delta: float) -> void:
 		direcao = direcao.normalized()
 
 	if direcao != Vector2.ZERO:
+		_ultima_direcao = direcao
 		velocity = direcao * SPEED
-		if dir_x != 0.0:
-			if is_instance_valid(avatar_visual):
-				if avatar_visual.has_method("definir_espelhamento"):
-					avatar_visual.definir_espelhamento(dir_x < 0.0)
-			elif is_instance_valid(animated_sprite):
-				animated_sprite.flip_h = dir_x < 0.0
+		if dir_x != 0.0 and not is_instance_valid(avatar_visual) and is_instance_valid(animated_sprite):
+			animated_sprite.flip_h = dir_x < 0.0
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, SPEED * 0.25)
 
@@ -79,13 +79,21 @@ func _atualizar_animacao() -> void:
 	var em_movimento: bool = velocity.length() > 10.0
 
 	if is_instance_valid(avatar_visual):
-		if avatar_visual.has_method("definir_animacao_andando"):
-			avatar_visual.definir_animacao_andando(em_movimento)
-		elif avatar_visual.has_method("tocar_animacao"):
-			if em_movimento:
-				avatar_visual.tocar_animacao("walk_side")
-			else:
-				avatar_visual.tocar_animacao("idle_front")
+		var prefixo: String = "walk" if em_movimento else "idle"
+		var dir: Vector2 = _ultima_direcao
+		if absf(dir.x) > absf(dir.y):
+			if avatar_visual.has_method("definir_espelhamento"):
+				avatar_visual.definir_espelhamento(dir.x < 0.0)
+			if avatar_visual.has_method("tocar_animacao"):
+				avatar_visual.tocar_animacao(prefixo + "_side")
+		else:
+			if avatar_visual.has_method("definir_espelhamento"):
+				avatar_visual.definir_espelhamento(false)
+			if avatar_visual.has_method("tocar_animacao"):
+				if dir.y < 0.0:
+					avatar_visual.tocar_animacao(prefixo + "_back")
+				else:
+					avatar_visual.tocar_animacao(prefixo + "_front")
 
 		if is_instance_valid(poeira_passos):
 			poeira_passos.emitting = em_movimento
