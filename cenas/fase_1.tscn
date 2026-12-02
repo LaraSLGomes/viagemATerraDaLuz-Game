@@ -27,7 +27,7 @@
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_jangadeiro_lider.png" id="25_npc_lider"]
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/item_amarras_barco.png" id="26_amarras"]
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/barco_traficante.png" id="27_barco_traficante"]
-[ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_fiscal_porto.png" id="28_guarda_porto"]
+[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/npc_policial_01.png" id="28_guarda_porto"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_h"]
 size = Vector2(2280, 40)

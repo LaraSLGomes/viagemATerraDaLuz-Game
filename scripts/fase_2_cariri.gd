@@ -22,6 +22,9 @@ var _jogador_sobre_laje: Dictionary = {} # Area2D -> bool
 
 var _tem_lanterna: bool = false
 var _na_caverna: bool = false
+var _itens_iniciais_entregues: bool = false
+var _joias_coletadas: int = 0
+var _joias_entregues: bool = false
 var _luz_lanterna_player: PointLight2D
 var _modulate_ambiente: CanvasModulate
 var _cor_ambiente_original: Color = Color.WHITE
@@ -32,13 +35,13 @@ func _ready() -> void:
 	quadro_retorno_id = "cariri_lampiao"
 	titulo_fase = "Fase 2: Lampião e as Joias do Cariri (1924)"
 	subtitulo_objetivo = "Missões na Chapada do Araripe"
-	total_objetivos = 3
+	total_objetivos = 4
 	ponto_seguro_stealth = Vector2(260, 740)
 	mensagem_alerta_stealth = "A Polícia Volante te avistou! Espere a patrulha virar de costas e tente novamente a partir do último checkpoint."
 	texto_abertura_autor = "Diário Mágico • Cariri, 1924"
 	falas_abertura = PackedStringArray([
 		"O quadro te trouxe à verdejante Chapada do Araripe, no Cariri cearense (1924–1926)!",
-		"Fale com o olheiro perto da fogueira, dê o sinal no mirante, pegue as munições e peça uma lanterna ao cangaceiro na entrada da Caverna para buscar as joias lá dentro!"
+		"Fale com o olheiro perto da fogueira: cumpra os dois primeiros encargos (Mirante e Munições) e leve tudo ao Cangaceiro na entrada da Caverna ao norte!"
 	])
 	super._ready()
 	_configurar_desafios_fase2()
@@ -52,7 +55,15 @@ func _enriquecer_ambiente_fase2() -> void:
 	if not is_instance_valid(mundo):
 		return
 
-	# Manchas de vegetação verde no chão para caracterizar a Chapada do Araripe (não seca total)
+	# Atualizar entrada externa da caverna para o novo sprite recortado
+	var cav_node: Node = mundo.get_node_or_null("CavernaAraripe")
+	if is_instance_valid(cav_node):
+		var sp_cav: Sprite2D = cav_node.get_node_or_null("Sprite2D") as Sprite2D
+		var tex_ent: Texture2D = load("res://assets/fase2_cariri_novos/caverna_sprites/entrada_caverna_aberta.png") as Texture2D
+		if is_instance_valid(sp_cav) and tex_ent != null:
+			sp_cav.texture = tex_ent
+
+	# Manchas de vegetação verde no chão para caracterizar a Chapada do Araripe
 	if is_instance_valid(chao):
 		var tex_grama: Texture2D = load("res://assets/fase4_iracema/tile_grama_mata.png") as Texture2D
 		if tex_grama != null:
@@ -75,7 +86,7 @@ func _enriquecer_ambiente_fase2() -> void:
 				tr.z_index = 1
 				chao.add_child(tr)
 
-	# Props do acampamento dos cangaceiros (perto da fogueira)
+	# Props do acampamento, vegetação rica e mais morros da Chapada do Araripe
 	var base_novos: String = "res://assets/fase3_patu/novos/"
 	var camp_props: Array[Dictionary] = [
 		{"tex": base_novos + "esteira_palha.png", "pos": Vector2(465, 815)},
@@ -83,6 +94,14 @@ func _enriquecer_ambiente_fase2() -> void:
 		{"tex": base_novos + "panelas_barro.png", "pos": Vector2(545, 835)},
 		{"tex": base_novos + "moringas_barro.png", "pos": Vector2(415, 760)},
 		{"tex": base_novos + "malas_velhas.png", "pos": Vector2(665, 840)},
+		# Morros e paredões rochosos da Chapada do Araripe
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(180, 190), "scale": Vector2(1.5, 1.35)},
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(490, 160), "scale": Vector2(1.6, 1.4)},
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(1050, 150), "scale": Vector2(1.65, 1.45)},
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(1860, 210), "scale": Vector2(1.7, 1.5)},
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(2040, 520), "scale": Vector2(1.5, 1.35)},
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(220, 1240), "scale": Vector2(1.55, 1.4)},
+		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(1740, 1220), "scale": Vector2(1.6, 1.4)},
 		# Vegetação rica e verde da Chapada do Araripe
 		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(220, 260)},
 		{"tex": "res://assets/fase4_iracema/arvore_jurema.png", "pos": Vector2(920, 220)},
@@ -102,6 +121,10 @@ func _enriquecer_ambiente_fase2() -> void:
 		{"tex": "res://assets/fase2_cariri_novos/veg_04.png", "pos": Vector2(740, 960)},
 		{"tex": "res://assets/fase2_cariri_novos/veg_05.png", "pos": Vector2(1320, 1120)},
 		{"tex": "res://assets/fase2_cariri_novos/veg_06.png", "pos": Vector2(260, 960)},
+		{"tex": "res://assets/fase2_cariri_novos/veg_07.png", "pos": Vector2(840, 360)},
+		{"tex": "res://assets/fase2_cariri_novos/veg_08.png", "pos": Vector2(1640, 440)},
+		{"tex": "res://assets/fase2_cariri_novos/veg_09.png", "pos": Vector2(560, 1020)},
+		{"tex": "res://assets/fase2_cariri_novos/veg_10.png", "pos": Vector2(1180, 980)},
 	]
 	for p: Dictionary in camp_props:
 		var t: Texture2D = load(String(p["tex"])) as Texture2D
@@ -110,6 +133,8 @@ func _enriquecer_ambiente_fase2() -> void:
 			sp.texture = t
 			sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			sp.position = p["pos"]
+			if p.has("scale"):
+				sp.scale = p["scale"]
 			sp.offset = Vector2(0, -t.get_height() * 0.45)
 			mundo.add_child(sp)
 
@@ -275,6 +300,8 @@ func _configurar_caverna_das_joias() -> void:
 	if not is_instance_valid(mundo) or CENA_INTERATIVO_F2 == null:
 		return
 
+	var base_cav: String = "res://assets/fase2_cariri_novos/caverna_sprites/"
+
 	# Capturar CanvasModulate existente ou criar um para escurecer a caverna
 	for filho: Node in get_children():
 		if filho is CanvasModulate:
@@ -287,7 +314,7 @@ func _configurar_caverna_das_joias() -> void:
 		_cor_ambiente_original = Color.WHITE
 		add_child(_modulate_ambiente)
 
-	# 1. Criar sala da Caverna das Joias (área isolada x=3000..3900, y=100..850)
+	# 1. Sala da Caverna das Joias (x=3000..4050, y=100..850)
 	if is_instance_valid(chao):
 		var piso_cav := TextureRect.new()
 		piso_cav.name = "PisoCavernaJoias"
@@ -295,19 +322,36 @@ func _configurar_caverna_das_joias() -> void:
 		piso_cav.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		piso_cav.stretch_mode = TextureRect.STRETCH_TILE
 		piso_cav.position = Vector2(2960, 60)
-		piso_cav.size = Vector2(980, 840)
-		piso_cav.modulate = Color(0.55, 0.52, 0.62, 1.0)
+		piso_cav.size = Vector2(1140, 840)
+		piso_cav.modulate = Color(0.55, 0.5, 0.62, 1.0)
 		piso_cav.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		chao.add_child(piso_cav)
+
+		# Fenda / abismo visual no centro da caverna para o parkour
+		var fenda := ColorRect.new()
+		fenda.color = Color(0.03, 0.02, 0.05, 0.92)
+		fenda.position = Vector2(3390, 120)
+		fenda.size = Vector2(210, 720)
+		fenda.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fenda.z_index = 1
+		chao.add_child(fenda)
+
+		# Ponte de madeira sobre a parte norte da fenda
+		var sp_ponte := Sprite2D.new()
+		sp_ponte.texture = load(base_cav + "ponte_madeira_caverna.png") as Texture2D
+		sp_ponte.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sp_ponte.position = Vector2(3495, 305)
+		sp_ponte.z_index = 2
+		chao.add_child(sp_ponte)
 
 	# Bordas físicas da Caverna
 	var bordas_cav := StaticBody2D.new()
 	bordas_cav.name = "BordasCavernaJoias"
 	var paredes_cav: Array[Dictionary] = [
-		{"pos": Vector2(3450, 95), "size": Vector2(960, 40)},
-		{"pos": Vector2(3450, 855), "size": Vector2(960, 40)},
+		{"pos": Vector2(3525, 95), "size": Vector2(1100, 40)},
+		{"pos": Vector2(3525, 855), "size": Vector2(1100, 40)},
 		{"pos": Vector2(2995, 475), "size": Vector2(40, 800)},
-		{"pos": Vector2(3905, 475), "size": Vector2(40, 800)},
+		{"pos": Vector2(4055, 475), "size": Vector2(40, 800)},
 	]
 	for pd: Dictionary in paredes_cav:
 		var c := CollisionShape2D.new()
@@ -318,56 +362,104 @@ func _configurar_caverna_das_joias() -> void:
 		bordas_cav.add_child(c)
 	add_child(bordas_cav)
 
-	# Rochas internas decorativas formando corredor na Caverna
-	var tex_rocha: Texture2D = load("res://assets/fase2_cariri/rocha_chapada.png") as Texture2D
-	if tex_rocha != null:
-		var rochas_cav: Array[Vector2] = [
-			Vector2(3320, 260), Vector2(3340, 680),
-			Vector2(3540, 380), Vector2(3560, 620),
-			Vector2(3740, 250), Vector2(3760, 690),
-		]
-		for rc: Vector2 in rochas_cav:
-			var sb_r := StaticBody2D.new()
-			sb_r.position = rc
-			var sp_r := Sprite2D.new()
-			sp_r.texture = tex_rocha
-			sp_r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			sp_r.modulate = Color(0.62, 0.6, 0.68, 1.0)
-			sb_r.add_child(sp_r)
-			var col_r := CollisionShape2D.new()
-			var rect_r := RectangleShape2D.new()
-			rect_r.size = Vector2(72, 42)
-			col_r.shape = rect_r
-			sb_r.add_child(col_r)
-			mundo.add_child(sb_r)
+	# Props da Caverna (tochas, estalagmites, cogumelos, blocos de pedra)
+	var props_cav: Array[Dictionary] = [
+		{"tex": "tocha_caverna.png", "pos": Vector2(3235, 395)},
+		{"tex": "tocha_caverna.png", "pos": Vector2(3235, 555)},
+		{"tex": "tocha_caverna.png", "pos": Vector2(3690, 315)},
+		{"tex": "tocha_caverna.png", "pos": Vector2(3690, 625)},
+		{"tex": "estalagmites_chao.png", "pos": Vector2(3310, 210)},
+		{"tex": "estalagmites_chao.png", "pos": Vector2(3820, 210)},
+		{"tex": "estalagmites_chao.png", "pos": Vector2(3860, 720)},
+		{"tex": "cogumelos_caverna.png", "pos": Vector2(3240, 720)},
+		{"tex": "cogumelos_caverna.png", "pos": Vector2(3675, 480)},
+		{"tex": "bloco_pedra_caverna.png", "pos": Vector2(3330, 660)},
+		{"tex": "bloco_pedra_caverna.png", "pos": Vector2(3940, 475)},
+	]
+	for pc: Dictionary in props_cav:
+		var t: Texture2D = load(base_cav + String(pc["tex"])) as Texture2D
+		if t != null:
+			var sp := Sprite2D.new()
+			sp.texture = t
+			sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			sp.position = pc["pos"]
+			mundo.add_child(sp)
 
-	# 2. Mover o Baú de Joias para dentro da Caverna!
-	var bau_joias: Node2D = find_child("Objetivo3_BauJoias", true, false) as Node2D
+	# Parkour de lajes instáveis sobre a parte sul da fenda da caverna!
+	var tex_laje: Texture2D = load(base_cav + "bloco_pedra_caverna.png") as Texture2D
+	var lajes_pos: Array[Vector2] = [
+		Vector2(3440, 565),
+		Vector2(3545, 565),
+		Vector2(3440, 675),
+		Vector2(3545, 675),
+	]
+	for lp: Vector2 in lajes_pos:
+		var area_l := Area2D.new()
+		area_l.position = lp
+		var sp_l := Sprite2D.new()
+		sp_l.name = "Sprite2D"
+		sp_l.texture = tex_laje
+		sp_l.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sp_l.scale = Vector2(0.85, 0.55)
+		area_l.add_child(sp_l)
+		var col_l := CollisionShape2D.new()
+		var rect_l := RectangleShape2D.new()
+		rect_l.size = Vector2(60, 46)
+		col_l.shape = rect_l
+		area_l.add_child(col_l)
+		_lajes_estado[area_l] = "pronta"
+		_jogador_sobre_laje[area_l] = false
+		area_l.body_entered.connect(_on_laje_entered.bind(area_l))
+		area_l.body_exited.connect(_on_laje_exited.bind(area_l))
+		mundo.add_child(area_l)
+
+	# 2. Mover Objetivo3_BauJoias para dentro da Caverna com o novo sprite de baú aberto!
+	var bau_joias: InterativoTopDown = find_child("Objetivo3_BauJoias", true, false) as InterativoTopDown
 	if is_instance_valid(bau_joias):
-		bau_joias.position = Vector2(3740, 475)
+		bau_joias.position = Vector2(3820, 345)
+		var tex_bau: Texture2D = load(base_cav + "joia_bau_aberto.png") as Texture2D
+		if tex_bau != null:
+			bau_joias.textura = tex_bau
+			var sp_b: Sprite2D = bau_joias.get_node_or_null("Sprite2D") as Sprite2D
+			if is_instance_valid(sp_b):
+				sp_b.texture = tex_bau
 
-	# 3. Criar Cangaceiro ao lado da Caverna que entrega a Lanterna
+	# Criar 2ª Joia Histórica dentro da Caverna (após o parkour de lajes ao sul!)
+	var joia2: InterativoTopDown = CENA_INTERATIVO_F2.instantiate() as InterativoTopDown
+	joia2.name = "Objetivo4_CoroaJoias"
+	joia2.position = Vector2(3820, 625)
+	joia2.id_interativo = "coroa_joias_cariri"
+	joia2.nome_exibicao = "Coroa de Ouro do Cariri"
+	joia2.tipo = "objetivo"
+	joia2.texto_acao = "Pegar Joia"
+	joia2.textura = load(base_cav + "joia_coroa_ouro.png") as Texture2D
+	joia2.offset_visual = Vector2(0, -24)
+	joia2.cor_brilho = Color(1.0, 0.88, 0.35, 1.0)
+	joia2.autor_dialogo = "Relíquia da Caverna • 1924"
+	joia2.falas_dialogo = PackedStringArray([
+		"Você encontrou a Coroa de Ouro escondida após as pedras da caverna! Leve as joias de volta ao Cangaceiro na entrada!"
+	])
+	mundo.add_child(joia2)
+	joia2.interagido.connect(_on_interativo_acionado)
+
+	# 3. Criar Cangaceiro ao lado da Caverna (sem brilho) que recebe os 2 itens, dá a Lanterna e depois recebe as 2 joias
 	var npc_lanterna: InterativoTopDown = CENA_INTERATIVO_F2.instantiate() as InterativoTopDown
 	npc_lanterna.name = "NPCCangaceiroLanterna"
-	npc_lanterna.position = Vector2(1420, 285)
+	npc_lanterna.position = Vector2(1415, 285)
 	npc_lanterna.id_interativo = "cangaceiro_lanterna"
 	npc_lanterna.nome_exibicao = "Cangaceiro da Caverna"
 	npc_lanterna.tipo = "npc"
-	npc_lanterna.texto_acao = "Pedir Lanterna"
+	npc_lanterna.texto_acao = "Falar / Entregar"
 	npc_lanterna.textura = load("res://assets/fase2_cariri_novos/npc_cangaceiro_01.png") as Texture2D
 	npc_lanterna.offset_visual = Vector2(0, -36)
 	npc_lanterna.flutuar = false
 	npc_lanterna.energia_luz = 0.0
+	npc_lanterna.sem_brilho = true
 	npc_lanterna.consumir_ao_interagir = false
-	npc_lanterna.autor_dialogo = "Cangaceiro da Caverna"
-	npc_lanterna.falas_dialogo = PackedStringArray([
-		"Ei, viajante! As joias do Cariri estão escondidas lá no fundo desta caverna, mas lá dentro é um breu total!",
-		"Toma aqui esta lanterna! Com ela você vai conseguir iluminar o caminho lá dentro. Agora aperte [ E ] na entrada da caverna para entrar!"
-	])
 	mundo.add_child(npc_lanterna)
 	npc_lanterna.interagido.connect(_on_interativo_acionado)
 
-	# 4. Criar Entrada da Caverna (na Chapada) e Saída da Caverna (lá dentro)
+	# 4. Entrada da Caverna (na Chapada) e Saída da Caverna (lá dentro, com sprite de luz)
 	var entrada_cav: InterativoTopDown = CENA_INTERATIVO_F2.instantiate() as InterativoTopDown
 	entrada_cav.name = "EntradaCavernaJoias"
 	entrada_cav.position = Vector2(1540, 275)
@@ -378,27 +470,28 @@ func _configurar_caverna_das_joias() -> void:
 	entrada_cav.textura = load("res://assets/topdown_shared/portal_retorno.png") as Texture2D
 	entrada_cav.offset_visual = Vector2(0, -24)
 	entrada_cav.cor_brilho = Color(1.0, 0.82, 0.42, 1.0)
-	entrada_cav.energia_luz = 0.9
+	entrada_cav.energia_luz = 0.7
 	entrada_cav.consumir_ao_interagir = false
 	mundo.add_child(entrada_cav)
 	entrada_cav.interagido.connect(_on_interativo_acionado)
 
 	var saida_cav: InterativoTopDown = CENA_INTERATIVO_F2.instantiate() as InterativoTopDown
 	saida_cav.name = "SaidaCavernaJoias"
-	saida_cav.position = Vector2(3130, 475)
+	saida_cav.position = Vector2(3115, 475)
 	saida_cav.id_interativo = "sair_caverna_joias"
 	saida_cav.nome_exibicao = "Saída para a Chapada do Araripe"
 	saida_cav.tipo = "npc"
 	saida_cav.texto_acao = "Voltar à Chapada"
-	saida_cav.textura = load("res://assets/topdown_shared/portal_retorno.png") as Texture2D
-	saida_cav.offset_visual = Vector2(0, -24)
-	saida_cav.cor_brilho = Color(0.6, 0.95, 0.7, 1.0)
-	saida_cav.energia_luz = 1.2
+	saida_cav.textura = load(base_cav + "saida_caverna_luz.png") as Texture2D
+	saida_cav.offset_visual = Vector2(0, -40)
+	saida_cav.flutuar = false
+	saida_cav.cor_brilho = Color(1.0, 0.92, 0.6, 1.0)
+	saida_cav.energia_luz = 1.1
 	saida_cav.consumir_ao_interagir = false
 	mundo.add_child(saida_cav)
 	saida_cav.interagido.connect(_on_interativo_acionado)
 
-	# 5. Criar PointLight2D da Lanterna no jogador (desligada até entrar na caverna)
+	# 5. PointLight2D da Lanterna no jogador
 	if is_instance_valid(player):
 		_luz_lanterna_player = PointLight2D.new()
 		_luz_lanterna_player.name = "LuzLanternaCaverna"
@@ -429,21 +522,82 @@ func _on_interativo_acionado(item: InterativoTopDown) -> void:
 	if not is_instance_valid(item):
 		return
 	if item.id_interativo == "cangaceiro_lanterna":
-		super._on_interativo_acionado(item)
-		if not _tem_lanterna:
-			_tem_lanterna = true
-			mostrar_aviso("★ Você recebeu a Lanterna! Agora pode entrar na Caverna das Joias [ E ]!", 4.5)
+		if not _itens_iniciais_entregues:
+			if _objetivos_concluidos < 2:
+				iniciar_dialogo("Cangaceiro da Caverna", [
+					"Ô, viajante! Antes de entrar na caverna, cumpra os dois primeiros encargos lá fora: dê o assobio no Mirante e traga a Caixa de Munições!",
+					"Assim que resolver os dois, volte aqui pra me entregar!"
+				])
+			else:
+				_itens_iniciais_entregues = true
+				_tem_lanterna = true
+				iniciar_dialogo("Cangaceiro da Caverna", [
+					"Boa! Você trouxe as munições e deu o sinal no mirante! Agora escute bem: escondemos 2 joias históricas lá no fundo desta caverna.",
+					"Lá dentro é um breu só e tem pedras instáveis no caminho — toma aqui esta Lanterna! Entre na caverna [ E ], pegue as 2 joias e traga pra mim!"
+				])
+				_atualizar_hud()
+				mostrar_aviso("★ Você recebeu a Lanterna! Entre na Caverna [ E ] e pegue as 2 joias!", 4.8)
+		elif not _joias_entregues:
+			if _joias_coletadas >= 2 or _objetivos_concluidos >= total_objetivos:
+				_joias_entregues = true
+				if is_instance_valid(portal_retorno):
+					portal_retorno.desbloquear_portal()
+				if is_instance_valid(_sfx_fase) and SOM_VITORIA != null:
+					_sfx_fase.stream = SOM_VITORIA
+					_sfx_fase.play()
+				iniciar_dialogo("Cangaceiro da Caverna", [
+					"Arretado demais! Você resgatou as 2 joias da caverna sem se perder no escuro!",
+					"O bando está seguro na Chapada do Araripe. O Portal Dourado já está aberto para você voltar ao Museu!"
+				])
+				_atualizar_hud()
+				mostrar_aviso("★ Joias entregues! Portal de retorno ao Museu liberado [ E ]!", 5.5)
+			else:
+				iniciar_dialogo("Cangaceiro da Caverna", [
+					"Já está com a lanterna! Entre na caverna ao lado [ E ], atravesse a ponte e as pedras instáveis e traga as 2 joias pra mim!"
+				])
+		else:
+			iniciar_dialogo("Cangaceiro da Caverna", [
+				"Serviço completo! O Portal Dourado já está aberto para você voltar ao Museu!"
+			])
 		return
+
 	if item.id_interativo == "entrar_caverna_joias":
 		if not _tem_lanterna:
-			mostrar_aviso("Está escuro demais na caverna! Fale com o cangaceiro ao lado [ E ] para pegar a lanterna!", 4.2)
+			mostrar_aviso("Fale com o Cangaceiro ao lado da caverna [ E ] primeiro!", 4.0)
 			return
 		_entrar_ou_sair_caverna(true)
 		return
+
 	if item.id_interativo == "sair_caverna_joias":
 		_entrar_ou_sair_caverna(false)
 		return
+
 	super._on_interativo_acionado(item)
+	if item.id_interativo == "bau_joias" or item.id_interativo == "coroa_joias_cariri":
+		_joias_coletadas += 1
+		if _joias_coletadas >= 2:
+			mostrar_aviso("★ Você pegou as 2 joias! Saia da caverna e entregue ao Cangaceiro [ E ]!", 5.0)
+		_atualizar_hud()
+
+
+func _verificar_conclusao_objetivos() -> void:
+	if _objetivos_concluidos >= total_objetivos and not _joias_entregues:
+		_atualizar_hud()
+		mostrar_aviso("★ Volte pela saída da caverna e entregue as joias ao Cangaceiro [ E ]!", 5.0)
+
+
+func _atualizar_hud() -> void:
+	super._atualizar_hud()
+	if not is_instance_valid(label_objetivo):
+		return
+	if _joias_entregues:
+		label_objetivo.text = "Portal Liberado! Volte ao Museu com [ E ]"
+	elif _objetivos_concluidos >= total_objetivos:
+		label_objetivo.text = "Entregue as 2 joias ao Cangaceiro da Caverna [ E ]"
+	elif _itens_iniciais_entregues:
+		label_objetivo.text = "Caverna das Joias: pegue as joias (%d/2) [ E ]" % _joias_coletadas
+	elif _objetivos_concluidos >= 2:
+		label_objetivo.text = "Entregue os 2 itens ao Cangaceiro na Caverna [ E ]"
 
 
 func _entrar_ou_sair_caverna(entrar: bool) -> void:
@@ -455,13 +609,13 @@ func _entrar_ou_sair_caverna(entrar: bool) -> void:
 	var aplicar_transicao := func() -> void:
 		_na_caverna = entrar
 		if entrar:
-			player.global_position = Vector2(3200, 475)
-			player.configurar_limites_camera(3000, 100, 3900, 850)
+			player.global_position = Vector2(3205, 475)
+			player.configurar_limites_camera(3000, 100, 4050, 850)
 			if is_instance_valid(_modulate_ambiente):
-				_modulate_ambiente.color = Color(0.08, 0.08, 0.12, 1.0)
+				_modulate_ambiente.color = Color(0.1, 0.09, 0.14, 1.0)
 			if is_instance_valid(_luz_lanterna_player):
 				_luz_lanterna_player.visible = true
-			mostrar_aviso("Você entrou na Caverna das Joias! Sua lanterna ilumina o caminho — encontre o baú!", 4.0)
+			mostrar_aviso("Caverna das Joias! Use a ponte e as pedras instáveis para pegar as 2 joias!", 4.2)
 		else:
 			player.global_position = Vector2(1540, 325)
 			player.configurar_limites_camera(0, 0, 2200, 1400)
