@@ -21,6 +21,8 @@
 [ext_resource type="AudioStream" path="res://audios/npcs/criatura_assobio_caipora.ogg" id="19_assobio"]
 [ext_resource type="AudioStream" path="res://audios/npcs/fala_sertanejo_1.ogg" id="20_fala_sertanejo"]
 [ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="21_musica"]
+[ext_resource type="Texture2D" path="res://assets/fase2_cariri/npc_lampiao.png" id="22_lampiao"]
+[ext_resource type="Texture2D" path="res://assets/fase2_cariri/npc_cangaceiro_2.png" id="23_cangaceiro2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_h"]
 size = Vector2(2280, 40)
@@ -315,6 +317,28 @@ texture = ExtResource("9_arbusto")
 texture_filter = 1
 position = Vector2(1690, 760)
 texture = ExtResource("9_arbusto")
+
+[node name="NPCLampiao" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(390, 645)
+id_interativo = "npc_lampiao"
+nome_exibicao = "Lampião"
+tipo = "npc"
+texto_acao = "Falar com Lampião"
+textura = ExtResource("22_lampiao")
+offset_visual = Vector2(0, -44)
+flutuar = false
+sem_brilho = true
+autor_dialogo = "Lampião (Virgulino Ferreira)"
+falas_dialogo = PackedStringArray("Ô, jovem da chapada! Me disseram que você conhece cada pedra e gruta do Cariri como a palma da mão.", "Fale com meu olheiro ali perto da fogueira. Com o teu assobio lá no mirante e as coisas da gruta resgatadas, o bando segue caminho sem ser surpreendido!")
+falas_concluido = PackedStringArray("Serviço bem feito! O sertão guarda muitas histórias — leve essa memória contigo de volta pro teu tempo!")
+som_interacao = ExtResource("20_fala_sertanejo")
+consumir_ao_interagir = false
+
+[node name="NPCCangaceiroAcampamento" type="Sprite2D" parent="MundoYSort"]
+texture_filter = 1
+position = Vector2(520, 560)
+texture = ExtResource("23_cangaceiro2")
+flip_h = true
 
 [node name="NPCOlheiroCangaceiro" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(545, 650)

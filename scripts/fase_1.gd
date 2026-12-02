@@ -216,20 +216,61 @@ func _on_interativo_acionado(item: InterativoTopDown) -> void:
 			if _item_carregado != "pedras":
 				mostrar_aviso("Você precisa de Pedras da Praia para jogar nos barris! Procure perto dos coqueiros na areia.", 3.8)
 				return
+			_executar_distracao_guardas_ao_vivo(item)
+
+
+func _executar_distracao_guardas_ao_vivo(item_barris: InterativoTopDown) -> void:
+	var g1: Sprite2D = find_child("GuardaDistracao1", true, false) as Sprite2D
+	var g2: Sprite2D = find_child("GuardaDistracao2", true, false) as Sprite2D
+	var pos_barris: Vector2 = item_barris.global_position
+	var orig_g1: Vector2 = g1.global_position if is_instance_valid(g1) else Vector2(1465, 1085)
+	var orig_g2: Vector2 = g2.global_position if is_instance_valid(g2) else Vector2(1525, 1145)
+
+	mostrar_aviso("CORRA!! Você jogou pedras nos barris — os guardas estão correndo pra cá! Saia antes que te vejam!", 3.2)
+
+	if is_instance_valid(g1):
+		_mostrar_balao_sobre(g1, "Ei! Que barulho foi esse nos barris?!", 2.0)
+		var tw1: Tween = create_tween()
+		tw1.tween_property(g1, "global_position", pos_barris + Vector2(55, -18), 2.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if is_instance_valid(g2):
+		_mostrar_balao_sobre(g2, "Vamos lá ver quem tá aprontando!", 2.0)
+		var tw2: Tween = create_tween()
+		tw2.tween_property(g2, "global_position", pos_barris + Vector2(78, 24), 2.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	# Verifica após 2.7s se o jogador fugiu para longe dos barris antes dos guardas chegarem!
+	get_tree().create_timer(2.75).timeout.connect(func() -> void:
+		if _desafios_feitos["distracao"]:
+			return
+		var dist_fuga: float = 999.0
+		if is_instance_valid(player):
+			dist_fuga = player.global_position.distance_to(pos_barris)
+
+		if dist_fuga < 175.0:
+			# Guardas viram o jogador! Reseta os guardas e dá uma nova chance divertida
+			if is_instance_valid(g1):
+				_mostrar_balao_sobre(g1, "Ei, você aí! Te peguei!", 1.8)
+				create_tween().tween_property(g1, "global_position", orig_g1, 1.2)
+			if is_instance_valid(g2):
+				create_tween().tween_property(g2, "global_position", orig_g2, 1.2)
+			if is_instance_valid(player):
+				player.global_position = Vector2(960, 860)
+			mostrar_aviso("Os guardas te viram perto dos barris! Jogue as pedras novamente e CORRA logo para a calçada!", 4.2)
+		else:
+			# Sucesso! Jogador fugiu a tempo enquanto os guardas ficaram distraídos nos barris
 			_desafios_feitos["distracao"] = true
 			_item_carregado = ""
-			item.concluido = true
+			item_barris.concluido = true
 			atualizar_item_carregado("")
+			if is_instance_valid(g1):
+				_mostrar_balao_sobre(g1, "Ué... não tem ninguém! Só barris caídos!", 2.6)
 			concluir_objetivo_personalizado(
 				"distracao_alfandega",
 				"Registro da Greve do Porto (1884)",
-				"Com os guardas distraídos pela confusão na alfândega, o Dragão do Mar liderou o bloqueio histórico no mar.",
+				"Com os guardas distraídos pela confusão nos barris da alfândega, o Dragão do Mar liderou o bloqueio histórico no mar.",
 				"res://assets/ui_mochila/lupa_historiador.png"
 			)
-			iniciar_dialogo("Alfândega • Distração Concluída", [
-				"Você arremessa as pedras nos barris de mercadorias e cria uma enorme confusão longe do cais!",
-				"Os guardas correm para ver o barulho, deixando o caminho livre para o Dragão do Mar liderar o bloqueio no mar!"
-			])
+			mostrar_aviso("★ Perfeito! Você fugiu sem ser visto e os guardas ficaram distraídos nos barris!", 4.2)
+	)
 
 
 func _dialogo_interativo_dragao() -> void:

@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_jangadeiro_lider.png" id="25_npc_lider"]
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/item_amarras_barco.png" id="26_amarras"]
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/barco_traficante.png" id="27_barco_traficante"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_fiscal_porto.png" id="28_guarda_porto"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_h"]
 size = Vector2(2280, 40)
@@ -426,6 +427,18 @@ offset_visual = Vector2(0, -28)
 flutuar = false
 cor_brilho = Color(1, 0.82, 0.45, 1)
 consumir_ao_interagir = false
+
+[node name="GuardaDistracao1" type="Sprite2D" parent="MundoYSort"]
+texture_filter = 1
+position = Vector2(1465, 1085)
+texture = ExtResource("28_guarda_porto")
+flip_h = true
+
+[node name="GuardaDistracao2" type="Sprite2D" parent="MundoYSort"]
+texture_filter = 1
+position = Vector2(1525, 1145)
+texture = ExtResource("28_guarda_porto")
+flip_h = true
 
 [node name="PortalRetornoMuseu" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(1980, 860)

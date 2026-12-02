@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" path="res://assets/topdown_shared/portal_retorno.png" id="16_portal"]
 [ext_resource type="AudioStream" path="res://audios/npcs/fala_sertanejo_1.ogg" id="17_fala"]
 [ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="18_musica"]
+[ext_resource type="Texture2D" path="res://assets/fase3_patu/npc_retirante_2.png" id="19_retirante2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_h"]
 size = Vector2(2280, 40)
@@ -313,6 +314,12 @@ texture = ExtResource("9_cerca")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CercaTrilhos3"]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cerca")
+
+[node name="NPCRetiranteMae" type="Sprite2D" parent="MundoYSort"]
+texture_filter = 1
+position = Vector2(360, 1045)
+texture = ExtResource("19_retirante2")
+flip_h = true
 
 [node name="NPCRetirante" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(410, 1020)
