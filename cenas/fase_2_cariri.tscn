@@ -370,6 +370,8 @@ textura = ExtResource("13_bau")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(0.55, 0.92, 1, 1)
 autor_dialogo = "Caverna da Chapada do Araripe"
+titulo_documento = "Bilhete no Baú do Cariri • 1924"
+texto_documento = "\"Aos que conhecem as veredas da Chapada do Araripe:\n\nEstes pertences foram guardados nas grutas com apoio dos coronéis da região. Sigam o assobio do olheiro no mirante sul e tomem a trilha de pedra ao norte.\n\n— Bando de Massilon Leite e Lampião\""
 falas_dialogo = PackedStringArray("Na entrada da caverna escondida na chapada, você recuperou o Baú das Joias do Cariri citado nas histórias de 1924–1926!")
 
 [node name="PortalRetornoMuseu" parent="MundoYSort" instance=ExtResource("3_interativo")]

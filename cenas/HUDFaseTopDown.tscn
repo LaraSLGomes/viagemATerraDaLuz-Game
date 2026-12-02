@@ -196,6 +196,70 @@ theme_override_font_sizes/font_size = 13
 text = "[ E / Enter / Clique ] ▶"
 horizontal_alignment = 2
 
+[node name="ModalInspecaoDocumento" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FundoEscuroDoc" type="ColorRect" parent="ModalInspecaoDocumento"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterDoc" type="CenterContainer" parent="ModalInspecaoDocumento"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PainelPergaminho" type="PanelContainer" parent="ModalInspecaoDocumento/CenterDoc"]
+custom_minimum_size = Vector2(620, 380)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogo")
+
+[node name="VBoxDoc" type="VBoxContainer" parent="ModalInspecaoDocumento/CenterDoc/PainelPergaminho"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LabelTituloDoc" type="Label" parent="ModalInspecaoDocumento/CenterDoc/PainelPergaminho/VBoxDoc"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.48, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 20
+text = "Documento Histórico"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HSeparatorDoc" type="HSeparator" parent="ModalInspecaoDocumento/CenterDoc/PainelPergaminho/VBoxDoc"]
+layout_mode = 2
+
+[node name="RichTextDoc" type="RichTextLabel" parent="ModalInspecaoDocumento/CenterDoc/PainelPergaminho/VBoxDoc"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.96, 0.93, 0.85, 1)
+theme_override_fonts/normal_font = ExtResource("1_font")
+theme_override_font_sizes/normal_font_size = 16
+text = "Conteúdo escrito do documento."
+autowrap_mode = 2
+
+[node name="BotaoFecharDoc" type="Button" parent="ModalInspecaoDocumento/CenterDoc/PainelPergaminho/VBoxDoc"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_hud")
+text = "Guardar e Continuar [ E / Enter / ESC ]"
+
 [node name="options_menu" parent="." instance=ExtResource("2_options")]
 visible = false
 

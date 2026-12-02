@@ -25,6 +25,7 @@ var _indice_fala: int = 0
 var _digitando: bool = false
 var _tween_texto: Tween
 var _em_transicao: bool = false
+var _documento_aberto: bool = false
 var _sfx_fase: AudioStreamPlayer
 
 @onready var player: PlayerTopDown = find_child("PlayerTopDown", true, false) as PlayerTopDown
@@ -42,6 +43,10 @@ var _sfx_fase: AudioStreamPlayer
 @onready var rich_texto: RichTextLabel = find_child("RichTextLabelFala", true, false) as RichTextLabel
 @onready var container_escolhas: VBoxContainer = find_child("ContainerEscolhasDialogo", true, false) as VBoxContainer
 @onready var label_indicador_fala: Label = find_child("LabelIndicadorFala", true, false) as Label
+@onready var modal_documento: Control = find_child("ModalInspecaoDocumento", true, false) as Control
+@onready var label_titulo_doc: Label = find_child("LabelTituloDoc", true, false) as Label
+@onready var rich_texto_doc: RichTextLabel = find_child("RichTextDoc", true, false) as RichTextLabel
+@onready var btn_fechar_doc: Button = find_child("BotaoFecharDoc", true, false) as Button
 @onready var portal_retorno: InterativoTopDown = find_child("PortalRetornoMuseu", true, false) as InterativoTopDown
 
 
@@ -52,6 +57,11 @@ func _ready() -> void:
 
 	if is_instance_valid(btn_config):
 		btn_config.pressed.connect(_abrir_configuracoes)
+
+	if is_instance_valid(btn_fechar_doc):
+		btn_fechar_doc.pressed.connect(fechar_documento)
+	if is_instance_valid(modal_documento):
+		modal_documento.visible = false
 
 	if is_instance_valid(options_menu):
 		options_menu.visible = false
@@ -129,6 +139,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_instance_valid(inv) and inv.has_method("esta_aberta") and bool(inv.call("esta_aberta")):
 		return
 
+	if _documento_aberto:
+		if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel") or _eh_tecla_interagir(event):
+			fechar_documento()
+			get_viewport().set_input_as_handled()
+		return
+
 	if _dialogo_ativo:
 		if _aguardando_escolha:
 			return
@@ -158,13 +174,40 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 
 
+func inspecionar_documento(titulo: String, conteudo: String) -> void:
+	if not is_instance_valid(modal_documento):
+		return
+	_documento_aberto = true
+	if is_instance_valid(player):
+		player.bloqueado = true
+	if is_instance_valid(label_titulo_doc):
+		label_titulo_doc.text = titulo
+	if is_instance_valid(rich_texto_doc):
+		rich_texto_doc.text = conteudo
+	modal_documento.visible = true
+	if is_instance_valid(btn_fechar_doc):
+		btn_fechar_doc.grab_focus()
+
+
+func fechar_documento() -> void:
+	if not _documento_aberto:
+		return
+	_documento_aberto = false
+	if is_instance_valid(modal_documento):
+		modal_documento.visible = false
+	if is_instance_valid(player) and not _dialogo_ativo:
+		player.bloqueado = false
+
+
 func _on_interativo_acionado(item: InterativoTopDown) -> void:
 	match item.tipo:
 		"objetivo":
 			_objetivos_concluidos += 1
 			_registrar_item_na_mochila(item)
 			_atualizar_hud()
-			if item.falas_dialogo.size() > 0:
+			if item.texto_documento != "":
+				inspecionar_documento(item.titulo_documento if item.titulo_documento != "" else item.nome_exibicao, item.texto_documento)
+			elif item.falas_dialogo.size() > 0:
 				var falas: Array[String] = []
 				for s: String in item.falas_dialogo:
 					falas.append(s)
@@ -173,6 +216,9 @@ func _on_interativo_acionado(item: InterativoTopDown) -> void:
 				mostrar_aviso("+1 Fragmento coletado: %s (%d/%d) — guardado na Mochila [ F ]" % [item.nome_exibicao, _objetivos_concluidos, total_objetivos])
 			_verificar_conclusao_objetivos()
 		"npc", "pista":
+			if item.texto_documento != "":
+				inspecionar_documento(item.titulo_documento if item.titulo_documento != "" else item.nome_exibicao, item.texto_documento)
+				return
 			var fonte: PackedStringArray = item.falas_concluido if (_objetivos_concluidos >= total_objetivos and item.falas_concluido.size() > 0) else item.falas_dialogo
 			if fonte.size() > 0:
 				var falas: Array[String] = []

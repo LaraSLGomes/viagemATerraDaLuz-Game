@@ -365,6 +365,8 @@ textura = ExtResource("13_chave")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(1, 0.88, 0.38, 1)
 autor_dialogo = "Posto dos Guardas"
+titulo_documento = "Registro do Campo do Patu • Senador Pompeu, 1932"
+texto_documento = "\"Ordem do Posto Ferroviário — Seca de 1932:\n\nManter o portão dos trilhos trancado até a troca de turno dos guardas. Água e remédios permanecem estocados nos casarões ingleses de pedra.\"\n\n(Com esta chave em mãos, agora os retirantes podem abrir passagem pelos trilhos de ferro rumo à liberdade!)"
 falas_dialogo = PackedStringArray("Com a chave do portão em mãos, agora os retirantes podem escapar seguindo pelos trilhos de ferro!")
 
 [node name="PortalRetornoMuseu" parent="MundoYSort" instance=ExtResource("3_interativo")]

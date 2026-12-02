@@ -10,12 +10,16 @@ signal interagido(item: InterativoTopDown)
 @export var texto_acao: String = "Examinar"
 @export var textura: Texture2D
 @export var offset_visual: Vector2 = Vector2(0, -28)
+@export var escala_visual: Vector2 = Vector2.ONE
 @export var flutuar: bool = true
+@export var sem_brilho: bool = false
 @export var cor_brilho: Color = Color(1.0, 0.88, 0.45, 1.0)
 @export var energia_luz: float = 0.9
 @export var autor_dialogo: String = ""
 @export var falas_dialogo: PackedStringArray = PackedStringArray()
 @export var falas_concluido: PackedStringArray = PackedStringArray()
+@export var titulo_documento: String = ""
+@export_multiline var texto_documento: String = ""
 @export var som_interacao: AudioStream = preload("res://audios/itens/colecionavel_artefato.ogg")
 @export var consumir_ao_interagir: bool = true
 @export var bloqueado_inicialmente: bool = false
@@ -41,22 +45,37 @@ func _ready() -> void:
 	_sfx.bus = &"efeitos"
 	add_child(_sfx)
 
+	var eh_personagem: bool = sem_brilho or tipo == "npc" or id_interativo.begins_with("npc_") or id_interativo == "entrega_jangadeiros"
+	var eh_icone_coleta: bool = (tipo == "objetivo" and flutuar) or id_interativo.begins_with("coleta_")
+
 	if is_instance_valid(sprite):
 		if textura != null:
 			sprite.texture = textura
 		sprite.position = offset_visual
+		if escala_visual != Vector2.ONE:
+			sprite.scale = escala_visual
+		elif eh_icone_coleta:
+			sprite.scale = Vector2(0.65, 0.65)
 		_pos_base_sprite = offset_visual
 
 	if is_instance_valid(luz):
-		luz.color = cor_brilho
-		luz.energy = 0.2 if bloqueado_inicialmente else energia_luz
+		if eh_personagem:
+			luz.visible = false
+			luz.energy = 0.0
+		else:
+			luz.color = cor_brilho
+			luz.energy = 0.2 if bloqueado_inicialmente else energia_luz
 
 	if is_instance_valid(tag_dica):
 		tag_dica.visible = false
 		tag_dica.text = "[ E ] %s" % texto_acao
 
 	if is_instance_valid(particulas):
-		particulas.emitting = not bloqueado_inicialmente and (tipo == "objetivo" or tipo == "portal")
+		if eh_personagem:
+			particulas.emitting = false
+			particulas.visible = false
+		else:
+			particulas.emitting = not bloqueado_inicialmente and (tipo == "objetivo" or tipo == "portal")
 
 	if bloqueado_inicialmente and tipo == "portal":
 		modulate.a = 0.35

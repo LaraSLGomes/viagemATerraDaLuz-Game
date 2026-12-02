@@ -137,7 +137,10 @@ func _on_interativo_acionado(item: InterativoTopDown) -> void:
 			item.visible = false
 			item.monitoring = false
 			atualizar_item_carregado("Comunicado Secreto → Leve ao Trapiche Oeste")
-			mostrar_aviso("Você pegou o Comunicado Secreto! Leve-o correndo até o Trapiche Oeste!", 3.8)
+			inspecionar_documento(
+				"Comunicado Secreto dos Jangadeiros • Fortaleza, 1881",
+				"\"Aos irmãos jangadeiros da praia de Fortaleza:\n\nHoje nenhum barco sairá levando pessoas escravizadas aos navios do Sul. Fechem o porto e aguardem o sinal do Dragão do Mar no cais.\n\n— No porto do Ceará não se embarcam mais escravizados!\""
+			)
 
 		"entrega_jangadeiros":
 			if _desafios_feitos["comunicado"]:
