@@ -328,6 +328,20 @@ texture = ExtResource("17_carga")
 position = Vector2(0, -18)
 shape = SubResource("RectangleShape2D_carga")
 
+[node name="TrabalhadorPorto1" type="Sprite2D" parent="MundoYSort"]
+texture_filter = 1
+position = Vector2(510, 742)
+texture = ExtResource("11_npc_dragao")
+modulate = Color(0.92, 0.88, 0.8, 1)
+flip_h = true
+
+[node name="TrabalhadorPorto2" type="Sprite2D" parent="MundoYSort"]
+texture_filter = 1
+position = Vector2(552, 774)
+texture = ExtResource("11_npc_dragao")
+modulate = Color(0.84, 0.82, 0.76, 1)
+flip_h = true
+
 [node name="NPCDragaoDoMar" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(430, 770)
 id_interativo = "npc_dragao_do_mar"
@@ -338,48 +352,78 @@ textura = ExtResource("11_npc_dragao")
 offset_visual = Vector2(0, -40)
 flutuar = false
 cor_brilho = Color(1, 0.88, 0.45, 1)
-energia_luz = 0.65
+energia_luz = 0.75
 autor_dialogo = "Dragão do Mar (Chico da Matilde)"
-falas_dialogo = PackedStringArray("\"No porto do Ceará não se embarcam mais escravizados! Nem a ferro nem a fogo!\"", "Precisamos da sua ajuda nos bastidores do porto para a greve dar certo sem sermos pegos de surpresa!", "1) Corra ao Trapiche Oeste e entregue a Mensagem Secreta aos jangadeiros abolicionistas.\n2) Vá ao Trapiche Leste e sabote as amarras do barco dos traficantes.\n3) Perto da Alfândega ao sul, jogue pedras nos barris para criar confusão e distrair os guardas!")
-falas_concluido = PackedStringArray("Você foi fundamental nos bastidores! A cidade inteira está em festa na praça celebrando a liberdade do Ceará — a Terra da Luz! Siga ao Portal Dourado para voltar ao Museu.")
 som_interacao = ExtResource("22_fala_dragao")
 consumir_ao_interagir = false
 
-[node name="Objetivo1_MensagemJangadeiros" parent="MundoYSort" instance=ExtResource("3_interativo")]
-position = Vector2(600, 240)
-id_interativo = "mensagem_jangadeiros"
-nome_exibicao = "Mensagem Secreta dos Jangadeiros"
-tipo = "objetivo"
-texto_acao = "Entregar Mensagem Secreta"
+[node name="Coleta_Comunicado" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(365, 845)
+id_interativo = "coleta_comunicado"
+nome_exibicao = "Comunicado Secreto"
+tipo = "pista"
+texto_acao = "Pegar Comunicado Secreto"
 textura = ExtResource("20_manifesto")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(1, 0.9, 0.42, 1)
-autor_dialogo = "Jangadeiros Abolicionistas • Trapiche Oeste"
-falas_dialogo = PackedStringArray("Você entrega a mensagem secreta do Dragão do Mar aos jangadeiros!", "\"Recado recebido! Vamos avisar todas as jangadas da praia: hoje ninguém embarca cativos no porto de Fortaleza!\"")
+consumir_ao_interagir = false
 
-[node name="Objetivo2_SabotarAmarras" parent="MundoYSort" instance=ExtResource("3_interativo")]
+[node name="Entrega_Jangadeiros" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(600, 240)
+id_interativo = "entrega_jangadeiros"
+nome_exibicao = "Jangadeiros Abolicionistas"
+tipo = "pista"
+texto_acao = "Entregar Comunicado Secreto"
+textura = ExtResource("11_npc_dragao")
+offset_visual = Vector2(0, -40)
+flutuar = false
+cor_brilho = Color(1, 0.9, 0.42, 1)
+consumir_ao_interagir = false
+
+[node name="Coleta_Ferramenta" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(885, 990)
+id_interativo = "coleta_ferramenta"
+nome_exibicao = "Ferramenta Náutica"
+tipo = "pista"
+texto_acao = "Pegar Ferramenta Náutica"
+textura = ExtResource("18_chave")
+offset_visual = Vector2(0, -24)
+cor_brilho = Color(0.6, 0.92, 1, 1)
+consumir_ao_interagir = false
+
+[node name="Entrega_Amarras" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(1600, 230)
-id_interativo = "sabotar_amarras"
+id_interativo = "entrega_amarras"
 nome_exibicao = "Amarras do Barco Traficante"
-tipo = "objetivo"
+tipo = "pista"
 texto_acao = "Sabotar Amarras do Barco"
 textura = ExtResource("18_chave")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(0.6, 0.92, 1, 1)
-autor_dialogo = "Trapiche Leste • Barco dos Traficantes"
-falas_dialogo = PackedStringArray("Você desata e sabota as amarras do barco dos traficantes sem fazer barulho!", "A embarcação se afasta do cais à deriva — o embarque ilegal foi impedido!")
+consumir_ao_interagir = false
 
-[node name="Objetivo3_DistrairGuardas" parent="MundoYSort" instance=ExtResource("3_interativo")]
-position = Vector2(1120, 1140)
-id_interativo = "distrair_guardas"
-nome_exibicao = "Pedras e Barris (Distração)"
-tipo = "objetivo"
-texto_acao = "Jogar Pedras e Criar Confusão"
+[node name="Coleta_Pedras" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(1340, 585)
+id_interativo = "coleta_pedras"
+nome_exibicao = "Pedras da Praia"
+tipo = "pista"
+texto_acao = "Recolher Pedras da Praia"
 textura = ExtResource("19_lupa")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(1, 0.82, 0.45, 1)
-autor_dialogo = "Armazém da Alfândega • Distração"
-falas_dialogo = PackedStringArray("Você joga pedras nos barris de mercadorias e cria uma grande confusão longe do cais!", "Os guardas correm para ver o barulho, deixando o caminho livre para o Dragão do Mar liderar o bloqueio no mar!")
+consumir_ao_interagir = false
+
+[node name="Entrega_Alfandega" parent="MundoYSort" instance=ExtResource("3_interativo")]
+position = Vector2(1120, 1140)
+id_interativo = "entrega_alfandega"
+nome_exibicao = "Barris da Alfândega"
+tipo = "pista"
+texto_acao = "Jogar Pedras e Criar Confusão"
+textura = ExtResource("15_barris")
+offset_visual = Vector2(0, -28)
+flutuar = false
+cor_brilho = Color(1, 0.82, 0.45, 1)
+consumir_ao_interagir = false
 
 [node name="PortalRetornoMuseu" parent="MundoYSort" instance=ExtResource("3_interativo")]
 position = Vector2(1980, 860)

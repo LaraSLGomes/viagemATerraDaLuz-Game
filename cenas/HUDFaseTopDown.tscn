@@ -86,6 +86,14 @@ theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 11
 text = "Viajante: Bento"
 
+[node name="LabelCarregandoHUD" type="Label" parent="PainelTopoEsquerda/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 1, 0.78, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 12
+text = "Carregando: —"
+
 [node name="BotaoConfiguracoesHUD" type="Button" parent="."]
 anchors_preset = 1
 anchor_left = 1.0
@@ -148,9 +156,9 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 64.0
-offset_top = -182.0
+offset_top = -225.0
 offset_right = -64.0
-offset_bottom = -26.0
+offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_dialogo")
@@ -175,12 +183,17 @@ theme_override_font_sizes/normal_font_size = 16
 scroll_active = false
 autowrap_mode = 2
 
+[node name="ContainerEscolhasDialogo" type="VBoxContainer" parent="PainelDialogo/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
 [node name="LabelIndicadorFala" type="Label" parent="PainelDialogo/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.84, 0.45, 1)
 theme_override_fonts/font = ExtResource("1_font")
 theme_override_font_sizes/font_size = 13
-text = "[ Espaço / Enter ] ▶"
+text = "[ E / Enter / Clique ] ▶"
 horizontal_alignment = 2
 
 [node name="options_menu" parent="." instance=ExtResource("2_options")]

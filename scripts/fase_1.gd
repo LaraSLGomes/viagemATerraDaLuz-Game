@@ -1,34 +1,310 @@
 extends FaseTopDownBase
 ## Fase 1: Dragão do Mar e a Greve dos Jangadeiros (Fortaleza • 1881–1884)
-## Fiel ao STORYTELLING.pdf: atuação nos bastidores do porto de Fortaleza —
-## entregar mensagens secretas entre os jangadeiros abolicionistas, sabotar as amarras
-## dos barcos dos traficantes, criar confusão/jogar pedras para distrair os guardas
-## e celebrar a liberdade do Ceará (Terra da Luz, 25 de março de 1884).
+## - Cena de abertura viva: Dragão do Mar conversando com trabalhadores à beira-mar (balões de fala).
+## - Diálogo interativo com caixinhas de pergunta para o jogador escolher ("O que aconteceu?", "Como posso ajudar?").
+## - 3 Desafios em 2 etapas (Pegar → Levar/Executar):
+##   1) Pegar o Comunicado Secreto e levar até os Jangadeiros no Trapiche Oeste.
+##   2) Pegar a Ferramenta Náutica e sabotar as Amarras do Barco Traficante no Trapiche Leste.
+##   3) Recolher Pedras na praia e jogar nos barris da Alfândega para distrair os guardas.
+
+const FONTE_BALAO: FontFile = preload("res://assets/fonts/RevMiniPixel.ttf")
+
+var _missao_aceita: bool = false
+var _abertura_concluida: bool = false
+var _item_carregado: String = "" # "", "comunicado", "ferramenta", "pedras"
+var _desafios_feitos: Dictionary = {
+	"comunicado": false,
+	"amarras": false,
+	"distracao": false,
+}
+
+@onready var npc_dragao: Node2D = find_child("NPCDragaoDoMar", true, false) as Node2D
+@onready var trab_1: Node2D = find_child("TrabalhadorPorto1", true, false) as Node2D
+@onready var trab_2: Node2D = find_child("TrabalhadorPorto2", true, false) as Node2D
 
 
 func _ready() -> void:
 	id_fase = "fase_1"
 	quadro_retorno_id = "jangadeiros"
 	titulo_fase = "Fase 1: Dragão do Mar • Fortaleza (1881–1884)"
-	subtitulo_objetivo = "Ações nos Bastidores do Porto"
+	subtitulo_objetivo = "Fale com o Dragão do Mar [ E ]"
 	total_objetivos = 3
 	ponto_seguro_stealth = Vector2(240, 860)
-	texto_abertura_autor = "Diário Mágico • Porto de Fortaleza, 1881"
-	falas_abertura = PackedStringArray([
-		"O quadro te transportou para os bastidores do Porto de Fortaleza! O jangadeiro Francisco José do Nascimento — o Dragão do Mar — está organizando a greve dos jangadeiros.",
-		"Fale com o Dragão do Mar perto do cais para ajudar nos bastidores: entregue a mensagem secreta aos jangadeiros, sabote as amarras do barco traficante e crie confusão perto da alfândega para distrair os guardas!"
-	])
+	# Sem caixa de texto automática na entrada: a abertura acontece com balões de fala ao vivo!
+	falas_abertura = PackedStringArray()
 	super._ready()
+
+	_definir_visibilidade_desafios(false)
+	_iniciar_abertura_beira_mar()
+
+
+func _iniciar_abertura_beira_mar() -> void:
+	if is_instance_valid(player):
+		player.bloqueado = true
+
+	# Sequência de balões de fala entre Dragão do Mar e os trabalhadores à beira-mar
+	get_tree().create_timer(0.8).timeout.connect(func() -> void:
+		_mostrar_balao_sobre(npc_dragao, "Companheiros! Mais um navio negreiro chegou ao porto...", 2.4)
+	)
+	get_tree().create_timer(3.3).timeout.connect(func() -> void:
+		_mostrar_balao_sobre(trab_1, "Não podemos deixar embarcarem nossos irmãos, Chico!", 2.3)
+	)
+	get_tree().create_timer(5.7).timeout.connect(func() -> void:
+		_mostrar_balao_sobre(npc_dragao, "Hoje o porto de Fortaleza vai parar! Nenhuma jangada sai!", 2.5)
+	)
+	get_tree().create_timer(8.3).timeout.connect(func() -> void:
+		_abertura_concluida = true
+		if is_instance_valid(player):
+			player.bloqueado = false
+		mostrar_aviso("Aproxime-se do Dragão do Mar e aperte [ E ] para perguntar o que aconteceu!", 4.5)
+	)
+
+
+func _mostrar_balao_sobre(alvo: Node2D, texto: String, duracao: float) -> void:
+	if not is_instance_valid(alvo):
+		return
+	var panel: PanelContainer = PanelContainer.new()
+	panel.z_index = 40
+	panel.position = Vector2(-130, -148)
+	panel.custom_minimum_size = Vector2(260, 40)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var sb: StyleBoxFlat = StyleBoxFlat.new()
+	sb.bg_color = Color(0.98, 0.95, 0.87, 0.96)
+	sb.set_border_width_all(2)
+	sb.border_color = Color(0.32, 0.2, 0.1, 1.0)
+	sb.set_corner_radius_all(8)
+	sb.content_margin_left = 10.0
+	sb.content_margin_right = 10.0
+	sb.content_margin_top = 6.0
+	sb.content_margin_bottom = 6.0
+	panel.add_theme_stylebox_override("panel", sb)
+
+	var lbl: Label = Label.new()
+	lbl.text = texto
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl.add_theme_font_override("font", FONTE_BALAO)
+	lbl.add_theme_font_size_override("font_size", 11)
+	lbl.add_theme_color_override("font_color", Color(0.18, 0.12, 0.08, 1.0))
+	panel.add_child(lbl)
+
+	panel.modulate.a = 0.0
+	alvo.add_child(panel)
+
+	var tw: Tween = create_tween()
+	tw.tween_property(panel, "modulate:a", 1.0, 0.22)
+	tw.tween_interval(duracao)
+	tw.tween_property(panel, "modulate:a", 0.0, 0.28)
+	tw.tween_callback(panel.queue_free)
+
+
+func _definir_visibilidade_desafios(ativo: bool) -> void:
+	for nome: String in [
+		"Coleta_Comunicado", "Entrega_Jangadeiros",
+		"Coleta_Ferramenta", "Entrega_Amarras",
+		"Coleta_Pedras", "Entrega_Alfandega"
+	]:
+		var no: Node2D = find_child(nome, true, false) as Node2D
+		if is_instance_valid(no):
+			no.visible = ativo
+			if no is Area2D:
+				(no as Area2D).monitoring = ativo
+
+
+func _on_interativo_acionado(item: InterativoTopDown) -> void:
+	if item.tipo == "portal":
+		_retornar_ao_museu()
+		return
+
+	if item.id_interativo == "npc_dragao_do_mar":
+		_dialogo_interativo_dragao()
+		return
+
+	if not _missao_aceita:
+		mostrar_aviso("Fale primeiro com o Dragão do Mar [ E ] para descobrir como ajudar!", 3.2)
+		return
+
+	match item.id_interativo:
+		# --- DESAFIO 1: COMUNICADO SECRETO (PEGAR -> LEVAR AO TRAPICHE OESTE) ---
+		"coleta_comunicado":
+			if _desafios_feitos["comunicado"]:
+				return
+			if _item_carregado != "" and _item_carregado != "comunicado":
+				mostrar_aviso("Você já está carregando um item! Conclua a entrega atual primeiro.", 3.0)
+				return
+			_item_carregado = "comunicado"
+			item.visible = false
+			item.monitoring = false
+			atualizar_item_carregado("Comunicado Secreto → Leve ao Trapiche Oeste")
+			mostrar_aviso("Você pegou o Comunicado Secreto! Leve-o correndo até o Trapiche Oeste!", 3.8)
+
+		"entrega_jangadeiros":
+			if _desafios_feitos["comunicado"]:
+				return
+			if _item_carregado != "comunicado":
+				mostrar_aviso("Os jangadeiros aguardam o Comunicado Secreto! Pegue-o perto do Dragão do Mar e traga até aqui.", 3.8)
+				return
+			_desafios_feitos["comunicado"] = true
+			_item_carregado = ""
+			item.concluido = true
+			atualizar_item_carregado("")
+			concluir_objetivo_personalizado(
+				"comunicado_jangadeiros",
+				"Comunicado dos Jangadeiros (1881)",
+				"Mensagem secreta entregue aos jangadeiros abolicionistas convocando a paralisação do porto de Fortaleza.",
+				"res://assets/ui_mochila/manifesto_1884.png"
+			)
+			iniciar_dialogo("Jangadeiros • Trapiche Oeste", [
+				"Você entrega o Comunicado Secreto em mãos aos jangadeiros!",
+				"\"Recado recebido! Vamos avisar todas as jangadas da praia: hoje ninguém embarca cativos no porto de Fortaleza!\""
+			])
+
+		# --- DESAFIO 2: SABOTAR AMARRAS (PEGAR FERRAMENTA -> SABOTAR NO TRAPICHE LESTE) ---
+		"coleta_ferramenta":
+			if _desafios_feitos["amarras"]:
+				return
+			if _item_carregado != "" and _item_carregado != "ferramenta":
+				mostrar_aviso("Você já está carregando um item! Conclua a entrega atual primeiro.", 3.0)
+				return
+			_item_carregado = "ferramenta"
+			item.visible = false
+			item.monitoring = false
+			atualizar_item_carregado("Ferramenta Náutica → Leve ao Trapiche Leste")
+			mostrar_aviso("Você pegou a Ferramenta Náutica! Vá ao Trapiche Leste para sabotar as amarras do barco traficante!", 3.8)
+
+		"entrega_amarras":
+			if _desafios_feitos["amarras"]:
+				return
+			if _item_carregado != "ferramenta":
+				mostrar_aviso("As cordas são grossas demais! Procure a Ferramenta Náutica perto dos barris ao sul da calçada.", 3.8)
+				return
+			_desafios_feitos["amarras"] = true
+			_item_carregado = ""
+			item.concluido = true
+			atualizar_item_carregado("")
+			concluir_objetivo_personalizado(
+				"amarras_sabotadas",
+				"Corda das Amarras Sabotadas",
+				"Lembrança da sabotagem das amarras do barco traficante no Trapiche Leste de Fortaleza.",
+				"res://assets/ui_mochila/chave_trapiche.png"
+			)
+			iniciar_dialogo("Trapiche Leste • Barco Traficante", [
+				"Usando a ferramenta náutica, você corta e solta as amarras do barco dos traficantes!",
+				"A embarcação se afasta do cais à deriva — o embarque ilegal foi impedido!"
+			])
+
+		# --- DESAFIO 3: DISTRAIR GUARDAS (PEGAR PEDRAS -> JOGAR NOS BARRIS DA ALFÂNDEGA) ---
+		"coleta_pedras":
+			if _desafios_feitos["distracao"]:
+				return
+			if _item_carregado != "" and _item_carregado != "pedras":
+				mostrar_aviso("Você já está carregando um item! Conclua a entrega atual primeiro.", 3.0)
+				return
+			_item_carregado = "pedras"
+			item.visible = false
+			item.monitoring = false
+			atualizar_item_carregado("Pedras da Praia → Jogue nos Barris ao Sul")
+			mostrar_aviso("Você recolheu Pedras da Praia! Leve-as até os Barris da Alfândega ao sul para criar confusão!", 3.8)
+
+		"entrega_alfandega":
+			if _desafios_feitos["distracao"]:
+				return
+			if _item_carregado != "pedras":
+				mostrar_aviso("Você precisa de Pedras da Praia para jogar nos barris! Procure perto dos coqueiros na areia.", 3.8)
+				return
+			_desafios_feitos["distracao"] = true
+			_item_carregado = ""
+			item.concluido = true
+			atualizar_item_carregado("")
+			concluir_objetivo_personalizado(
+				"distracao_alfandega",
+				"Registro da Greve do Porto (1884)",
+				"Com os guardas distraídos pela confusão na alfândega, o Dragão do Mar liderou o bloqueio histórico no mar.",
+				"res://assets/ui_mochila/lupa_historiador.png"
+			)
+			iniciar_dialogo("Alfândega • Distração Concluída", [
+				"Você arremessa as pedras nos barris de mercadorias e cria uma enorme confusão longe do cais!",
+				"Os guardas correm para ver o barulho, deixando o caminho livre para o Dragão do Mar liderar o bloqueio no mar!"
+			])
+
+
+func _dialogo_interativo_dragao() -> void:
+	if not _abertura_concluida:
+		return
+
+	if _objetivos_concluidos >= total_objetivos:
+		iniciar_dialogo("Dragão do Mar (Chico da Matilde)", [
+			"Você foi fundamental nos bastidores! A cidade inteira está em festa na praça celebrando a liberdade do Ceará — a Terra da Luz!",
+			"O Portal Dourado no fim da calçada já está aberto para você voltar ao Museu."
+		])
+		return
+
+	if _missao_aceita:
+		var pendentes: PackedStringArray = PackedStringArray()
+		if not _desafios_feitos["comunicado"]:
+			pendentes.append("• Pegar o Comunicado Secreto aqui perto e levar ao Trapiche Oeste.")
+		if not _desafios_feitos["amarras"]:
+			pendentes.append("• Pegar a Ferramenta Náutica nos barris e sabotar as amarras no Trapiche Leste.")
+		if not _desafios_feitos["distracao"]:
+			pendentes.append("• Recolher Pedras perto dos coqueiros e jogar nos barris da Alfândega ao sul.")
+		iniciar_dialogo("Dragão do Mar (Chico da Matilde)", [
+			"Ainda temos trabalho nos bastidores do porto:\n" + "\n".join(pendentes)
+		])
+		return
+
+	# Diálogo interativo em 2 escolhas para o jogador perguntar!
+	exibir_escolhas_dialogo(
+		"Dragão do Mar (Chico da Matilde)",
+		"Ei, jovem! O clima aqui no porto de Fortaleza está bem tenso hoje...",
+		[
+			{
+				"texto": "O que aconteceu aqui no porto?",
+				"callback": _dragao_explica_o_que_aconteceu,
+			}
+		]
+	)
+
+
+func _dragao_explica_o_que_aconteceu() -> void:
+	exibir_escolhas_dialogo(
+		"Dragão do Mar (Chico da Matilde)",
+		"Traficantes querem embarcar pessoas escravizadas nos navios para o Sul. Nós, jangadeiros, decidimos fechar o porto: \"No porto do Ceará não se embarcam mais escravizados!\"",
+		[
+			{
+				"texto": "Como eu posso ajudar vocês?",
+				"callback": _dragao_passa_desafios,
+			}
+		]
+	)
+
+
+func _dragao_passa_desafios() -> void:
+	_missao_aceita = true
+	subtitulo_objetivo = "Missões nos Bastidores do Porto"
+	_definir_visibilidade_desafios(true)
+	_atualizar_hud()
+	iniciar_dialogo("Dragão do Mar (Chico da Matilde)", [
+		"Precisamos de alguém ágil nos bastidores! Faça 3 ações em duas etapas (pegue o item e leve ao local):",
+		"1) Pegue o Comunicado Secreto aqui ao lado e leve até os jangadeiros no Trapiche Oeste.\n2) Pegue a Ferramenta Náutica perto dos barris e sabote as amarras no Trapiche Leste.\n3) Recolha Pedras perto dos coqueiros e jogue nos barris da Alfândega ao sul para distrair os guardas!"
+	])
 
 
 func _verificar_conclusao_objetivos() -> void:
 	super._verificar_conclusao_objetivos()
 	if _objetivos_concluidos >= total_objetivos:
-		iniciar_dialogo(
-			"Festa na Praça • 25 de Março de 1884",
-			[
-				"Sinos tocam por toda Fortaleza e Redenção! Com as amarras sabotadas, os guardas distraídos e os jangadeiros unidos, o porto fechou de vez ao tráfico de escravizados!",
-				"O povo toma a praça em festa: em 25 de março de 1884, o Ceará torna-se a primeira província livre do Brasil — a Terra da Luz!",
-				"O Portal Dourado na calçada do porto já está aberto. Aperte [ E ] nele para voltar ao Museu com essa memória viva!"
-			]
+		get_tree().create_timer(0.4).timeout.connect(func() -> void:
+			if not _dialogo_ativo:
+				_exibir_festa_praca_1884()
 		)
+
+
+func _exibir_festa_praca_1884() -> void:
+	iniciar_dialogo(
+		"Festa na Praça • 25 de Março de 1884",
+		[
+			"Sinos tocam por toda Fortaleza e Redenção! Com o comunicado entregue, as amarras sabotadas e os guardas distraídos, o porto fechou de vez!",
+			"O povo toma a praça em festa: em 25 de março de 1884, o Ceará torna-se a primeira província livre do Brasil — a Terra da Luz!",
+			"O Portal Dourado na calçada do porto já está aberto. Aperte [ E ] nele para voltar ao Museu com essa memória viva!"
+		]
+	)

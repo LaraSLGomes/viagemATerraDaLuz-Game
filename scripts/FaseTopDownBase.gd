@@ -19,6 +19,7 @@ const SOM_PORTAL: AudioStream = preload("res://audios/personagem/portal_quadro.o
 
 var _objetivos_concluidos: int = 0
 var _dialogo_ativo: bool = false
+var _aguardando_escolha: bool = false
 var _falas_atuais: Array[String] = []
 var _indice_fala: int = 0
 var _digitando: bool = false
@@ -32,12 +33,15 @@ var _sfx_fase: AudioStreamPlayer
 @onready var label_titulo: Label = find_child("LabelTituloFase", true, false) as Label
 @onready var label_objetivo: Label = find_child("LabelObjetivoHUD", true, false) as Label
 @onready var label_nome_heroi: Label = find_child("LabelNomeHeroi", true, false) as Label
+@onready var label_carregando: Label = find_child("LabelCarregandoHUD", true, false) as Label
 @onready var label_aviso: Label = find_child("LabelAvisoCentral", true, false) as Label
 @onready var fade_rect: ColorRect = find_child("FadeTransicao", true, false) as ColorRect
 
 @onready var painel_dialogo: Control = find_child("PainelDialogo", true, false) as Control
 @onready var label_autor: Label = find_child("LabelNomeNPC", true, false) as Label
 @onready var rich_texto: RichTextLabel = find_child("RichTextLabelFala", true, false) as RichTextLabel
+@onready var container_escolhas: VBoxContainer = find_child("ContainerEscolhasDialogo", true, false) as VBoxContainer
+@onready var label_indicador_fala: Label = find_child("LabelIndicadorFala", true, false) as Label
 @onready var portal_retorno: InterativoTopDown = find_child("PortalRetornoMuseu", true, false) as InterativoTopDown
 
 
@@ -126,6 +130,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if _dialogo_ativo:
+		if _aguardando_escolha:
+			return
 		if event.is_action_pressed("ui_accept") or event.is_action_pressed("jump") or _eh_tecla_interagir(event) or (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT):
 			_avancar_dialogo()
 			get_viewport().set_input_as_handled()
@@ -243,6 +249,8 @@ func mostrar_aviso(texto: String, duracao: float = 3.0) -> void:
 func iniciar_dialogo(autor: String, falas: Array[String]) -> void:
 	if not is_instance_valid(painel_dialogo) or falas.is_empty():
 		return
+	_limpar_escolhas()
+	_aguardando_escolha = false
 	_dialogo_ativo = true
 	_falas_atuais = falas
 	_indice_fala = 0
@@ -250,8 +258,118 @@ func iniciar_dialogo(autor: String, falas: Array[String]) -> void:
 		player.bloqueado = true
 	if is_instance_valid(label_autor):
 		label_autor.text = autor
+	if is_instance_valid(label_indicador_fala):
+		label_indicador_fala.visible = true
 	painel_dialogo.visible = true
 	_mostrar_fala_atual()
+
+
+func exibir_escolhas_dialogo(autor: String, texto: String, opcoes: Array[Dictionary]) -> void:
+	if not is_instance_valid(painel_dialogo):
+		return
+	_limpar_escolhas()
+	_dialogo_ativo = true
+	_aguardando_escolha = true
+	if is_instance_valid(player):
+		player.bloqueado = true
+	if is_instance_valid(label_autor):
+		label_autor.text = autor
+	if is_instance_valid(label_indicador_fala):
+		label_indicador_fala.visible = false
+	painel_dialogo.visible = true
+
+	if is_instance_valid(rich_texto):
+		rich_texto.text = texto
+		rich_texto.visible_ratio = 0.0
+		if is_instance_valid(_tween_texto):
+			_tween_texto.kill()
+		_tween_texto = create_tween()
+		_tween_texto.tween_property(rich_texto, "visible_ratio", 1.0, maxf(0.35, float(texto.length()) * 0.018))
+		_tween_texto.tween_callback(func() -> void:
+			_montar_botoes_escolha(opcoes)
+		)
+	else:
+		_montar_botoes_escolha(opcoes)
+
+
+func _montar_botoes_escolha(opcoes: Array[Dictionary]) -> void:
+	if not is_instance_valid(container_escolhas):
+		return
+	_limpar_escolhas()
+	container_escolhas.visible = true
+
+	var fonte_btn: Font = load("res://assets/fonts/RevMiniPixel.ttf") as Font
+	var primeiro_btn: Button = null
+	for op: Dictionary in opcoes:
+		var btn: Button = Button.new()
+		btn.text = "▶  " + str(op.get("texto", "Continuar"))
+		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		if fonte_btn != null:
+			btn.add_theme_font_override("font", fonte_btn)
+		btn.add_theme_font_size_override("font_size", 14)
+		btn.add_theme_color_override("font_color", Color(1.0, 0.94, 0.72, 1.0))
+		btn.add_theme_color_override("font_hover_color", Color(1.0, 1.0, 0.92, 1.0))
+
+		var sb_n: StyleBoxFlat = StyleBoxFlat.new()
+		sb_n.bg_color = Color(0.20, 0.14, 0.09, 0.95)
+		sb_n.set_border_width_all(2)
+		sb_n.border_color = Color(0.92, 0.78, 0.42, 1.0)
+		sb_n.set_corner_radius_all(6)
+		sb_n.content_margin_left = 14.0
+		sb_n.content_margin_right = 14.0
+		sb_n.content_margin_top = 6.0
+		sb_n.content_margin_bottom = 6.0
+		btn.add_theme_stylebox_override("normal", sb_n)
+
+		var sb_h: StyleBoxFlat = sb_n.duplicate() as StyleBoxFlat
+		sb_h.bg_color = Color(0.32, 0.22, 0.12, 1.0)
+		sb_h.border_color = Color(1.0, 0.92, 0.58, 1.0)
+		btn.add_theme_stylebox_override("hover", sb_h)
+		btn.add_theme_stylebox_override("focus", sb_h)
+
+		var cb: Variant = op.get("callback", null)
+		btn.pressed.connect(func() -> void:
+			_limpar_escolhas()
+			_aguardando_escolha = false
+			if cb is Callable and (cb as Callable).is_valid():
+				(cb as Callable).call()
+			else:
+				_encerrar_dialogo()
+		)
+		container_escolhas.add_child(btn)
+		if primeiro_btn == null:
+			primeiro_btn = btn
+
+	if is_instance_valid(primeiro_btn):
+		primeiro_btn.grab_focus()
+
+
+func _limpar_escolhas() -> void:
+	if is_instance_valid(container_escolhas):
+		for c in container_escolhas.get_children():
+			c.queue_free()
+		container_escolhas.visible = false
+
+
+func atualizar_item_carregado(texto_item: String) -> void:
+	if not is_instance_valid(label_carregando):
+		return
+	if texto_item == "":
+		label_carregando.visible = false
+	else:
+		label_carregando.text = "Carregando: %s" % texto_item
+		label_carregando.visible = true
+
+
+func concluir_objetivo_personalizado(id_item: String, nome_item: String, desc_item: String, icone_path: String = "") -> void:
+	_objetivos_concluidos = mini(total_objetivos, _objetivos_concluidos + 1)
+	var inv: Node = get_node_or_null("/root/InventoryManager")
+	if is_instance_valid(inv) and inv.has_method("adicionar_item"):
+		var ic: String = icone_path if icone_path != "" else "res://assets/ui_mochila/fragmento_historia.png"
+		inv.call("adicionar_item", "%s_%s" % [id_fase, id_item], nome_item, desc_item, titulo_fase, ic, 1)
+	_atualizar_hud()
+	_verificar_conclusao_objetivos()
 
 
 func _mostrar_fala_atual() -> void:
@@ -283,6 +401,8 @@ func _avancar_dialogo() -> void:
 
 
 func _encerrar_dialogo() -> void:
+	_limpar_escolhas()
+	_aguardando_escolha = false
 	_dialogo_ativo = false
 	if is_instance_valid(painel_dialogo):
 		painel_dialogo.visible = false
