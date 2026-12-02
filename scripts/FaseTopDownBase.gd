@@ -152,8 +152,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			var k: InputEventKey = event as InputEventKey
 			if k.keycode == KEY_R or k.physical_keycode == KEY_R or event.is_action_pressed("ui_accept"):
 				_em_transicao = true
-				get_tree().reload_current_scene()
 				get_viewport().set_input_as_handled()
+				get_tree().reload_current_scene()
 		return
 	if _em_transicao:
 		return
