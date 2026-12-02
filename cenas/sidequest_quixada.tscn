@@ -308,10 +308,10 @@ texture = SubResource("GradientTexture2D_luz")
 texture_scale = 2.1
 
 [node name="Ovni3" type="Node2D" parent="OvnisPatrulha"]
-position = Vector2(2660, 178)
+position = Vector2(2380, 178)
 script = ExtResource("2_ovni_script")
-limite_min_x = 2320.0
-limite_max_x = 3000.0
+limite_min_x = 2120.0
+limite_max_x = 2640.0
 velocidade_patrulha = 215.0
 atraso_inicial_ciclo = 1.6
 

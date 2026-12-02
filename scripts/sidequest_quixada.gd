@@ -454,13 +454,13 @@ func _fechar_configuracoes() -> void:
 func _configurar_atos_et_quixada() -> void:
 	var base_qx: String = "res://assets/sidequest_quixada/novos/"
 
-	# --- ATO 1: Monólito (atrás do jogador) + ET maior coletando cristais no início da trilha ---
+	# --- ATO 1: Monólito em espaço livre + ET à frente dele olhando os cristais ---
 	var monolito := Sprite2D.new()
 	monolito.name = "MonolitoDescoberta"
 	monolito.texture = load(base_qx + "monolito_quixada.png") as Texture2D
 	monolito.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	monolito.position = Vector2(540, 425)
-	monolito.z_index = -1
+	monolito.position = Vector2(510, 442)
+	monolito.z_index = 0
 	add_child(monolito)
 
 	_sprite_et = Sprite2D.new()
@@ -468,13 +468,13 @@ func _configurar_atos_et_quixada() -> void:
 	_sprite_et.texture = load(base_qx + "et_coletando.png") as Texture2D
 	_sprite_et.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_sprite_et.scale = Vector2(1.45, 1.45)
-	_sprite_et.position = Vector2(465, 482)
-	_sprite_et.z_index = 1
+	_sprite_et.position = Vector2(435, 492)
+	_sprite_et.z_index = 2
 	add_child(_sprite_et)
 
 	var area_et := Area2D.new()
 	area_et.name = "AreaGatilhoET"
-	area_et.position = Vector2(450, 488)
+	area_et.position = Vector2(435, 492)
 	var col_et := CollisionShape2D.new()
 	var rect_et := RectangleShape2D.new()
 	rect_et.size = Vector2(210, 180)
@@ -504,30 +504,27 @@ func _configurar_atos_et_quixada() -> void:
 						sp_f.texture = tex_p
 				idx += 1
 
-	# Atualizar visual dos OVNIs e afastar o último OVNI da zona segura da bancada do rádio
+	# Atualizar visual dos OVNIs para o novo sprite da nave
 	var container_ovnis: Node = find_child("OvnisPatrulha", true, false)
 	var tex_nave: Texture2D = load(base_qx + "nave_ovni_nova.png") as Texture2D
-	if is_instance_valid(container_ovnis):
+	if is_instance_valid(container_ovnis) and tex_nave != null:
 		for o: Node in container_ovnis.get_children():
-			if o is Node2D and (o as Node2D).position.x > 2450.0:
-				(o as Node2D).position.x = 2400.0
-			if tex_nave != null:
-				var sp_o: Sprite2D = o.find_child("Sprite2D", true, false) as Sprite2D
-				if is_instance_valid(sp_o):
-					sp_o.texture = tex_nave
+			var sp_o: Sprite2D = o.find_child("Sprite2D", true, false) as Sprite2D
+			if is_instance_valid(sp_o):
+				sp_o.texture = tex_nave
 
-	# --- Bancada / Rádio Antigo em área segura no final da trilha ([ E ] Usar Comunicador) ---
+	# --- Bancada / Rádio Antigo com folga antes do Portal ([ E ] Usar Comunicador) ---
 	var bancada := Sprite2D.new()
 	bancada.name = "BancadaComunicador"
 	bancada.texture = load(base_qx + "comunicador_bancada.png") as Texture2D
 	bancada.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	bancada.position = Vector2(3090, 488)
-	bancada.z_index = -1
+	bancada.position = Vector2(2920, 488)
+	bancada.z_index = 0
 	add_child(bancada)
 
 	var area_com := Area2D.new()
 	area_com.name = "AreaComunicador"
-	area_com.position = Vector2(3090, 488)
+	area_com.position = Vector2(2920, 488)
 	var col_com := CollisionShape2D.new()
 	var rect_com := RectangleShape2D.new()
 	rect_com.size = Vector2(140, 140)
@@ -638,7 +635,7 @@ func _abrir_minigame_radio() -> void:
 	if is_instance_valid(_barra_sintonia):
 		_barra_sintonia.value = 0.0
 	if is_instance_valid(_label_status_radio):
-		_label_status_radio.text = "Etapa 1: Arraste o Cristal, a Válvula e o Fio de Cobre para os encaixes do rádio!"
+		_label_status_radio.text = "Arraste o Cristal para o 1º compartimento do rádio, e a Válvula + Fio de Cobre para o 2º!"
 
 
 func _construir_ui_radio() -> void:
@@ -657,7 +654,7 @@ func _construir_ui_radio() -> void:
 	_painel_radio.add_child(center)
 
 	var card := PanelContainer.new()
-	card.custom_minimum_size = Vector2(620, 440)
+	card.custom_minimum_size = Vector2(640, 480)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.08, 0.11, 0.16, 0.97)
 	sb.border_width_left = 3
@@ -671,13 +668,13 @@ func _construir_ui_radio() -> void:
 	sb.corner_radius_bottom_left = 10
 	sb.content_margin_left = 20.0
 	sb.content_margin_right = 20.0
-	sb.content_margin_top = 14.0
-	sb.content_margin_bottom = 14.0
+	sb.content_margin_top = 12.0
+	sb.content_margin_bottom = 12.0
 	card.add_theme_stylebox_override("panel", sb)
 	center.add_child(card)
 
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 10)
+	vbox.add_theme_constant_override("separation", 8)
 	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	card.add_child(vbox)
 
@@ -691,24 +688,24 @@ func _construir_ui_radio() -> void:
 
 	# Osciloscópio com 2 ondas senoidais
 	_osciloscopio = Control.new()
-	_osciloscopio.custom_minimum_size = Vector2(540, 100)
+	_osciloscopio.custom_minimum_size = Vector2(560, 82)
 	_osciloscopio.draw.connect(_desenhar_ondas_osciloscopio)
 	vbox.add_child(_osciloscopio)
 
-	# Slider de sintonia (desbloqueado após encaixar as 3 peças)
+	# Slider de sintonia (desbloqueado após encaixar as 3 peças nos 2 compartimentos do rádio)
 	_slider_freq = HSlider.new()
 	_slider_freq.min_value = 1.0
 	_slider_freq.max_value = 4.5
 	_slider_freq.step = 0.05
 	_slider_freq.value = 1.2
 	_slider_freq.editable = false
-	_slider_freq.custom_minimum_size = Vector2(520, 24)
+	_slider_freq.custom_minimum_size = Vector2(540, 22)
 	vbox.add_child(_slider_freq)
 
 	_barra_sintonia = ProgressBar.new()
 	_barra_sintonia.min_value = 0.0
 	_barra_sintonia.max_value = 100.0
-	_barra_sintonia.custom_minimum_size = Vector2(520, 14)
+	_barra_sintonia.custom_minimum_size = Vector2(540, 12)
 	_barra_sintonia.show_percentage = false
 	vbox.add_child(_barra_sintonia)
 
@@ -720,55 +717,63 @@ func _construir_ui_radio() -> void:
 	_label_status_radio.add_theme_color_override("font_color", Color(0.92, 0.96, 1.0, 1.0))
 	vbox.add_child(_label_status_radio)
 
-	# Painel visual do Rádio Antigo + 3 Encaixes destacados
-	var radio_box := HBoxContainer.new()
-	radio_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	radio_box.add_theme_constant_override("separation", 16)
-	vbox.add_child(radio_box)
+	# Rádio Grande no centro com 2 zonas de encaixe diretamente sobre os 2 buracos do rádio!
+	var radio_stage := Control.new()
+	radio_stage.custom_minimum_size = Vector2(300, 175)
+	var center_radio := CenterContainer.new()
+	center_radio.add_child(radio_stage)
+	vbox.add_child(center_radio)
 
 	var img_radio := TextureRect.new()
 	img_radio.texture = load(base_qx + "comunicador_bancada.png") as Texture2D
-	img_radio.custom_minimum_size = Vector2(110, 86)
+	img_radio.position = Vector2(20, 0)
+	img_radio.size = Vector2(260, 175)
 	img_radio.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	radio_box.add_child(img_radio)
+	img_radio.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	radio_stage.add_child(img_radio)
 
-	var row_slots := HBoxContainer.new()
-	row_slots.alignment = BoxContainer.ALIGNMENT_CENTER
-	row_slots.add_theme_constant_override("separation", 12)
-	radio_box.add_child(row_slots)
-
-	var pecas_def: Array[Dictionary] = [
-		{"id": "cristal", "nome": "Cristal", "tex": base_qx + "peca_cristal.png"},
-		{"id": "valvula", "nome": "Válvula", "tex": base_qx + "peca_valvula.png"},
-		{"id": "fio", "nome": "Fio de Cobre", "tex": base_qx + "peca_fio.png"},
-	]
 	_slots_radio.clear()
-	for d: Dictionary in pecas_def:
-		var sl := PanelContainer.new()
-		sl.custom_minimum_size = Vector2(128, 66)
-		var sb_sl := StyleBoxFlat.new()
-		sb_sl.bg_color = Color(0.05, 0.12, 0.18, 0.92)
-		sb_sl.border_width_left = 2
-		sb_sl.border_width_top = 2
-		sb_sl.border_width_right = 2
-		sb_sl.border_width_bottom = 2
-		sb_sl.border_color = Color(0.35, 0.85, 0.98, 0.95)
-		sb_sl.corner_radius_top_left = 6
-		sb_sl.corner_radius_top_right = 6
-		sb_sl.corner_radius_bottom_right = 6
-		sb_sl.corner_radius_bottom_left = 6
-		sl.add_theme_stylebox_override("panel", sb_sl)
-		var lb := Label.new()
-		lb.name = "Lbl"
-		lb.text = "SOLTE AQUI:\n" + String(d["nome"])
-		lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lb.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		lb.add_theme_font_override("font", FONTE_QX)
-		lb.add_theme_font_size_override("font_size", 9)
-		lb.add_theme_color_override("font_color", Color(0.65, 0.95, 1.0, 0.95))
-		sl.add_child(lb)
-		row_slots.add_child(sl)
-		_slots_radio[String(d["id"])] = sl
+	# Buraco 1 (Esquerda): somente o Cristal Brilhante
+	var slot_esq := PanelContainer.new()
+	slot_esq.position = Vector2(68, 52)
+	slot_esq.size = Vector2(66, 56)
+	var sb_sl := StyleBoxFlat.new()
+	sb_sl.bg_color = Color(0.05, 0.16, 0.22, 0.55)
+	sb_sl.border_width_left = 2
+	sb_sl.border_width_top = 2
+	sb_sl.border_width_right = 2
+	sb_sl.border_width_bottom = 2
+	sb_sl.border_color = Color(0.35, 0.9, 1.0, 0.9)
+	slot_esq.add_theme_stylebox_override("panel", sb_sl)
+	var lb1 := Label.new()
+	lb1.name = "Lbl"
+	lb1.text = "CRISTAL"
+	lb1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lb1.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lb1.add_theme_font_override("font", FONTE_QX)
+	lb1.add_theme_font_size_override("font_size", 8)
+	lb1.add_theme_color_override("font_color", Color(0.75, 0.98, 1.0, 1.0))
+	slot_esq.add_child(lb1)
+	radio_stage.add_child(slot_esq)
+	_slots_radio["cristal"] = slot_esq
+
+	# Buraco 2 (Direita): Válvula + Fio de Cobre juntos!
+	var slot_dir := PanelContainer.new()
+	slot_dir.position = Vector2(142, 52)
+	slot_dir.size = Vector2(72, 56)
+	slot_dir.add_theme_stylebox_override("panel", sb_sl.duplicate())
+	var lb2 := Label.new()
+	lb2.name = "Lbl"
+	lb2.text = "VÁLVULA\n+ FIO"
+	lb2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lb2.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lb2.add_theme_font_override("font", FONTE_QX)
+	lb2.add_theme_font_size_override("font_size", 8)
+	lb2.add_theme_color_override("font_color", Color(1.0, 0.92, 0.6, 1.0))
+	slot_dir.add_child(lb2)
+	radio_stage.add_child(slot_dir)
+	_slots_radio["valvula"] = slot_dir
+	_slots_radio["fio"] = slot_dir
 
 	# Bandeja com as 3 peças arrastáveis
 	var row_cards := HBoxContainer.new()
@@ -776,16 +781,21 @@ func _construir_ui_radio() -> void:
 	row_cards.add_theme_constant_override("separation", 18)
 	vbox.add_child(row_cards)
 
+	var pecas_def: Array[Dictionary] = [
+		{"id": "cristal", "nome": "Cristal", "tex": base_qx + "peca_cristal.png"},
+		{"id": "valvula", "nome": "Válvula", "tex": base_qx + "peca_valvula.png"},
+		{"id": "fio", "nome": "Fio de Cobre", "tex": base_qx + "peca_fio.png"},
+	]
 	_cards_pecas.clear()
 	for d: Dictionary in pecas_def:
 		var pc := PanelContainer.new()
-		pc.custom_minimum_size = Vector2(140, 68)
+		pc.custom_minimum_size = Vector2(140, 62)
 		var vb := VBoxContainer.new()
 		vb.alignment = BoxContainer.ALIGNMENT_CENTER
 		pc.add_child(vb)
 		var ic := TextureRect.new()
 		ic.texture = load(String(d["tex"])) as Texture2D
-		ic.custom_minimum_size = Vector2(36, 36)
+		ic.custom_minimum_size = Vector2(32, 32)
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(ic)
@@ -851,12 +861,19 @@ func _ao_soltar_peca_radio(pos: Vector2) -> void:
 	if is_instance_valid(_icone_arraste_qx):
 		_icone_arraste_qx.visible = false
 	var slot: Control = _slots_radio.get(id_p) as Control
-	if is_instance_valid(slot) and slot.get_global_rect().grow(22.0).has_point(pos):
+	if is_instance_valid(slot) and slot.get_global_rect().grow(24.0).has_point(pos):
 		_pecas_encaixadas[id_p] = true
 		var lb: Label = slot.get_node_or_null("Lbl") as Label
 		if is_instance_valid(lb):
-			lb.text = "✓ ENCAIXADO!"
-			lb.add_theme_color_override("font_color", Color(0.45, 1.0, 0.6, 1.0))
+			if id_p == "cristal":
+				lb.text = "✓ CRISTAL"
+				lb.add_theme_color_override("font_color", Color(0.45, 1.0, 0.6, 1.0))
+			elif bool(_pecas_encaixadas["valvula"]) and bool(_pecas_encaixadas["fio"]):
+				lb.text = "✓ VÁLVULA\n+ FIO"
+				lb.add_theme_color_override("font_color", Color(0.45, 1.0, 0.6, 1.0))
+			else:
+				lb.text = "✓ 1/2\nFALTA 1"
+				lb.add_theme_color_override("font_color", Color(1.0, 0.92, 0.5, 1.0))
 		var c: Control = _cards_pecas.get(id_p) as Control
 		if is_instance_valid(c):
 			c.modulate = Color(0.4, 0.4, 0.4, 0.45)
@@ -879,8 +896,50 @@ func _concluir_minigame_radio() -> void:
 	sfx.play()
 	sfx.finished.connect(sfx.queue_free)
 
-	if is_instance_valid(_label_status_radio):
-		_label_status_radio.text = "TRANSMISSÃO DO ET: \"Não tema, viajante da Terra da Luz. Apenas colhemos cristais e seguimos em paz.\""
+	# Exibir painel de destaque com o ET acenando e a mensagem traduzida bem visível!
+	var banner := PanelContainer.new()
+	banner.set_anchors_preset(Control.PRESET_CENTER)
+	banner.offset_left = -280.0
+	banner.offset_top = -120.0
+	banner.offset_right = 280.0
+	banner.offset_bottom = 120.0
+	var sb_b := StyleBoxFlat.new()
+	sb_b.bg_color = Color(0.04, 0.14, 0.18, 0.98)
+	sb_b.border_width_left = 4
+	sb_b.border_width_top = 4
+	sb_b.border_width_right = 4
+	sb_b.border_width_bottom = 4
+	sb_b.border_color = Color(0.4, 1.0, 0.72, 1.0)
+	sb_b.corner_radius_top_left = 12
+	sb_b.corner_radius_top_right = 12
+	sb_b.corner_radius_bottom_right = 12
+	sb_b.corner_radius_bottom_left = 12
+	sb_b.content_margin_left = 20.0
+	sb_b.content_margin_right = 20.0
+	sb_b.content_margin_top = 16.0
+	sb_b.content_margin_bottom = 16.0
+	banner.add_theme_stylebox_override("panel", sb_b)
+	_layer_radio.add_child(banner)
+
+	var hb := HBoxContainer.new()
+	hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	hb.add_theme_constant_override("separation", 18)
+	banner.add_child(hb)
+
+	var img_et := TextureRect.new()
+	img_et.texture = load("res://assets/sidequest_quixada/novos/et_acenando.png") as Texture2D
+	img_et.custom_minimum_size = Vector2(76, 96)
+	img_et.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	hb.add_child(img_et)
+
+	var lbl_msg := Label.new()
+	lbl_msg.text = "TRANSMISSÃO TRADUZIDA DO ET:\n\n\"Não tema, viajante da Terra da Luz.\nApenas colhemos cristais e seguimos em paz.\""
+	lbl_msg.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl_msg.custom_minimum_size = Vector2(390, 0)
+	lbl_msg.add_theme_font_override("font", FONTE_QX)
+	lbl_msg.add_theme_font_size_override("font_size", 12)
+	lbl_msg.add_theme_color_override("font_color", Color(0.7, 1.0, 0.85, 1.0))
+	hb.add_child(lbl_msg)
 
 	var inv: Node = _garantir_inventory_manager()
 	if is_instance_valid(inv) and inv.has_method("adicionar_item"):
@@ -894,7 +953,9 @@ func _concluir_minigame_radio() -> void:
 			1
 		)
 
-	get_tree().create_timer(3.2).timeout.connect(func() -> void:
+	get_tree().create_timer(4.2).timeout.connect(func() -> void:
+		if is_instance_valid(banner):
+			banner.queue_free()
 		if is_instance_valid(_painel_radio):
 			_painel_radio.visible = false
 		_minigame_radio_aberto = false
