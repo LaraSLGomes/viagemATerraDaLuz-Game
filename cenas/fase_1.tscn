@@ -11,18 +11,21 @@
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/tile_tabuas_cais.png" id="9_cais"]
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/coqueiro_praia.png" id="10_coqueiro"]
 [ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_dragao_do_mar.png" id="11_npc_dragao"]
-[ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_fiscal_porto.png" id="12_npc_fiscal"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_trabalhador_1.png" id="12_npc_trab1"]
 [ext_resource type="Texture2D" path="res://assets/fase1_clean/dragao_jangada_single.png" id="13_jangada"]
 [ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_caixotes_empilhados.png" id="14_caixotes"]
 [ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_barris_pilha.png" id="15_barris"]
 [ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_pilha_sacos.png" id="16_sacos"]
 [ext_resource type="Texture2D" path="res://assets/fase1_clean/prop_carga_porto.png" id="17_carga"]
-[ext_resource type="Texture2D" path="res://assets/ui_mochila/chave_trapiche.png" id="18_chave"]
-[ext_resource type="Texture2D" path="res://assets/ui_mochila/lupa_historiador.png" id="19_lupa"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/item_ferramenta_nautica.png" id="18_ferramenta"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/item_pedras_praia.png" id="19_pedras"]
 [ext_resource type="Texture2D" path="res://assets/ui_mochila/manifesto_1884.png" id="20_manifesto"]
 [ext_resource type="Texture2D" path="res://assets/topdown_shared/portal_retorno.png" id="21_portal"]
 [ext_resource type="AudioStream" uid="uid://72rts4j024f2" path="res://audios/npcs/fala_jangadeiro_1.ogg" id="22_fala_dragao"]
 [ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="23_musica"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_trabalhador_2.png" id="24_npc_trab2"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/npc_jangadeiro_lider.png" id="25_npc_lider"]
+[ext_resource type="Texture2D" path="res://assets/fase1_topdown/item_amarras_barco.png" id="26_amarras"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_h"]
 size = Vector2(2280, 40)
@@ -188,7 +191,7 @@ shape = SubResource("RectangleShape2D_mar_ponta")
 y_sort_enabled = true
 
 [node name="PlayerTopDown" parent="MundoYSort" instance=ExtResource("2_player")]
-position = Vector2(240, 860)
+position = Vector2(210, 485)
 
 [node name="JangadaMar1" type="Sprite2D" parent="MundoYSort"]
 texture_filter = 1
@@ -330,20 +333,18 @@ shape = SubResource("RectangleShape2D_carga")
 
 [node name="TrabalhadorPorto1" type="Sprite2D" parent="MundoYSort"]
 texture_filter = 1
-position = Vector2(510, 742)
-texture = ExtResource("11_npc_dragao")
-modulate = Color(0.92, 0.88, 0.8, 1)
+position = Vector2(430, 422)
+texture = ExtResource("12_npc_trab1")
 flip_h = true
 
 [node name="TrabalhadorPorto2" type="Sprite2D" parent="MundoYSort"]
 texture_filter = 1
-position = Vector2(552, 774)
-texture = ExtResource("11_npc_dragao")
-modulate = Color(0.84, 0.82, 0.76, 1)
+position = Vector2(466, 458)
+texture = ExtResource("24_npc_trab2")
 flip_h = true
 
 [node name="NPCDragaoDoMar" parent="MundoYSort" instance=ExtResource("3_interativo")]
-position = Vector2(430, 770)
+position = Vector2(356, 442)
 id_interativo = "npc_dragao_do_mar"
 nome_exibicao = "Dragão do Mar"
 tipo = "npc"
@@ -358,7 +359,7 @@ som_interacao = ExtResource("22_fala_dragao")
 consumir_ao_interagir = false
 
 [node name="Coleta_Comunicado" parent="MundoYSort" instance=ExtResource("3_interativo")]
-position = Vector2(365, 845)
+position = Vector2(315, 515)
 id_interativo = "coleta_comunicado"
 nome_exibicao = "Comunicado Secreto"
 tipo = "pista"
@@ -374,7 +375,7 @@ id_interativo = "entrega_jangadeiros"
 nome_exibicao = "Jangadeiros Abolicionistas"
 tipo = "pista"
 texto_acao = "Entregar Comunicado Secreto"
-textura = ExtResource("11_npc_dragao")
+textura = ExtResource("25_npc_lider")
 offset_visual = Vector2(0, -40)
 flutuar = false
 cor_brilho = Color(1, 0.9, 0.42, 1)
@@ -386,7 +387,7 @@ id_interativo = "coleta_ferramenta"
 nome_exibicao = "Ferramenta Náutica"
 tipo = "pista"
 texto_acao = "Pegar Ferramenta Náutica"
-textura = ExtResource("18_chave")
+textura = ExtResource("18_ferramenta")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(0.6, 0.92, 1, 1)
 consumir_ao_interagir = false
@@ -397,8 +398,9 @@ id_interativo = "entrega_amarras"
 nome_exibicao = "Amarras do Barco Traficante"
 tipo = "pista"
 texto_acao = "Sabotar Amarras do Barco"
-textura = ExtResource("18_chave")
+textura = ExtResource("26_amarras")
 offset_visual = Vector2(0, -24)
+flutuar = false
 cor_brilho = Color(0.6, 0.92, 1, 1)
 consumir_ao_interagir = false
 
@@ -408,7 +410,7 @@ id_interativo = "coleta_pedras"
 nome_exibicao = "Pedras da Praia"
 tipo = "pista"
 texto_acao = "Recolher Pedras da Praia"
-textura = ExtResource("19_lupa")
+textura = ExtResource("19_pedras")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(1, 0.82, 0.45, 1)
 consumir_ao_interagir = false
