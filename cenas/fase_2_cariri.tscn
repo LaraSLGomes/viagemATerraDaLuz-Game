@@ -45,6 +45,15 @@ size = Vector2(170, 62)
 [sub_resource type="CircleShape2D" id="CircleShape2D_fogueira"]
 radius = 24.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_espinhos"]
+radius = 28.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_checkpoint"]
+size = Vector2(140, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_laje"]
+size = Vector2(110, 80)
+
 [sub_resource type="Gradient" id="Gradient_fogueira_luz"]
 offsets = PackedFloat32Array(0, 0.55, 1)
 colors = PackedColorArray(1, 0.72, 0.32, 1, 1, 0.55, 0.2, 0.45, 1, 0.4, 0.1, 0)
@@ -253,6 +262,12 @@ texture = ExtResource("8_cacto")
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cacto")
 
+[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto1"]
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto1/AreaEspinhos"]
+shape = SubResource("CircleShape2D_espinhos")
+
 [node name="Cacto2" type="StaticBody2D" parent="MundoYSort"]
 position = Vector2(840, 560)
 
@@ -264,6 +279,12 @@ texture = ExtResource("8_cacto")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto2"]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cacto")
+
+[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto2"]
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto2/AreaEspinhos"]
+shape = SubResource("CircleShape2D_espinhos")
 
 [node name="Cacto3" type="StaticBody2D" parent="MundoYSort"]
 position = Vector2(1330, 960)
@@ -277,6 +298,12 @@ texture = ExtResource("8_cacto")
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cacto")
 
+[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto3"]
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto3/AreaEspinhos"]
+shape = SubResource("CircleShape2D_espinhos")
+
 [node name="Cacto4" type="StaticBody2D" parent="MundoYSort"]
 position = Vector2(1820, 540)
 
@@ -289,6 +316,12 @@ texture = ExtResource("8_cacto")
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cacto")
 
+[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto4"]
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto4/AreaEspinhos"]
+shape = SubResource("CircleShape2D_espinhos")
+
 [node name="Cacto5" type="StaticBody2D" parent="MundoYSort"]
 position = Vector2(460, 1020)
 
@@ -300,6 +333,12 @@ texture = ExtResource("8_cacto")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto5"]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cacto")
+
+[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto5"]
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto5/AreaEspinhos"]
+shape = SubResource("CircleShape2D_espinhos")
 
 [node name="Arbusto1" type="Sprite2D" parent="MundoYSort"]
 texture_filter = 1
@@ -413,6 +452,79 @@ cor_brilho = Color(1, 0.9, 0.45, 1)
 energia_luz = 1.4
 consumir_ao_interagir = false
 bloqueado_inicialmente = true
+
+[node name="PatrulhaAcampamento" parent="MundoYSort" instance=ExtResource("4_patrulha")]
+position = Vector2(780, 740)
+textura_guarda = ExtResource("17_volante")
+velocidade = 105.0
+tempo_pausa_ponto = 1.6
+pontos_patrulha = PackedVector2Array(0, 0, 380, 0)
+
+[node name="PatrulhaTrilhaLeste" parent="MundoYSort" instance=ExtResource("4_patrulha")]
+position = Vector2(1540, 740)
+textura_guarda = ExtResource("17_volante")
+velocidade = 110.0
+tempo_pausa_ponto = 1.4
+pontos_patrulha = PackedVector2Array(0, 0, 0, -320)
+
+[node name="LajesInstaveis" type="Node2D" parent="."]
+z_index = -5
+
+[node name="LajeInstavel1" type="Area2D" parent="LajesInstaveis"]
+position = Vector2(995, 1020)
+
+[node name="Sprite2D" type="Sprite2D" parent="LajesInstaveis/LajeInstavel1"]
+modulate = Color(0.92, 0.85, 0.76, 1)
+texture_filter = 1
+scale = Vector2(0.85, 0.72)
+texture = ExtResource("10_rocha")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LajesInstaveis/LajeInstavel1"]
+shape = SubResource("RectangleShape2D_laje")
+
+[node name="LajeInstavel2" type="Area2D" parent="LajesInstaveis"]
+position = Vector2(1540, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="LajesInstaveis/LajeInstavel2"]
+modulate = Color(0.92, 0.85, 0.76, 1)
+texture_filter = 1
+scale = Vector2(0.85, 0.72)
+texture = ExtResource("10_rocha")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LajesInstaveis/LajeInstavel2"]
+shape = SubResource("RectangleShape2D_laje")
+
+[node name="LajeInstavel3" type="Area2D" parent="LajesInstaveis"]
+position = Vector2(1740, 740)
+
+[node name="Sprite2D" type="Sprite2D" parent="LajesInstaveis/LajeInstavel3"]
+modulate = Color(0.92, 0.85, 0.76, 1)
+texture_filter = 1
+scale = Vector2(0.85, 0.72)
+texture = ExtResource("10_rocha")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LajesInstaveis/LajeInstavel3"]
+shape = SubResource("RectangleShape2D_laje")
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="CheckpointAcampamento" type="Area2D" parent="Checkpoints"]
+position = Vector2(660, 740)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointAcampamento"]
+shape = SubResource("RectangleShape2D_checkpoint")
+
+[node name="CheckpointMiranteSul" type="Area2D" parent="Checkpoints"]
+position = Vector2(995, 860)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMiranteSul"]
+shape = SubResource("RectangleShape2D_checkpoint")
+
+[node name="CheckpointCaverna" type="Area2D" parent="Checkpoints"]
+position = Vector2(1540, 680)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointCaverna"]
+shape = SubResource("RectangleShape2D_checkpoint")
 
 [node name="PoeiraSertao" type="CPUParticles2D" parent="."]
 position = Vector2(1100, 700)
