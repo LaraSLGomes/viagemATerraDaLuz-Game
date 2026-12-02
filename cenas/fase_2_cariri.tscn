@@ -1,31 +1,28 @@
-[gd_scene format=3 uid="uid://cfase2cariri01"]
+[gd_scene format=3 uid="uid://dpgqgbp8c4rea"]
 
-[ext_resource type="Script" path="res://scripts/fase_2_cariri.gd" id="1_script"]
-[ext_resource type="PackedScene" uid="uid://cplayertopdown01" path="res://cenas/PlayerTopDown.tscn" id="2_player"]
-[ext_resource type="PackedScene" uid="uid://cinterativotd01" path="res://cenas/InterativoTopDown.tscn" id="3_interativo"]
+[ext_resource type="Script" uid="uid://cylki4dpxo81f" path="res://scripts/fase_2_cariri.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://xhegw2ehd7h1" path="res://cenas/PlayerTopDown.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://k8wuvtl5w7r5" path="res://cenas/InterativoTopDown.tscn" id="3_interativo"]
 [ext_resource type="PackedScene" uid="uid://cpatrulhatd01" path="res://cenas/PatrulhaTopDown.tscn" id="4_patrulha"]
 [ext_resource type="PackedScene" uid="uid://chudfasetd01" path="res://cenas/HUDFaseTopDown.tscn" id="5_hud"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri/tile_terra_cariri.png" id="6_terra"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri/tile_trilha_sertaneja.png" id="7_trilha"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/veg_01.png" id="8_cacto"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/veg_04.png" id="9_arbusto"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/amb_01.png" id="10_rocha"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/caverna_01.png" id="11_caverna"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/camp_01.png" id="12_fogueira"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/bau_joias_novo.png" id="13_bau"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/municao_01.png" id="14_municao"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/amb_05.png" id="15_mirante"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/npc_cangaceiro_01.png" id="16_cangaceiro"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/npc_policial_01.png" id="17_volante"]
-[ext_resource type="Texture2D" path="res://assets/topdown_shared/portal_retorno.png" id="18_portal"]
-[ext_resource type="AudioStream" path="res://audios/npcs/criatura_assobio_caipora.ogg" id="19_assobio"]
-[ext_resource type="AudioStream" path="res://audios/npcs/fala_sertanejo_1.ogg" id="20_fala_sertanejo"]
+[ext_resource type="Texture2D" uid="uid://dyeq7asv3nwi4" path="res://assets/fase2_cariri/tile_terra_cariri.png" id="6_terra"]
+[ext_resource type="Texture2D" uid="uid://b4qw36tyjjm1e" path="res://assets/fase2_cariri/tile_trilha_sertaneja.png" id="7_trilha"]
+[ext_resource type="Texture2D" uid="uid://dhedy7meqett6" path="res://assets/fase2_cariri_novos/veg_01.png" id="8_cacto"]
+[ext_resource type="Texture2D" uid="uid://ccstpj06ixow7" path="res://assets/fase2_cariri_novos/veg_04.png" id="9_arbusto"]
+[ext_resource type="Texture2D" uid="uid://cismwrnp2tk0i" path="res://assets/fase2_cariri_novos/amb_01.png" id="10_rocha"]
+[ext_resource type="Texture2D" uid="uid://uq4msdaeufhe" path="res://assets/fase2_cariri_novos/caverna_01.png" id="11_caverna"]
+[ext_resource type="Texture2D" uid="uid://bkevtlvsxg6nv" path="res://assets/fase2_cariri_novos/camp_01.png" id="12_fogueira"]
+[ext_resource type="Texture2D" uid="uid://bncwurnu0tk7s" path="res://assets/fase2_cariri_novos/bau_joias_novo.png" id="13_bau"]
+[ext_resource type="Texture2D" uid="uid://bf468awy32lea" path="res://assets/fase2_cariri_novos/municao_01.png" id="14_municao"]
+[ext_resource type="Texture2D" uid="uid://c400anb6ibtq1" path="res://assets/fase2_cariri_novos/amb_05.png" id="15_mirante"]
+[ext_resource type="Texture2D" uid="uid://ii1lool7x3wr" path="res://assets/fase2_cariri_novos/npc_cangaceiro_01.png" id="16_cangaceiro"]
+[ext_resource type="Texture2D" uid="uid://dqfbah16niqbc" path="res://assets/fase2_cariri_novos/npc_policial_01.png" id="17_volante"]
+[ext_resource type="Texture2D" uid="uid://c262l4bgwjv8x" path="res://assets/topdown_shared/portal_retorno.png" id="18_portal"]
+[ext_resource type="AudioStream" uid="uid://bs7tuhg2c5xod" path="res://audios/npcs/criatura_assobio_caipora.ogg" id="19_assobio"]
+[ext_resource type="AudioStream" uid="uid://bm51fob53h1cc" path="res://audios/npcs/fala_sertanejo_1.ogg" id="20_fala_sertanejo"]
 [ext_resource type="AudioStream" uid="uid://sjlw4ts8se01" path="res://audios/musica/tema_principal_loop.ogg" id="21_musica"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/npc_lampiao_01.png" id="22_lampiao"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/npc_cangaceiro_02.png" id="23_cangaceiro2"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/bg_montanhas_distantes.jpeg" id="24_bg_montanhas"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/veg_distante.png" id="25_veg_distante"]
-[ext_resource type="Texture2D" path="res://assets/fase2_cariri_novos/camada_intermediaria.png" id="26_camada_mid"]
+[ext_resource type="Texture2D" uid="uid://b31y4g86q8yor" path="res://assets/fase2_cariri_novos/npc_lampiao_01.png" id="22_lampiao"]
+[ext_resource type="Texture2D" uid="uid://duias6morxknh" path="res://assets/fase2_cariri_novos/npc_cangaceiro_02.png" id="23_cangaceiro2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_h"]
 size = Vector2(2280, 40)
@@ -33,26 +30,8 @@ size = Vector2(2280, 40)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_borda_v"]
 size = Vector2(40, 1480)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rocha"]
-size = Vector2(118, 44)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cacto"]
-size = Vector2(36, 22)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_caverna"]
-size = Vector2(170, 62)
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_fogueira"]
 radius = 24.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_espinhos"]
-radius = 28.0
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_checkpoint"]
-size = Vector2(140, 140)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_laje"]
-size = Vector2(110, 80)
 
 [sub_resource type="Gradient" id="Gradient_fogueira_luz"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -64,22 +43,40 @@ width = 160
 height = 160
 fill = 1
 fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0.0)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caverna"]
+size = Vector2(170, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rocha"]
+size = Vector2(118, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cacto"]
+size = Vector2(36, 22)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_espinhos"]
+radius = 28.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_laje"]
+size = Vector2(110, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_checkpoint"]
+size = Vector2(140, 140)
 
 [sub_resource type="Gradient" id="Gradient_poeira_sertao"]
 offsets = PackedFloat32Array(0, 0.4, 1)
 colors = PackedColorArray(1, 0.88, 0.62, 0, 1, 0.82, 0.52, 0.38, 0.95, 0.72, 0.42, 0)
 
-[node name="Fase2Cariri" type="Node2D"]
+[node name="Fase2Cariri" type="Node2D" unique_id=290396203]
 script = ExtResource("1_script")
 
-[node name="AmbienteSolSertao" type="CanvasModulate" parent="."]
+[node name="AmbienteSolSertao" type="CanvasModulate" parent="." unique_id=2015734920]
 color = Color(0.98, 0.91, 0.82, 1)
 
-[node name="Chao" type="Node2D" parent="."]
+[node name="Chao" type="Node2D" parent="." unique_id=741216318]
 z_index = -10
 
-[node name="TerraCariri" type="TextureRect" parent="Chao"]
+[node name="TerraCariri" type="TextureRect" parent="Chao" unique_id=2021096976]
 texture_filter = 1
 offset_right = 2200.0
 offset_bottom = 1400.0
@@ -87,7 +84,7 @@ mouse_filter = 2
 texture = ExtResource("6_terra")
 stretch_mode = 1
 
-[node name="TrilhaPrincipalH" type="TextureRect" parent="Chao"]
+[node name="TrilhaPrincipalH" type="TextureRect" parent="Chao" unique_id=1343868418]
 texture_filter = 1
 offset_left = 120.0
 offset_top = 670.0
@@ -97,7 +94,7 @@ mouse_filter = 2
 texture = ExtResource("7_trilha")
 stretch_mode = 1
 
-[node name="TrilhaSubidaCaverna" type="TextureRect" parent="Chao"]
+[node name="TrilhaSubidaCaverna" type="TextureRect" parent="Chao" unique_id=863776259]
 texture_filter = 1
 offset_left = 1460.0
 offset_top = 280.0
@@ -107,7 +104,7 @@ mouse_filter = 2
 texture = ExtResource("7_trilha")
 stretch_mode = 1
 
-[node name="TrilhaMiranteSul" type="TextureRect" parent="Chao"]
+[node name="TrilhaMiranteSul" type="TextureRect" parent="Chao" unique_id=2073652308]
 texture_filter = 1
 offset_left = 920.0
 offset_top = 790.0
@@ -117,7 +114,7 @@ mouse_filter = 2
 texture = ExtResource("7_trilha")
 stretch_mode = 1
 
-[node name="TrilhaPortalLeste" type="TextureRect" parent="Chao"]
+[node name="TrilhaPortalLeste" type="TextureRect" parent="Chao" unique_id=817123773]
 texture_filter = 1
 offset_left = 1600.0
 offset_top = 280.0
@@ -127,240 +124,240 @@ mouse_filter = 2
 texture = ExtResource("7_trilha")
 stretch_mode = 1
 
-[node name="LimitesMapa" type="Node2D" parent="."]
+[node name="LimitesMapa" type="Node2D" parent="." unique_id=321295155]
 
-[node name="BordaTopo" type="StaticBody2D" parent="LimitesMapa"]
+[node name="BordaTopo" type="StaticBody2D" parent="LimitesMapa" unique_id=368484520]
 position = Vector2(1100, -20)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaTopo"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaTopo" unique_id=782924959]
 shape = SubResource("RectangleShape2D_borda_h")
 
-[node name="BordaBaixo" type="StaticBody2D" parent="LimitesMapa"]
+[node name="BordaBaixo" type="StaticBody2D" parent="LimitesMapa" unique_id=1764786807]
 position = Vector2(1100, 1420)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaBaixo"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaBaixo" unique_id=1152551694]
 shape = SubResource("RectangleShape2D_borda_h")
 
-[node name="BordaEsquerda" type="StaticBody2D" parent="LimitesMapa"]
+[node name="BordaEsquerda" type="StaticBody2D" parent="LimitesMapa" unique_id=2146264787]
 position = Vector2(-20, 700)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaEsquerda"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaEsquerda" unique_id=162444780]
 shape = SubResource("RectangleShape2D_borda_v")
 
-[node name="BordaDireita" type="StaticBody2D" parent="LimitesMapa"]
+[node name="BordaDireita" type="StaticBody2D" parent="LimitesMapa" unique_id=2064636028]
 position = Vector2(2220, 700)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaDireita"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimitesMapa/BordaDireita" unique_id=840078051]
 shape = SubResource("RectangleShape2D_borda_v")
 
-[node name="MundoYSort" type="Node2D" parent="."]
+[node name="MundoYSort" type="Node2D" parent="." unique_id=109702443]
 y_sort_enabled = true
 
-[node name="PlayerTopDown" parent="MundoYSort" instance=ExtResource("2_player")]
+[node name="PlayerTopDown" parent="MundoYSort" unique_id=959339152 instance=ExtResource("2_player")]
 position = Vector2(240, 740)
 
-[node name="FogueiraAcampamento" type="StaticBody2D" parent="MundoYSort"]
+[node name="FogueiraAcampamento" type="StaticBody2D" parent="MundoYSort" unique_id=228855737]
 position = Vector2(460, 620)
 
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/FogueiraAcampamento"]
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/FogueiraAcampamento" unique_id=199184641]
 texture_filter = 1
 position = Vector2(0, -26)
 texture = ExtResource("12_fogueira")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/FogueiraAcampamento"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/FogueiraAcampamento" unique_id=766786047]
 position = Vector2(0, -6)
 shape = SubResource("CircleShape2D_fogueira")
 
-[node name="LuzFogueira" type="PointLight2D" parent="MundoYSort/FogueiraAcampamento"]
+[node name="LuzFogueira" type="PointLight2D" parent="MundoYSort/FogueiraAcampamento" unique_id=569597703]
 position = Vector2(0, -24)
 color = Color(1, 0.7, 0.3, 1)
 energy = 1.25
 texture = SubResource("GradientTexture2D_fogueira")
 texture_scale = 2.6
 
-[node name="CavernaAraripe" type="StaticBody2D" parent="MundoYSort"]
+[node name="CavernaAraripe" type="StaticBody2D" parent="MundoYSort" unique_id=676829559]
 position = Vector2(1540, 210)
 
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CavernaAraripe"]
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/CavernaAraripe" unique_id=973020960]
 texture_filter = 1
 position = Vector2(0, -68)
 texture = ExtResource("11_caverna")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CavernaAraripe"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/CavernaAraripe" unique_id=1453229187]
 position = Vector2(0, -28)
 shape = SubResource("RectangleShape2D_caverna")
 
-[node name="RochaNorte1" type="StaticBody2D" parent="MundoYSort"]
+[node name="RochaNorte1" type="StaticBody2D" parent="MundoYSort" unique_id=803954109]
 position = Vector2(720, 320)
 
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/RochaNorte1"]
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/RochaNorte1" unique_id=90709124]
 texture_filter = 1
 position = Vector2(0, -42)
 texture = ExtResource("10_rocha")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/RochaNorte1"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/RochaNorte1" unique_id=1083153770]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_rocha")
 
-[node name="RochaNorte2" type="StaticBody2D" parent="MundoYSort"]
+[node name="RochaNorte2" type="StaticBody2D" parent="MundoYSort" unique_id=1507468882]
 position = Vector2(1140, 280)
 
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/RochaNorte2"]
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/RochaNorte2" unique_id=431960721]
 texture_filter = 1
 position = Vector2(0, -42)
 texture = ExtResource("10_rocha")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/RochaNorte2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/RochaNorte2" unique_id=1397500673]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_rocha")
 
-[node name="RochaCentroCobertura" type="StaticBody2D" parent="MundoYSort"]
+[node name="RochaCentroCobertura" type="StaticBody2D" parent="MundoYSort" unique_id=895778876]
 position = Vector2(1120, 620)
 
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/RochaCentroCobertura"]
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/RochaCentroCobertura" unique_id=1157390448]
 texture_filter = 1
 position = Vector2(0, -42)
 texture = ExtResource("10_rocha")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/RochaCentroCobertura"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/RochaCentroCobertura" unique_id=1929048654]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_rocha")
 
-[node name="RochaSul1" type="StaticBody2D" parent="MundoYSort"]
+[node name="RochaSul1" type="StaticBody2D" parent="MundoYSort" unique_id=157657845]
 position = Vector2(640, 1080)
 
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/RochaSul1"]
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/RochaSul1" unique_id=83537557]
 texture_filter = 1
 position = Vector2(0, -42)
 texture = ExtResource("10_rocha")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/RochaSul1"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/RochaSul1" unique_id=795917132]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_rocha")
 
-[node name="RochaLeste" type="StaticBody2D" parent="MundoYSort"]
+[node name="RochaLeste" type="StaticBody2D" parent="MundoYSort" unique_id=2026572204]
 position = Vector2(1840, 860)
 
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/RochaLeste"]
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/RochaLeste" unique_id=575978192]
 texture_filter = 1
 position = Vector2(0, -42)
 texture = ExtResource("10_rocha")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/RochaLeste"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/RochaLeste" unique_id=1646392899]
 position = Vector2(0, -14)
 shape = SubResource("RectangleShape2D_rocha")
 
-[node name="Cacto1" type="StaticBody2D" parent="MundoYSort"]
+[node name="Cacto1" type="StaticBody2D" parent="MundoYSort" unique_id=366116991]
 position = Vector2(310, 440)
 
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Cacto1"]
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Cacto1" unique_id=533838695]
 texture_filter = 1
 position = Vector2(0, -56)
 texture = ExtResource("8_cacto")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto1"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto1" unique_id=2133145731]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cacto")
 
-[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto1"]
+[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto1" unique_id=1014468939]
 position = Vector2(0, -8)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto1/AreaEspinhos"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto1/AreaEspinhos" unique_id=1935925208]
 shape = SubResource("CircleShape2D_espinhos")
 
-[node name="Cacto2" type="StaticBody2D" parent="MundoYSort"]
+[node name="Cacto2" type="StaticBody2D" parent="MundoYSort" unique_id=273498293]
 position = Vector2(840, 560)
 
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Cacto2"]
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Cacto2" unique_id=2059854796]
 texture_filter = 1
 position = Vector2(0, -56)
 texture = ExtResource("8_cacto")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto2" unique_id=1251629429]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cacto")
 
-[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto2"]
+[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto2" unique_id=25674966]
 position = Vector2(0, -8)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto2/AreaEspinhos"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto2/AreaEspinhos" unique_id=690411021]
 shape = SubResource("CircleShape2D_espinhos")
 
-[node name="Cacto3" type="StaticBody2D" parent="MundoYSort"]
+[node name="Cacto3" type="StaticBody2D" parent="MundoYSort" unique_id=772827462]
 position = Vector2(1330, 960)
 
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Cacto3"]
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Cacto3" unique_id=1007783810]
 texture_filter = 1
 position = Vector2(0, -56)
 texture = ExtResource("8_cacto")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto3" unique_id=1216784065]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cacto")
 
-[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto3"]
+[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto3" unique_id=1425578971]
 position = Vector2(0, -8)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto3/AreaEspinhos"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto3/AreaEspinhos" unique_id=40325869]
 shape = SubResource("CircleShape2D_espinhos")
 
-[node name="Cacto4" type="StaticBody2D" parent="MundoYSort"]
+[node name="Cacto4" type="StaticBody2D" parent="MundoYSort" unique_id=1536685295]
 position = Vector2(1820, 540)
 
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Cacto4"]
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Cacto4" unique_id=41475811]
 texture_filter = 1
 position = Vector2(0, -56)
 texture = ExtResource("8_cacto")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto4"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto4" unique_id=212598431]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cacto")
 
-[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto4"]
+[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto4" unique_id=503133268]
 position = Vector2(0, -8)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto4/AreaEspinhos"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto4/AreaEspinhos" unique_id=2044639500]
 shape = SubResource("CircleShape2D_espinhos")
 
-[node name="Cacto5" type="StaticBody2D" parent="MundoYSort"]
+[node name="Cacto5" type="StaticBody2D" parent="MundoYSort" unique_id=49565354]
 position = Vector2(460, 1020)
 
-[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Cacto5"]
+[node name="Sprite2D" type="Sprite2D" parent="MundoYSort/Cacto5" unique_id=1702973981]
 texture_filter = 1
 position = Vector2(0, -56)
 texture = ExtResource("8_cacto")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto5"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto5" unique_id=65550554]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_cacto")
 
-[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto5"]
+[node name="AreaEspinhos" type="Area2D" parent="MundoYSort/Cacto5" unique_id=1881707403]
 position = Vector2(0, -8)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto5/AreaEspinhos"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MundoYSort/Cacto5/AreaEspinhos" unique_id=1374450386]
 shape = SubResource("CircleShape2D_espinhos")
 
-[node name="Arbusto1" type="Sprite2D" parent="MundoYSort"]
+[node name="Arbusto1" type="Sprite2D" parent="MundoYSort" unique_id=1694022117]
 texture_filter = 1
 position = Vector2(580, 530)
 texture = ExtResource("9_arbusto")
 
-[node name="Arbusto2" type="Sprite2D" parent="MundoYSort"]
+[node name="Arbusto2" type="Sprite2D" parent="MundoYSort" unique_id=1063968942]
 texture_filter = 1
 position = Vector2(1290, 440)
 texture = ExtResource("9_arbusto")
 
-[node name="Arbusto3" type="Sprite2D" parent="MundoYSort"]
+[node name="Arbusto3" type="Sprite2D" parent="MundoYSort" unique_id=946971580]
 texture_filter = 1
 position = Vector2(820, 1140)
 texture = ExtResource("9_arbusto")
 
-[node name="Arbusto4" type="Sprite2D" parent="MundoYSort"]
+[node name="Arbusto4" type="Sprite2D" parent="MundoYSort" unique_id=187705010]
 texture_filter = 1
 position = Vector2(1690, 760)
 texture = ExtResource("9_arbusto")
 
-[node name="NPCLampiao" parent="MundoYSort" instance=ExtResource("3_interativo")]
+[node name="NPCLampiao" parent="MundoYSort" unique_id=1964241004 instance=ExtResource("3_interativo")]
 position = Vector2(390, 645)
 id_interativo = "npc_lampiao"
 nome_exibicao = "Lampião"
@@ -376,13 +373,13 @@ falas_concluido = PackedStringArray("Serviço bem feito! O sertão guarda muitas
 som_interacao = ExtResource("20_fala_sertanejo")
 consumir_ao_interagir = false
 
-[node name="NPCCangaceiroAcampamento" type="Sprite2D" parent="MundoYSort"]
+[node name="NPCCangaceiroAcampamento" type="Sprite2D" parent="MundoYSort" unique_id=1247225464]
 texture_filter = 1
 position = Vector2(520, 560)
 texture = ExtResource("23_cangaceiro2")
 flip_h = true
 
-[node name="NPCOlheiroCangaceiro" parent="MundoYSort" instance=ExtResource("3_interativo")]
+[node name="NPCOlheiroCangaceiro" parent="MundoYSort" unique_id=2124079704 instance=ExtResource("3_interativo")]
 position = Vector2(545, 650)
 id_interativo = "npc_cangaceiro"
 nome_exibicao = "Olheiro do Cariri"
@@ -399,11 +396,10 @@ falas_concluido = PackedStringArray("Trabalho ligeiro, cabra arretado! Com o seu
 som_interacao = ExtResource("20_fala_sertanejo")
 consumir_ao_interagir = false
 
-[node name="Objetivo1_MiranteAssobio" parent="MundoYSort" instance=ExtResource("3_interativo")]
+[node name="Objetivo1_MiranteAssobio" parent="MundoYSort" unique_id=962453180 instance=ExtResource("3_interativo")]
 position = Vector2(995, 1185)
 id_interativo = "mirante_vigia"
 nome_exibicao = "Sinal de Assobio no Mirante"
-tipo = "objetivo"
 texto_acao = "Assobiar no Mirante"
 textura = ExtResource("15_mirante")
 offset_visual = Vector2(0, -42)
@@ -414,11 +410,10 @@ falas_dialogo = PackedStringArray("Do alto do platô, você avista poeira das tr
 som_interacao = ExtResource("19_assobio")
 consumir_ao_interagir = false
 
-[node name="Objetivo2_CaixaMunicao" parent="MundoYSort" instance=ExtResource("3_interativo")]
+[node name="Objetivo2_CaixaMunicao" parent="MundoYSort" unique_id=1190844813 instance=ExtResource("3_interativo")]
 position = Vector2(1890, 740)
 id_interativo = "caixa_municao"
 nome_exibicao = "Munições Escondidas na Caatinga"
-tipo = "objetivo"
 texto_acao = "Rastrear Munições"
 textura = ExtResource("14_municao")
 offset_visual = Vector2(0, -24)
@@ -426,21 +421,24 @@ cor_brilho = Color(1, 0.84, 0.38, 1)
 autor_dialogo = "Esconderijo nas Pedras"
 falas_dialogo = PackedStringArray("Seguindo as trilhas da caatinga, você rastreou a caixa de munições escondida entre as rochas!")
 
-[node name="Objetivo3_BauJoias" parent="MundoYSort" instance=ExtResource("3_interativo")]
+[node name="Objetivo3_BauJoias" parent="MundoYSort" unique_id=2058910911 instance=ExtResource("3_interativo")]
 position = Vector2(1540, 295)
 id_interativo = "bau_joias"
 nome_exibicao = "Baú de Joias do Cariri"
-tipo = "objetivo"
 texto_acao = "Resgatar Joias na Caverna"
 textura = ExtResource("13_bau")
 offset_visual = Vector2(0, -24)
 cor_brilho = Color(0.55, 0.92, 1, 1)
 autor_dialogo = "Caverna da Chapada do Araripe"
-titulo_documento = "Bilhete no Baú do Cariri • 1924"
-texto_documento = "\"Aos que conhecem as veredas da Chapada do Araripe:\n\nEstes pertences foram guardados nas grutas com apoio dos coronéis da região. Sigam o assobio do olheiro no mirante sul e tomem a trilha de pedra ao norte.\n\n— Bando de Massilon Leite e Lampião\""
 falas_dialogo = PackedStringArray("Na entrada da caverna escondida na chapada, você recuperou o Baú das Joias do Cariri citado nas histórias de 1924–1926!")
+titulo_documento = "Bilhete no Baú do Cariri • 1924"
+texto_documento = "\"Aos que conhecem as veredas da Chapada do Araripe:
 
-[node name="PortalRetornoMuseu" parent="MundoYSort" instance=ExtResource("3_interativo")]
+Estes pertences foram guardados nas grutas com apoio dos coronéis da região. Sigam o assobio do olheiro no mirante sul e tomem a trilha de pedra ao norte.
+
+— Bando de Massilon Leite e Lampião\""
+
+[node name="PortalRetornoMuseu" parent="MundoYSort" unique_id=1452975693 instance=ExtResource("3_interativo")]
 position = Vector2(1980, 355)
 id_interativo = "portal_cariri"
 nome_exibicao = "Portal de Retorno ao Museu"
@@ -453,80 +451,85 @@ energia_luz = 1.4
 consumir_ao_interagir = false
 bloqueado_inicialmente = true
 
-[node name="PatrulhaAcampamento" parent="MundoYSort" instance=ExtResource("4_patrulha")]
+[node name="PatrulhaAcampamento" parent="MundoYSort" unique_id=99678441 instance=ExtResource("4_patrulha")]
 position = Vector2(780, 740)
 textura_guarda = ExtResource("17_volante")
 velocidade = 105.0
 tempo_pausa_ponto = 1.6
 pontos_patrulha = PackedVector2Array(0, 0, 380, 0)
 
-[node name="PatrulhaTrilhaLeste" parent="MundoYSort" instance=ExtResource("4_patrulha")]
+[node name="PatrulhaTrilhaLeste" parent="MundoYSort" unique_id=1596352744 instance=ExtResource("4_patrulha")]
 position = Vector2(1540, 740)
 textura_guarda = ExtResource("17_volante")
 velocidade = 110.0
-tempo_pausa_ponto = 1.4
 pontos_patrulha = PackedVector2Array(0, 0, 0, -320)
 
-[node name="LajesInstaveis" type="Node2D" parent="."]
+[node name="PatrulhaTrilhaLeste2" parent="MundoYSort" unique_id=674336590 instance=ExtResource("4_patrulha")]
+position = Vector2(1787, 359)
+textura_guarda = ExtResource("17_volante")
+velocidade = 110.0
+pontos_patrulha = PackedVector2Array(0, 0, 0, -320)
+
+[node name="LajesInstaveis" type="Node2D" parent="." unique_id=1019284760]
 z_index = -5
 
-[node name="LajeInstavel1" type="Area2D" parent="LajesInstaveis"]
+[node name="LajeInstavel1" type="Area2D" parent="LajesInstaveis" unique_id=638256797]
 position = Vector2(995, 1020)
 
-[node name="Sprite2D" type="Sprite2D" parent="LajesInstaveis/LajeInstavel1"]
+[node name="Sprite2D" type="Sprite2D" parent="LajesInstaveis/LajeInstavel1" unique_id=1925184914]
 modulate = Color(0.92, 0.85, 0.76, 1)
 texture_filter = 1
 scale = Vector2(0.85, 0.72)
 texture = ExtResource("10_rocha")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LajesInstaveis/LajeInstavel1"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LajesInstaveis/LajeInstavel1" unique_id=368752003]
 shape = SubResource("RectangleShape2D_laje")
 
-[node name="LajeInstavel2" type="Area2D" parent="LajesInstaveis"]
+[node name="LajeInstavel2" type="Area2D" parent="LajesInstaveis" unique_id=1707279881]
 position = Vector2(1540, 500)
 
-[node name="Sprite2D" type="Sprite2D" parent="LajesInstaveis/LajeInstavel2"]
+[node name="Sprite2D" type="Sprite2D" parent="LajesInstaveis/LajeInstavel2" unique_id=2127814908]
 modulate = Color(0.92, 0.85, 0.76, 1)
 texture_filter = 1
 scale = Vector2(0.85, 0.72)
 texture = ExtResource("10_rocha")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LajesInstaveis/LajeInstavel2"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LajesInstaveis/LajeInstavel2" unique_id=1892765624]
 shape = SubResource("RectangleShape2D_laje")
 
-[node name="LajeInstavel3" type="Area2D" parent="LajesInstaveis"]
+[node name="LajeInstavel3" type="Area2D" parent="LajesInstaveis" unique_id=1141108887]
 position = Vector2(1740, 740)
 
-[node name="Sprite2D" type="Sprite2D" parent="LajesInstaveis/LajeInstavel3"]
+[node name="Sprite2D" type="Sprite2D" parent="LajesInstaveis/LajeInstavel3" unique_id=414435681]
 modulate = Color(0.92, 0.85, 0.76, 1)
 texture_filter = 1
 scale = Vector2(0.85, 0.72)
 texture = ExtResource("10_rocha")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LajesInstaveis/LajeInstavel3"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LajesInstaveis/LajeInstavel3" unique_id=477487335]
 shape = SubResource("RectangleShape2D_laje")
 
-[node name="Checkpoints" type="Node2D" parent="."]
+[node name="Checkpoints" type="Node2D" parent="." unique_id=1057615592]
 
-[node name="CheckpointAcampamento" type="Area2D" parent="Checkpoints"]
+[node name="CheckpointAcampamento" type="Area2D" parent="Checkpoints" unique_id=878246944]
 position = Vector2(660, 740)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointAcampamento"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointAcampamento" unique_id=1264635003]
 shape = SubResource("RectangleShape2D_checkpoint")
 
-[node name="CheckpointMiranteSul" type="Area2D" parent="Checkpoints"]
+[node name="CheckpointMiranteSul" type="Area2D" parent="Checkpoints" unique_id=1124304166]
 position = Vector2(995, 860)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMiranteSul"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointMiranteSul" unique_id=1377561243]
 shape = SubResource("RectangleShape2D_checkpoint")
 
-[node name="CheckpointCaverna" type="Area2D" parent="Checkpoints"]
+[node name="CheckpointCaverna" type="Area2D" parent="Checkpoints" unique_id=247747932]
 position = Vector2(1540, 680)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointCaverna"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/CheckpointCaverna" unique_id=47670588]
 shape = SubResource("RectangleShape2D_checkpoint")
 
-[node name="PoeiraSertao" type="CPUParticles2D" parent="."]
+[node name="PoeiraSertao" type="CPUParticles2D" parent="." unique_id=49468119]
 position = Vector2(1100, 700)
 amount = 65
 lifetime = 5.5
@@ -543,10 +546,10 @@ scale_amount_min = 2.0
 scale_amount_max = 4.5
 color_ramp = SubResource("Gradient_poeira_sertao")
 
-[node name="MusicaAmbiente" type="AudioStreamPlayer" parent="."]
+[node name="MusicaAmbiente" type="AudioStreamPlayer" parent="." unique_id=1910349600]
 stream = ExtResource("21_musica")
 volume_db = -10.0
 autoplay = true
 bus = &"musica"
 
-[node name="CanvasLayerHUD" parent="." instance=ExtResource("5_hud")]
+[node name="CanvasLayerHUD" parent="." unique_id=1656903987 instance=ExtResource("5_hud")]
