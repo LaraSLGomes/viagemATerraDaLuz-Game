@@ -153,6 +153,32 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_manual_btn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_manual_btn_hover"]
+bg_color = Color(1, 0.88, 0.45, 0.16)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9, 0.48, 0.9)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_manual_btn_pressed"]
+bg_color = Color(1, 0.84, 0.35, 0.28)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.95, 0.65, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
 [node name="MuseuFase" type="Node2D" unique_id=1006936044]
 script = ExtResource("1_script")
 
@@ -738,7 +764,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ContainerManual" type="Control" parent="CanvasLayerDialogo/PainelGuiaComoJogar/CenterContainer" unique_id=2067202816]
-custom_minimum_size = Vector2(980, 650)
+custom_minimum_size = Vector2(980, 547)
 layout_mode = 2
 
 [node name="TexturaManual" type="TextureRect" parent="CanvasLayerDialogo/PainelGuiaComoJogar/CenterContainer/ContainerManual" unique_id=703596972]
@@ -754,16 +780,15 @@ stretch_mode = 5
 
 [node name="BotaoFecharGuia" type="Button" parent="CanvasLayerDialogo/PainelGuiaComoJogar/CenterContainer/ContainerManual" unique_id=626870663]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -175.0
-offset_top = -80.0
-offset_right = 175.0
-offset_bottom = -18.0
+anchors_preset = -1
+anchor_left = 0.335
+anchor_top = 0.875
+anchor_right = 0.665
+anchor_bottom = 0.978
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 mouse_default_cursor_shape = 2
-flat = true
+theme_override_styles/normal = SubResource("StyleBoxEmpty_manual_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_manual_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_manual_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_manual_btn_hover")
