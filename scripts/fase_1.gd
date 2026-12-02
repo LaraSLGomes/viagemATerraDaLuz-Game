@@ -43,20 +43,34 @@ func _enriquecer_ambiente_fase1() -> void:
 	var mundo: Node = find_child("MundoYSort", true, false)
 	if not is_instance_valid(mundo):
 		return
+
+	# Jangadas pequenas boiando no mar (estritamente na água azul, com animação suave de ondas)
+	var tex_jangada: Texture2D = load("res://assets/fase1_processed/jangada_costeira_mar.png") as Texture2D
+	if tex_jangada != null:
+		var pos_jangadas: Array[Vector2] = [
+			Vector2(290, 210),
+			Vector2(980, 195),
+			Vector2(1680, 220),
+		]
+		for idx: int in range(pos_jangadas.size()):
+			var j := Sprite2D.new()
+			j.texture = tex_jangada
+			j.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			j.scale = Vector2(0.32, 0.32)
+			j.position = pos_jangadas[idx]
+			mundo.add_child(j)
+			var tw: Tween = create_tween().set_loops()
+			var dur: float = 1.6 + float(idx) * 0.25
+			tw.tween_property(j, "position:y", pos_jangadas[idx].y + 5.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			tw.tween_property(j, "position:y", pos_jangadas[idx].y - 5.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	# Props portuários proporcionais ao tamanho do personagem
 	var props: Array[Dictionary] = [
-		# Jangadas no mar e na faixa de areia
-		{"tex": "res://assets/fase1_processed/jangada_costeira_mar.png", "pos": Vector2(420, 315)},
-		{"tex": "res://assets/fase1_processed/jangada_costeira_mar.png", "pos": Vector2(1180, 300)},
-		{"tex": "res://assets/fase1_processed/jangada_costeira_areia.png", "pos": Vector2(680, 520)},
-		# Postes de lanterna, postes de amarra, cercas de corda e barricadas do cais
-		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(480, 680)},
-		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(1020, 680)},
-		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(1560, 680)},
-		{"tex": "res://assets/fase1_clean/prop_poste_amarra.png", "pos": Vector2(760, 665)},
-		{"tex": "res://assets/fase1_clean/prop_poste_amarra.png", "pos": Vector2(1340, 665)},
-		{"tex": "res://assets/fase1_clean/prop_cerca_corda.png", "pos": Vector2(880, 745)},
-		{"tex": "res://assets/fase1_processed/porto_barricada_cais.png", "pos": Vector2(1460, 720)},
-		# Carga portuária (sacos de café, barris e baldes)
+		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(480, 680), "scale": Vector2(0.55, 0.55)},
+		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(1020, 680), "scale": Vector2(0.55, 0.55)},
+		{"tex": "res://assets/fase1_clean/poste_lanterna_cais.png", "pos": Vector2(1560, 680), "scale": Vector2(0.55, 0.55)},
+		{"tex": "res://assets/fase1_clean/prop_poste_amarra.png", "pos": Vector2(760, 665), "scale": Vector2(0.55, 0.55)},
+		{"tex": "res://assets/fase1_clean/prop_poste_amarra.png", "pos": Vector2(1340, 665), "scale": Vector2(0.55, 0.55)},
 		{"tex": "res://assets/fase3_patu/novos/sacos_mantimentos.png", "pos": Vector2(540, 735)},
 		{"tex": "res://assets/fase3_patu/novos/barril_madeira.png", "pos": Vector2(820, 710)},
 		{"tex": "res://assets/fase3_patu/novos/balde_madeira.png", "pos": Vector2(865, 722)},
@@ -69,6 +83,8 @@ func _enriquecer_ambiente_fase1() -> void:
 			sp.texture = t
 			sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 			sp.position = p["pos"]
+			if p.has("scale"):
+				sp.scale = p["scale"]
 			sp.offset = Vector2(0, -t.get_height() * 0.45)
 			mundo.add_child(sp)
 

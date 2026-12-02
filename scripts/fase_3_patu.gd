@@ -182,8 +182,24 @@ func _enriquecer_ambiente_fase3() -> void:
 
 	var base_path: String = "res://assets/fase3_patu/novos/"
 
-	# Itens no chão (z_index baixo dentro de Chao) — esteiras e cerca arrombada no buraquinho
+	# Itens no chão (z_index baixo dentro de Chao) — 4 paredes do galpão, esteiras e cerca arrombada
 	if is_instance_valid(chao):
+		var paredes_galpao: Array[Rect2] = [
+			Rect2(62, 767, 14, 376),   # Parede Oeste (esquerda)
+			Rect2(628, 767, 14, 376),  # Parede Leste (direita)
+			Rect2(62, 767, 298, 12),   # Parede Norte esquerda (deixa o buraquinho no meio!)
+			Rect2(480, 767, 162, 12),  # Parede Norte direita
+			Rect2(62, 1131, 580, 12),  # Parede Sul (fundo)
+		]
+		for pr: Rect2 in paredes_galpao:
+			var muro := ColorRect.new()
+			muro.position = pr.position
+			muro.size = pr.size
+			muro.color = Color(0.24, 0.15, 0.1, 1.0)
+			muro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			muro.z_index = 2
+			chao.add_child(muro)
+
 		var chao_props: Array[Dictionary] = [
 			{"tex": "esteira_palha.png", "pos": Vector2(215, 955), "z": 2},
 			{"tex": "esteira_palha.png", "pos": Vector2(360, 1025), "z": 2},

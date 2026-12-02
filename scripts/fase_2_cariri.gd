@@ -133,10 +133,10 @@ func _enriquecer_ambiente_fase2() -> void:
 		{"tex": "res://assets/fase4_iracema/palmeira_carnauba.png", "pos": Vector2(690, 620)},
 		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(140, 620), "scale": Vector2(1.3, 1.2)},
 		{"tex": "res://assets/fase2_cariri/rocha_chapada.png", "pos": Vector2(680, 520), "scale": Vector2(1.25, 1.15)},
-		# Trupe de Lampião escondida na mata do acampamento
-		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_02.png", "pos": Vector2(315, 595)},
-		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_03.png", "pos": Vector2(465, 575)},
-		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_04.png", "pos": Vector2(595, 710)},
+		# Trupe de Lampião escondida na mata do acampamento (escala proporcional ao jogador!)
+		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_02.png", "pos": Vector2(315, 595), "scale": Vector2(0.18, 0.18)},
+		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_03.png", "pos": Vector2(465, 575), "scale": Vector2(0.18, 0.18)},
+		{"tex": "res://assets/fase2_cariri_novos/npc_cangaceiro_04.png", "pos": Vector2(595, 710), "scale": Vector2(0.18, 0.18)},
 	]
 	for p: Dictionary in camp_props:
 		var t: Texture2D = load(String(p["tex"])) as Texture2D
@@ -150,6 +150,11 @@ func _enriquecer_ambiente_fase2() -> void:
 			sp.offset = Vector2(0, -t.get_height() * 0.45)
 			mundo.add_child(sp)
 
+	# Reduzir o brilho exagerado ao redor dos cangaceiros na fogueira
+	if is_instance_valid(luz_fogueira):
+		luz_fogueira.texture_scale = 0.85
+		luz_fogueira.energy = 0.55
+
 	# Remover excesso de policiais na Fase 2 (o bando está escondido mata a fundo)
 	for pat: Node in get_tree().get_nodes_in_group("patrulha_topdown"):
 		if is_instance_valid(pat):
@@ -157,10 +162,10 @@ func _enriquecer_ambiente_fase2() -> void:
 
 
 func _process(delta: float) -> void:
-	# Cintilação suave na luz da fogueira do acampamento cangaceiro
+	# Cintilação discreta na fogueira (sem iluminar exageradamente os personagens)
 	if is_instance_valid(luz_fogueira):
 		_tempo_fogueira += delta
-		luz_fogueira.energy = 1.25 + sin(_tempo_fogueira * 7.5) * 0.18 + cos(_tempo_fogueira * 13.0) * 0.08
+		luz_fogueira.energy = 0.55 + sin(_tempo_fogueira * 6.5) * 0.08
 	if _cooldown_espinhos > 0.0:
 		_cooldown_espinhos -= delta
 
@@ -331,44 +336,24 @@ func _configurar_caverna_das_joias() -> void:
 		_cor_ambiente_original = Color.WHITE
 		add_child(_modulate_ambiente)
 
-	# 1. Sala da Caverna das Joias (x=3000..4050, y=100..850)
+	# 1. Sala da Caverna das Joias (x=3000..3950, y=100..850) — chão escuro limpo sem listras
 	if is_instance_valid(chao):
-		var piso_cav := TextureRect.new()
+		var piso_cav := ColorRect.new()
 		piso_cav.name = "PisoCavernaJoias"
-		piso_cav.texture = load("res://assets/sidequest_quixada/chao_quixada_noite.png") as Texture2D
-		piso_cav.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		piso_cav.stretch_mode = TextureRect.STRETCH_TILE
 		piso_cav.position = Vector2(2960, 60)
-		piso_cav.size = Vector2(1140, 840)
-		piso_cav.modulate = Color(0.55, 0.5, 0.62, 1.0)
+		piso_cav.size = Vector2(1040, 840)
+		piso_cav.color = Color(0.14, 0.12, 0.17, 1.0)
 		piso_cav.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		chao.add_child(piso_cav)
-
-		# Fenda / abismo visual no centro da caverna para o parkour
-		var fenda := ColorRect.new()
-		fenda.color = Color(0.03, 0.02, 0.05, 0.92)
-		fenda.position = Vector2(3390, 120)
-		fenda.size = Vector2(210, 720)
-		fenda.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		fenda.z_index = 1
-		chao.add_child(fenda)
-
-		# Ponte de madeira sobre a parte norte da fenda
-		var sp_ponte := Sprite2D.new()
-		sp_ponte.texture = load(base_cav + "ponte_madeira_caverna.png") as Texture2D
-		sp_ponte.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sp_ponte.position = Vector2(3495, 305)
-		sp_ponte.z_index = 2
-		chao.add_child(sp_ponte)
 
 	# Bordas físicas da Caverna
 	var bordas_cav := StaticBody2D.new()
 	bordas_cav.name = "BordasCavernaJoias"
 	var paredes_cav: Array[Dictionary] = [
-		{"pos": Vector2(3525, 95), "size": Vector2(1100, 40)},
-		{"pos": Vector2(3525, 855), "size": Vector2(1100, 40)},
+		{"pos": Vector2(3475, 95), "size": Vector2(1000, 40)},
+		{"pos": Vector2(3475, 855), "size": Vector2(1000, 40)},
 		{"pos": Vector2(2995, 475), "size": Vector2(40, 800)},
-		{"pos": Vector2(4055, 475), "size": Vector2(40, 800)},
+		{"pos": Vector2(3955, 475), "size": Vector2(40, 800)},
 	]
 	for pd: Dictionary in paredes_cav:
 		var c := CollisionShape2D.new()
@@ -379,19 +364,17 @@ func _configurar_caverna_das_joias() -> void:
 		bordas_cav.add_child(c)
 	add_child(bordas_cav)
 
-	# Props da Caverna (tochas, estalagmites, cogumelos, blocos de pedra)
+	# Estalactites penduradas APENAS no teto da caverna + tochas e cogumelos limpos
 	var props_cav: Array[Dictionary] = [
-		{"tex": "tocha_caverna.png", "pos": Vector2(3235, 395)},
-		{"tex": "tocha_caverna.png", "pos": Vector2(3235, 555)},
-		{"tex": "tocha_caverna.png", "pos": Vector2(3690, 315)},
-		{"tex": "tocha_caverna.png", "pos": Vector2(3690, 625)},
-		{"tex": "estalagmites_chao.png", "pos": Vector2(3310, 210)},
-		{"tex": "estalagmites_chao.png", "pos": Vector2(3820, 210)},
-		{"tex": "estalagmites_chao.png", "pos": Vector2(3860, 720)},
-		{"tex": "cogumelos_caverna.png", "pos": Vector2(3240, 720)},
+		{"tex": "estalactites_teto.png", "pos": Vector2(3210, 145)},
+		{"tex": "estalactites_teto.png", "pos": Vector2(3475, 145)},
+		{"tex": "estalactites_teto.png", "pos": Vector2(3740, 145)},
+		{"tex": "tocha_caverna.png", "pos": Vector2(3230, 395)},
+		{"tex": "tocha_caverna.png", "pos": Vector2(3230, 555)},
+		{"tex": "tocha_caverna.png", "pos": Vector2(3690, 330)},
+		{"tex": "tocha_caverna.png", "pos": Vector2(3690, 620)},
+		{"tex": "cogumelos_caverna.png", "pos": Vector2(3260, 740)},
 		{"tex": "cogumelos_caverna.png", "pos": Vector2(3675, 480)},
-		{"tex": "bloco_pedra_caverna.png", "pos": Vector2(3330, 660)},
-		{"tex": "bloco_pedra_caverna.png", "pos": Vector2(3940, 475)},
 	]
 	for pc: Dictionary in props_cav:
 		var t: Texture2D = load(base_cav + String(pc["tex"])) as Texture2D
@@ -402,38 +385,33 @@ func _configurar_caverna_das_joias() -> void:
 			sp.position = pc["pos"]
 			mundo.add_child(sp)
 
-	# Parkour de lajes instáveis sobre a parte sul da fenda da caverna!
-	var tex_laje: Texture2D = load(base_cav + "bloco_pedra_caverna.png") as Texture2D
-	var lajes_pos: Array[Vector2] = [
-		Vector2(3440, 565),
-		Vector2(3545, 565),
-		Vector2(3440, 675),
-		Vector2(3545, 675),
-	]
-	for lp: Vector2 in lajes_pos:
-		var area_l := Area2D.new()
-		area_l.position = lp
-		var sp_l := Sprite2D.new()
-		sp_l.name = "Sprite2D"
-		sp_l.texture = tex_laje
-		sp_l.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		sp_l.scale = Vector2(0.85, 0.55)
-		area_l.add_child(sp_l)
-		var col_l := CollisionShape2D.new()
-		var rect_l := RectangleShape2D.new()
-		rect_l.size = Vector2(60, 46)
-		col_l.shape = rect_l
-		area_l.add_child(col_l)
-		_lajes_estado[area_l] = "pronta"
-		_jogador_sobre_laje[area_l] = false
-		area_l.body_entered.connect(_on_laje_entered.bind(area_l))
-		area_l.body_exited.connect(_on_laje_exited.bind(area_l))
-		mundo.add_child(area_l)
+	# Rochas sólidas (StaticBody2D) formando corredores organizados dentro da Caverna (como na 1ª versão!)
+	var tex_rocha: Texture2D = load("res://assets/fase2_cariri/rocha_chapada.png") as Texture2D
+	if tex_rocha != null:
+		var rochas_cav: Array[Vector2] = [
+			Vector2(3350, 265), Vector2(3350, 410), Vector2(3350, 675),
+			Vector2(3550, 360), Vector2(3550, 540), Vector2(3550, 725),
+			Vector2(3740, 225), Vector2(3740, 485), Vector2(3740, 740),
+		]
+		for rc: Vector2 in rochas_cav:
+			var sb_r := StaticBody2D.new()
+			sb_r.position = rc
+			var sp_r := Sprite2D.new()
+			sp_r.texture = tex_rocha
+			sp_r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			sp_r.modulate = Color(0.62, 0.58, 0.68, 1.0)
+			sb_r.add_child(sp_r)
+			var col_r := CollisionShape2D.new()
+			var rect_r := RectangleShape2D.new()
+			rect_r.size = Vector2(74, 48)
+			col_r.shape = rect_r
+			sb_r.add_child(col_r)
+			mundo.add_child(sb_r)
 
 	# 2. Mover Objetivo3_BauJoias para dentro da Caverna com o novo sprite de baú aberto!
 	var bau_joias: InterativoTopDown = find_child("Objetivo3_BauJoias", true, false) as InterativoTopDown
 	if is_instance_valid(bau_joias):
-		bau_joias.position = Vector2(3820, 345)
+		bau_joias.position = Vector2(3825, 345)
 		var tex_bau: Texture2D = load(base_cav + "joia_bau_aberto.png") as Texture2D
 		if tex_bau != null:
 			bau_joias.textura = tex_bau
@@ -441,10 +419,10 @@ func _configurar_caverna_das_joias() -> void:
 			if is_instance_valid(sp_b):
 				sp_b.texture = tex_bau
 
-	# Criar 2ª Joia Histórica dentro da Caverna (após o parkour de lajes ao sul!)
+	# Criar 2ª Joia Histórica dentro da Caverna
 	var joia2: InterativoTopDown = CENA_INTERATIVO_F2.instantiate() as InterativoTopDown
 	joia2.name = "Objetivo4_CoroaJoias"
-	joia2.position = Vector2(3820, 625)
+	joia2.position = Vector2(3825, 625)
 	joia2.id_interativo = "coroa_joias_cariri"
 	joia2.nome_exibicao = "Coroa de Ouro do Cariri"
 	joia2.tipo = "objetivo"
@@ -454,7 +432,7 @@ func _configurar_caverna_das_joias() -> void:
 	joia2.cor_brilho = Color(1.0, 0.88, 0.35, 1.0)
 	joia2.autor_dialogo = "Relíquia da Caverna • 1924"
 	joia2.falas_dialogo = PackedStringArray([
-		"Você encontrou a Coroa de Ouro escondida após as pedras da caverna! Leve as joias de volta ao Cangaceiro na entrada!"
+		"Você encontrou a Coroa de Ouro escondida no fundo da caverna! Leve as joias de volta ao Cangaceiro na entrada!"
 	])
 	mundo.add_child(joia2)
 	joia2.interagido.connect(_on_interativo_acionado)
@@ -475,29 +453,6 @@ func _configurar_caverna_das_joias() -> void:
 	npc_lanterna.consumir_ao_interagir = false
 	mundo.add_child(npc_lanterna)
 	npc_lanterna.interagido.connect(_on_interativo_acionado)
-
-	# Pedras sólidas da Caverna que barram o caminho e organizam o percurso interno
-	var tex_pedra_cav: Texture2D = load(base_cav + "bloco_pedra_caverna.png") as Texture2D
-	if tex_pedra_cav != null:
-		var pedras_solidas: Array[Vector2] = [
-			Vector2(3310, 415),
-			Vector2(3310, 520),
-			Vector2(3690, 445),
-			Vector2(3690, 530),
-		]
-		for ps: Vector2 in pedras_solidas:
-			var sb_p := StaticBody2D.new()
-			sb_p.position = ps
-			var sp_p := Sprite2D.new()
-			sp_p.texture = tex_pedra_cav
-			sp_p.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			sb_p.add_child(sp_p)
-			var col_p := CollisionShape2D.new()
-			var rect_p := RectangleShape2D.new()
-			rect_p.size = Vector2(66, 62)
-			col_p.shape = rect_p
-			sb_p.add_child(col_p)
-			mundo.add_child(sb_p)
 
 	# 4. Entrada da Caverna (sem portal gigante — direto na boca da caverna!) e Saída com luz
 	var entrada_cav: InterativoTopDown = CENA_INTERATIVO_F2.instantiate() as InterativoTopDown
