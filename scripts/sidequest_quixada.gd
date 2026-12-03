@@ -749,10 +749,10 @@ func _construir_ui_radio() -> void:
 	radio_stage.add_child(slot_esq)
 	_slots_radio["cristal"] = slot_esq
 
-	# Buraco 2 (Direita): Válvula + Fio de Cobre juntos (levemente retangular como o buraco do rádio)
+	# Buraco 2 (Direita): Válvula + Fio de Cobre juntos (levemente menor e retangular)
 	var slot_dir := PanelContainer.new()
 	slot_dir.position = Vector2(128, 66)
-	slot_dir.size = Vector2(54, 40)
+	slot_dir.size = Vector2(38, 40)
 	slot_dir.add_theme_stylebox_override("panel", sb_sl.duplicate())
 	var lb2 := Label.new()
 	lb2.name = "Lbl"
