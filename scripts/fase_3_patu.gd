@@ -233,17 +233,35 @@ func _enriquecer_ambiente_fase3() -> void:
 	if is_instance_valid(obj_com):
 		obj_com.position = Vector2(1610, 445)
 
-	# Paredes modulares de taipa/tijolo ao redor do Galpão (deixando apenas o buraquinho no norte!)
-	var tex_taipa: Texture2D = load(base_path + "parede_galpao_taipa.png") as Texture2D
+	# Paredes modulares de tijolo/taipa no topo e pilares/paredes laterais nos dois lados do Galpão!
+	var tex_taipa: Texture2D = load(base_path + "parede_tijolo_galpao.png") as Texture2D
 	if tex_taipa != null:
-		var paredes_topo: Array[Vector2] = [Vector2(155, 765), Vector2(290, 765), Vector2(550, 765)]
+		var paredes_topo: Array[Vector2] = [Vector2(150, 760), Vector2(290, 760), Vector2(555, 760)]
 		for pt: Vector2 in paredes_topo:
 			var sp_p := Sprite2D.new()
 			sp_p.texture = tex_taipa
 			sp_p.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			sp_p.scale = Vector2(0.82, 0.52)
+			sp_p.scale = Vector2(0.92, 0.65)
 			sp_p.position = pt
 			mundo.add_child(sp_p)
+
+	var tex_pilar: Texture2D = load(base_path + "pilar_lateral_galpao.png") as Texture2D
+	if tex_pilar != null:
+		for lado_x: float in [68.0, 634.0]:
+			for py: float in [835.0, 940.0, 1045.0, 1120.0]:
+				var sb_lat := StaticBody2D.new()
+				sb_lat.position = Vector2(lado_x, py)
+				var sp_lat := Sprite2D.new()
+				sp_lat.texture = tex_pilar
+				sp_lat.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				sp_lat.position = Vector2(0, -40)
+				sb_lat.add_child(sp_lat)
+				var col_lat := CollisionShape2D.new()
+				var rect_lat := RectangleShape2D.new()
+				rect_lat.size = Vector2(24, 105)
+				col_lat.shape = rect_lat
+				sb_lat.add_child(col_lat)
+				mundo.add_child(sb_lat)
 
 	# Props e estruturas com Y-Sort em MundoYSort (organizados por zona narrativa)
 	var mundo_props: Array[Dictionary] = [

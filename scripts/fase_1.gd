@@ -56,12 +56,11 @@ func _enriquecer_ambiente_fase1() -> void:
 		if is_instance_valid(sp_cx):
 			sp_cx.scale = Vector2(0.55, 0.55)
 
-	# Jangadas em movimento maiores (0.55) estritamente na área da água (nunca sobre ponte/areia)
+	# Jangada em movimento estritamente no mar aberto central (longe dos trapiches/porto)
 	var tex_jangada: Texture2D = load("res://assets/fase1_processed/jangada_costeira_mar.png") as Texture2D
 	if tex_jangada != null:
 		var rotas_mar: Array[Dictionary] = [
-			{"ini": Vector2(180, 150), "fim": Vector2(410, 150), "dur": 5.5},
-			{"ini": Vector2(1660, 165), "fim": Vector2(1940, 165), "dur": 6.2},
+			{"ini": Vector2(760, 130), "fim": Vector2(1180, 130), "dur": 6.5},
 		]
 		for rm: Dictionary in rotas_mar:
 			var j := Sprite2D.new()

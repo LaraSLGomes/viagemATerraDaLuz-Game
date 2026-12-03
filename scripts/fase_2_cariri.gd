@@ -342,12 +342,12 @@ func _configurar_caverna_das_joias() -> void:
 		_cor_ambiente_original = Color.WHITE
 		add_child(_modulate_ambiente)
 
-	# 1. Sala da Caverna das Joias (x=3000..3950, y=100..850) — chão escuro limpo sem listras
+	# 1. Sala da Caverna das Joias (x=3000..3950, y=100..850) — fundo escuro expandido para zero borda cinza
 	if is_instance_valid(chao):
 		var piso_cav := ColorRect.new()
 		piso_cav.name = "PisoCavernaJoias"
-		piso_cav.position = Vector2(2960, 60)
-		piso_cav.size = Vector2(1040, 840)
+		piso_cav.position = Vector2(2500, -200)
+		piso_cav.size = Vector2(2000, 1400)
 		piso_cav.color = Color(0.14, 0.12, 0.17, 1.0)
 		piso_cav.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		chao.add_child(piso_cav)
