@@ -265,20 +265,21 @@ func _enriquecer_ambiente_fase3() -> void:
 
 	# Props e estruturas com Y-Sort em MundoYSort (organizados por zona narrativa)
 	var mundo_props: Array[Dictionary] = [
-		# Retirantes agrupados dentro do galpão (lotação fiel ao campo de concentração de 1932)
-		{"tex": "retirante_mulher.png", "pos": Vector2(175, 975)},
-		{"tex": "retirante_crianca.png", "pos": Vector2(230, 1020)},
-		{"tex": "retirante_idoso.png", "pos": Vector2(300, 885)},
-		{"tex": "retirante_homem.png", "pos": Vector2(455, 920)},
-		{"tex": "retirante_crianca.png", "pos": Vector2(545, 985)},
-		{"tex": "retirante_idoso.png", "pos": Vector2(145, 895)},
-		{"tex": "retirante_mulher.png", "pos": Vector2(275, 1055)},
-		{"tex": "retirante_homem.png", "pos": Vector2(355, 895)},
-		{"tex": "retirante_crianca.png", "pos": Vector2(405, 935)},
-		{"tex": "retirante_mulher.png", "pos": Vector2(505, 865)},
-		{"tex": "retirante_idoso.png", "pos": Vector2(575, 925)},
-		{"tex": "retirante_homem.png", "pos": Vector2(150, 1030)},
-		{"tex": "retirante_mulher.png", "pos": Vector2(440, 1055)},
+		# 14 Retirantes ÚNICOS abrigados dentro do galpão (sem duplicados!)
+		{"tex": "retirante_v01.png", "pos": Vector2(140, 880)},
+		{"tex": "retirante_v02.png", "pos": Vector2(215, 860)},
+		{"tex": "retirante_v03.png", "pos": Vector2(310, 895)},
+		{"tex": "retirante_v04.png", "pos": Vector2(390, 910)},
+		{"tex": "retirante_v05.png", "pos": Vector2(175, 985)},
+		{"tex": "retirante_v06.png", "pos": Vector2(265, 965)},
+		{"tex": "retirante_v07.png", "pos": Vector2(470, 910)},
+		{"tex": "retirante_v08.png", "pos": Vector2(560, 875)},
+		{"tex": "retirante_v09.png", "pos": Vector2(550, 970)},
+		{"tex": "retirante_v10.png", "pos": Vector2(235, 1055)},
+		{"tex": "retirante_v11.png", "pos": Vector2(465, 1010)},
+		{"tex": "retirante_v12.png", "pos": Vector2(145, 1050)},
+		{"tex": "retirante_v13.png", "pos": Vector2(355, 1065)},
+		{"tex": "retirante_v14.png", "pos": Vector2(555, 1050)},
 		# Itens do abrigo improvisado dentro do galpão (alinhados nos cantos)
 		{"tex": "malas_velhas.png", "pos": Vector2(165, 1080)},
 		{"tex": "panelas_barro.png", "pos": Vector2(310, 1085)},
