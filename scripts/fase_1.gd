@@ -60,7 +60,7 @@ func _enriquecer_ambiente_fase1() -> void:
 	var tex_jangada: Texture2D = load("res://assets/fase1_processed/jangada_costeira_mar.png") as Texture2D
 	if tex_jangada != null:
 		var rotas_mar: Array[Dictionary] = [
-			{"ini": Vector2(760, 130), "fim": Vector2(1180, 130), "dur": 6.5},
+			{"ini": Vector2(920, 130), "fim": Vector2(1280, 130), "dur": 6.5},
 		]
 		for rm: Dictionary in rotas_mar:
 			var j := Sprite2D.new()

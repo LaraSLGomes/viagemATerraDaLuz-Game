@@ -265,12 +265,20 @@ func _enriquecer_ambiente_fase3() -> void:
 
 	# Props e estruturas com Y-Sort em MundoYSort (organizados por zona narrativa)
 	var mundo_props: Array[Dictionary] = [
-		# Mais retirantes agrupados dentro do galpão (total ~11 pessoas abrigadas)
+		# Retirantes agrupados dentro do galpão (lotação fiel ao campo de concentração de 1932)
 		{"tex": "retirante_mulher.png", "pos": Vector2(175, 975)},
 		{"tex": "retirante_crianca.png", "pos": Vector2(230, 1020)},
 		{"tex": "retirante_idoso.png", "pos": Vector2(300, 885)},
 		{"tex": "retirante_homem.png", "pos": Vector2(455, 920)},
 		{"tex": "retirante_crianca.png", "pos": Vector2(545, 985)},
+		{"tex": "retirante_idoso.png", "pos": Vector2(145, 895)},
+		{"tex": "retirante_mulher.png", "pos": Vector2(275, 1055)},
+		{"tex": "retirante_homem.png", "pos": Vector2(355, 895)},
+		{"tex": "retirante_crianca.png", "pos": Vector2(405, 935)},
+		{"tex": "retirante_mulher.png", "pos": Vector2(505, 865)},
+		{"tex": "retirante_idoso.png", "pos": Vector2(575, 925)},
+		{"tex": "retirante_homem.png", "pos": Vector2(150, 1030)},
+		{"tex": "retirante_mulher.png", "pos": Vector2(440, 1055)},
 		# Itens do abrigo improvisado dentro do galpão (alinhados nos cantos)
 		{"tex": "malas_velhas.png", "pos": Vector2(165, 1080)},
 		{"tex": "panelas_barro.png", "pos": Vector2(310, 1085)},
